@@ -1,9 +1,24 @@
 import http from 'node:http';
 import { pathToFileURL } from 'node:url';
+import { keccak256 } from 'viem';
 import { BY_PATH, ENDPOINTS, buildManifest, buildOpenApi, buildWellKnownX402 } from './catalog.mjs';
 import { INCENTIV_CHAIN } from './registry/mainnet.mjs';
 import { ADDR_RE, UpstreamError, ValidationError } from './lib/math.mjs';
 import { buildAcceptsForEndpoint, settleViaFacilitator, verifyPaymentPayloadLocally } from './lib/x402-gate.mjs';
+import { buildA2AAgentCard, buildRegistrationCard, buildSellerBlock } from './lib/erc8004.mjs';
+import {
+  API_CATALOG_CONTENT_TYPE,
+  SKILL_PATH,
+  agentSkillMd,
+  agentSkillsIndex,
+  apiCatalog,
+  linkHeader,
+  llmsTxt,
+  mcpServerCard,
+  robotsTxt,
+  sitemapXml
+} from './lib/agent-ready.mjs';
+import { createReceiptSigner, createReplayGuard } from './lib/receipts.mjs';
 
 const DEFAULT_PAYTO = '0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3';
 
@@ -47,6 +62,33 @@ function sendJson(res, status, obj, extraHeaders = {}) {
   res.end(body);
 }
 
+function sendText(res, status, text, contentType = 'text/plain; charset=utf-8', extraHeaders = {}) {
+  res.writeHead(status, {
+    'content-type': contentType,
+    'content-length': Buffer.byteLength(text),
+    ...extraHeaders
+  });
+  res.end(text);
+}
+
+function paymentProofKey(payment, localCheck) {
+  if (localCheck && localCheck.userOpHash) return `userop:${localCheck.userOpHash}`;
+  const st = payment?.payload?.signedTransaction;
+  if (typeof st === 'string' && /^0x02[0-9a-fA-F]+$/.test(st)) {
+    return `eoa:${keccak256(st).toLowerCase()}`;
+  }
+  return null;
+}
+
+function parseBuyerAgentId(headerVal) {
+  if (!headerVal) return null;
+  const s = String(headerVal).trim();
+  if (/^(0|[1-9]\d{0,29})$/.test(s)) return s;
+  if (/^eip155:\d{1,10}:(0x[0-9a-fA-F]{40}):\d+$/.test(s)) return s;
+  if (ADDR_RE.test(s)) return s;
+  return null;
+}
+
 export function createServer(opts = {}) {
   const payTo = String(opts.payTo || process.env.INCENTIV_PAYTO || DEFAULT_PAYTO).trim();
   if (!ADDR_RE.test(payTo)) throw new Error(`Invalid INCENTIV_PAYTO address: ${payTo}`);
@@ -56,13 +98,41 @@ export function createServer(opts = {}) {
     freePreview: opts.freePreview ?? (process.env.X402_FREE_PREVIEW === 'true'),
     publicOrigin: (opts.publicOrigin || process.env.PUBLIC_ORIGIN || 'http://127.0.0.1:4021').replace(/\/+$/, '')
   };
+  const settleFn = opts.settleFn || settleViaFacilitator;
+  const receiptSigner = opts.receiptSigner || createReceiptSigner();
+  const replayGuard = opts.replayGuard || createReplayGuard();
 
   return http.createServer(async (req, res) => {
     const url = new URL(req.url || '/', `http://${req.headers.host || '127.0.0.1'}`);
     const p = url.pathname;
     const origin = cfg.publicOrigin;
 
+    if (req.method === 'GET' && p === '/') {
+      const seller = buildSellerBlock(origin, cfg);
+      return sendJson(res, 200, {
+        service: 'incentiv-x402-100',
+        network: INCENTIV_CHAIN.network,
+        chain_id: INCENTIV_CHAIN.id,
+        non_custodial: true,
+        total_endpoints: ENDPOINTS.length,
+        ...(seller ? { erc8004: seller } : {}),
+        discovery: {
+          x402: `${origin}/.well-known/x402`,
+          x402_incentiv: `${origin}/.well-known/x402-incentiv`,
+          erc8004: `${origin}/.well-known/agent-registration.json`,
+          a2a: `${origin}/.well-known/agent-card.json`,
+          api_catalog: `${origin}/.well-known/api-catalog`,
+          mcp_server_card: `${origin}/.well-known/mcp/server-card.json`,
+          agent_skills: `${origin}/.well-known/agent-skills/index.json`,
+          openapi: `${origin}/openapi.json`,
+          llms_txt: `${origin}/llms.txt`,
+          receipt_keys: `${origin}/receipts/keys`
+        }
+      }, { Link: linkHeader(origin) });
+    }
+
     if (req.method === 'GET' && p === '/health') {
+      const seller = buildSellerBlock(origin, cfg);
       return sendJson(res, 200, {
         status: 'ok',
         service: 'incentiv-x402-100',
@@ -71,24 +141,65 @@ export function createServer(opts = {}) {
         payTo: cfg.payTo,
         schemes: cfg.useropEnabled ? ['incentiv-eoa-tx', 'incentiv-userop'] : ['incentiv-eoa-tx'],
         free_preview: cfg.freePreview,
-        total_endpoints: ENDPOINTS.length
+        total_endpoints: ENDPOINTS.length,
+        ...(seller ? { erc8004_agent_id: seller.agent_id, erc8004_registry: seller.registry } : {}),
+        receipt_key_id: receiptSigner.keyId,
+        ...replayGuard.stats()
       });
     }
 
     if (req.method === 'GET' && p === '/.well-known/x402-incentiv') {
       return sendJson(res, 200, { network: INCENTIV_CHAIN.network, payTo: [cfg.payTo] });
     }
-
     if (req.method === 'GET' && p === '/.well-known/x402') {
       return sendJson(res, 200, buildWellKnownX402(origin, cfg));
     }
-
-    if (req.method === 'GET' && p === '/openapi.json') {
-      return sendJson(res, 200, buildOpenApi(origin));
+    if (req.method === 'GET' && p === '/.well-known/agent-registration.json') {
+      return sendJson(res, 200, buildRegistrationCard(origin, cfg));
     }
-
+    if (req.method === 'GET' && p === '/.well-known/agent-card.json') {
+      return sendJson(res, 200, buildA2AAgentCard(origin, cfg, ENDPOINTS));
+    }
+    if (req.method === 'GET' && p === '/.well-known/api-catalog') {
+      return sendJson(res, 200, apiCatalog(origin), { 'content-type': API_CATALOG_CONTENT_TYPE });
+    }
+    if (req.method === 'GET' && p === '/.well-known/mcp/server-card.json') {
+      return sendJson(res, 200, mcpServerCard(origin, ENDPOINTS, cfg));
+    }
+    if (req.method === 'GET' && p === '/.well-known/agent-skills/index.json') {
+      return sendJson(res, 200, agentSkillsIndex(origin));
+    }
+    if (req.method === 'GET' && p === SKILL_PATH) {
+      return sendText(res, 200, agentSkillMd(origin), 'text/markdown; charset=utf-8');
+    }
+    if (req.method === 'GET' && p === '/llms.txt') {
+      return sendText(res, 200, llmsTxt(origin, ENDPOINTS), 'text/plain; charset=utf-8');
+    }
+    if (req.method === 'GET' && p === '/robots.txt') {
+      return sendText(res, 200, robotsTxt(origin), 'text/plain; charset=utf-8');
+    }
+    if (req.method === 'GET' && p === '/sitemap.xml') {
+      return sendText(res, 200, sitemapXml(origin), 'application/xml; charset=utf-8');
+    }
+    if (req.method === 'GET' && p === '/openapi.json') {
+      return sendJson(res, 200, buildOpenApi(origin, cfg));
+    }
     if (req.method === 'GET' && p === '/catalog') {
       return sendJson(res, 200, buildManifest());
+    }
+    if (req.method === 'GET' && p === '/receipts/keys') {
+      return sendJson(res, 200, receiptSigner.publicKeyInfo());
+    }
+    if (req.method === 'GET' && p === '/receipts/stats') {
+      return sendJson(res, 200, { key_id: receiptSigner.keyId, ...replayGuard.stats() });
+    }
+    if (req.method === 'POST' && p === '/receipts/verify') {
+      let body;
+      try { body = await readJsonBody(req); } catch (e) {
+        return sendJson(res, e.status || 400, { error: e.code || 'invalid_input', message: e.message });
+      }
+      const ver = receiptSigner.verifyReceipt(body.receipt, body.signature);
+      return sendJson(res, ver.valid ? 200 : 400, ver);
     }
 
     const ep = BY_PATH.get(p);
@@ -107,15 +218,18 @@ export function createServer(opts = {}) {
     }
 
     const params = body && body.params && typeof body.params === 'object' ? body.params : body;
+    const buyerAgentId = parseBuyerAgentId(req.headers['x-agent-id']);
 
     if (!cfg.freePreview) {
       const sigHeader = req.headers['payment-signature'] || req.headers['x-payment'];
       const accepts = buildAcceptsForEndpoint(ep, cfg);
+      const seller = buildSellerBlock(origin, cfg);
       if (!sigHeader) {
         const challenge = {
           x402Version: 2,
           resource: { url: `${origin}${ep.path}`, description: ep.description, mimeType: 'application/json' },
-          accepts
+          accepts,
+          ...(seller ? { seller } : {})
         };
         const b64 = Buffer.from(JSON.stringify(challenge)).toString('base64');
         return sendJson(res, 402, challenge, { 'payment-required': b64 });
@@ -135,13 +249,46 @@ export function createServer(opts = {}) {
       if (!localCheck.ok) {
         return sendJson(res, 402, { error: 'payment_not_verified', reason: localCheck.reason, charged: false });
       }
-      const settled = await settleViaFacilitator(payment, matchedReq);
+      const proofKey = paymentProofKey(payment, localCheck);
+      if (proofKey && replayGuard.has(proofKey)) {
+        return sendJson(res, 409, {
+          error: 'payment_already_settled',
+          charged: false,
+          prior_receipt: replayGuard.get(proofKey)
+        });
+      }
+      const settled = await settleFn(payment, matchedReq);
       if (!settled.ok) {
         return sendJson(res, settled.status, { error: 'settlement_failed', charged: settled.charged, detail: settled.detail });
       }
-      const result = await ep.handler(params, { cfg, payment: settled.receipt });
-      const pr = Buffer.from(JSON.stringify(settled.receipt)).toString('base64');
-      return sendJson(res, 200, { ...result, payment_receipt: settled.receipt }, { 'payment-response': pr });
+      let result;
+      try {
+        result = await ep.handler(params, { cfg, payment: settled.receipt });
+      } catch (e) {
+        if (e instanceof ValidationError) {
+          return sendJson(res, 400, { error: e.code, message: e.message, detail: e.detail });
+        }
+        if (e instanceof UpstreamError) {
+          return sendJson(res, 502, { error: e.code, message: e.message, detail: e.detail });
+        }
+        return sendJson(res, 500, { error: 'internal_error', message: String(e?.message || e) });
+      }
+      const signed = receiptSigner.issueReceipt({
+        txHash: settled.receipt.transaction,
+        network: settled.receipt.network || INCENTIV_CHAIN.network,
+        scheme,
+        payer: settled.receipt.payer || localCheck.payer,
+        payTo: cfg.payTo,
+        amountAtomic: matchedReq.amount,
+        endpoint: ep.path,
+        evidenceHash: result.evidence_hash,
+        buyerAgentId
+      });
+      if (proofKey) {
+        replayGuard.claim(proofKey, { receipt_id: signed.receipt.receipt_id, tx_hash: settled.receipt.transaction, endpoint: ep.path });
+      }
+      const pr = Buffer.from(JSON.stringify({ settlement: settled.receipt, signed_receipt: signed })).toString('base64');
+      return sendJson(res, 200, { ...result, payment_receipt: settled.receipt, signed_receipt: signed }, { 'payment-response': pr });
     }
 
     try {

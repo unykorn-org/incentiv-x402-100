@@ -11,6 +11,7 @@ import { endpoints as ai } from './domains/10-intelligence.mjs';
 import { CANONICAL_TOKENS, INCENTIV_CHAIN } from './registry/mainnet.mjs';
 import { formatAtomic } from './lib/math.mjs';
 import { buildAcceptsForEndpoint } from './lib/x402-gate.mjs';
+import { buildSellerBlock } from './lib/erc8004.mjs';
 
 export const ENDPOINTS = Object.freeze([
   ...aa,
@@ -39,6 +40,7 @@ for (const ep of ENDPOINTS) {
 }
 
 export function buildWellKnownX402(origin, cfg) {
+  const seller = buildSellerBlock(origin, cfg);
   return {
     x402Version: 2,
     network: INCENTIV_CHAIN.network,
@@ -46,6 +48,7 @@ export function buildWellKnownX402(origin, cfg) {
     asset: CANONICAL_TOKENS.USDC.address,
     payTo: cfg.payTo,
     facilitator: INCENTIV_CHAIN.facilitatorUrl,
+    ...(seller ? { seller } : {}),
     total_endpoints: ENDPOINTS.length,
     services: ENDPOINTS.map((ep) => ({
       id: ep.id,
@@ -64,7 +67,7 @@ export function buildWellKnownX402(origin, cfg) {
   };
 }
 
-export function buildOpenApi(origin) {
+export function buildOpenApi(origin, cfg = {}) {
   const paths = {};
   for (const ep of ENDPOINTS) {
     paths[ep.path] = {
@@ -83,12 +86,14 @@ export function buildOpenApi(origin) {
           }
         },
         responses: {
-          200: { description: 'Verified result with SHA-256 evidence hash' },
-          402: { description: 'x402 v2 payment challenge (eip155:24101 USDC)' }
+          200: { description: 'Verified result with SHA-256 evidence hash and Ed25519 signed receipt' },
+          402: { description: 'x402 v2 payment challenge (eip155:24101 USDC)' },
+          409: { description: 'Payment proof already consumed (replay protection)' }
         }
       }
     };
   }
+  const seller = buildSellerBlock(origin, cfg);
   return {
     openapi: '3.1.0',
     info: {
@@ -97,6 +102,13 @@ export function buildOpenApi(origin) {
       description: '100 dedicated non-custodial x402 APIs built specifically for Incentiv Mainnet (eip155:24101).'
     },
     servers: [{ url: origin }],
+    'x-x402': {
+      network: INCENTIV_CHAIN.network,
+      discovery: `${origin}/.well-known/x402`,
+      well_known_incentiv: `${origin}/.well-known/x402-incentiv`,
+      receipts_keys: `${origin}/receipts/keys`
+    },
+    ...(seller ? { 'x-erc8004': seller } : {}),
     paths
   };
 }
