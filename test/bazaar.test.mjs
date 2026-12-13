@@ -208,6 +208,10 @@ test('server 402 includes extensions.bazaar and 200 surfaces EXTENSION-RESPONSES
     assert.equal(okRes.headers.get('extension-responses'), extRespB64);
     const body = await okRes.json();
     assert.deepEqual(body.bazaar_status, { status: 'success' });
+    assert.equal(body.erc8004_feedback_hint?.agent_id, 95721);
+    assert.equal(body.erc8004_feedback_hint?.scan_url, 'https://8004scan.io/agents/base/95721');
+    const prDecoded = JSON.parse(Buffer.from(okRes.headers.get('payment-response'), 'base64').toString('utf8'));
+    assert.equal(prDecoded.erc8004_feedback_hint?.agent_id, 95721);
   } finally {
     srv.close();
   }

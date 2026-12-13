@@ -325,7 +325,16 @@ export function createServer(opts = {}) {
       if (proofKey) {
         replayGuard.claim(proofKey, { receipt_id: signed.receipt.receipt_id, tx_hash: settled.receipt.transaction, endpoint: ep.path });
       }
-      const pr = Buffer.from(JSON.stringify({ settlement: settled.receipt, signed_receipt: signed })).toString('base64');
+      const feedbackHint = seller
+        ? {
+            erc8004_feedback_hint: {
+              agent_id: seller.agent_id,
+              registry: seller.registry,
+              scan_url: `https://8004scan.io/agents/base/${seller.agent_id}`
+            }
+          }
+        : {};
+      const pr = Buffer.from(JSON.stringify({ settlement: settled.receipt, signed_receipt: signed, ...feedbackHint })).toString('base64');
       const extraHeaders = { 'payment-response': pr };
       if (settled.extensionResponsesRaw) {
         extraHeaders['extension-responses'] = settled.extensionResponsesRaw;
@@ -340,6 +349,7 @@ export function createServer(opts = {}) {
           ...result,
           payment_receipt: settled.receipt,
           signed_receipt: signed,
+          ...feedbackHint,
           ...(settled.extensionResponses ? { bazaar_status: settled.extensionResponses.bazaar || settled.extensionResponses } : {})
         },
         extraHeaders
