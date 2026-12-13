@@ -61,8 +61,7 @@ const txPlan = {
 
 if (dryRun) {
   console.log(JSON.stringify({ dryRun: true, url, payTo: offer.payTo, amountUsdc: formatAtomic(amountAtomic, 6, 6), validUntil, txPlan: { ...txPlan, value: '0', gas: '120000' } }, null, 2));
-  process.exit(0);
-}
+} else {
 
 let signer;
 if (process.env.INCENTIV_BUYER_SIGNER_MODULE) {
@@ -107,3 +106,5 @@ console.log(JSON.stringify({
   explorer_address_url: `${INCENTIV_CHAIN.explorerWebUrl}/address/${offer.payTo}`,
   response: secondBody
 }, null, 2));
+if (!(second.status >= 200 && second.status < 300)) process.exitCode = 3;
+}
