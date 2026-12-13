@@ -1,0 +1,26 @@
+[Unit]
+Description=Incentiv x402 100-Endpoint Mainnet API Suite (non-custodial, eip155:24101)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/opt/incentiv-x402-100
+Environment=NODE_ENV=production
+Environment=PORT=4021
+Environment=INCENTIV_PAYTO=0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3
+Environment=INCENTIV_USEROP_ENABLED=true
+Environment=X402_FREE_PREVIEW=false
+Environment=PUBLIC_ORIGIN=https://incentiv.genesis402.com
+Environment=ERC8004_AGENT_ID=95721
+ExecStart=/usr/bin/node /opt/incentiv-x402-100/src/server.mjs
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

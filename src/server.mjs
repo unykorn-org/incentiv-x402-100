@@ -6,6 +6,7 @@ import { INCENTIV_CHAIN } from './registry/mainnet.mjs';
 import { ADDR_RE, UpstreamError, ValidationError } from './lib/math.mjs';
 import { buildAcceptsForEndpoint, settleViaFacilitator, verifyPaymentPayloadLocally } from './lib/x402-gate.mjs';
 import { buildA2AAgentCard, buildRegistrationCard, buildSellerBlock } from './lib/erc8004.mjs';
+import { buildBazaarExtension, sanitizeBazaarDescription, sanitizeBazaarTags } from './lib/bazaar.mjs';
 import {
   API_CATALOG_CONTENT_TYPE,
   SKILL_PATH,
@@ -225,10 +226,20 @@ export function createServer(opts = {}) {
       const accepts = buildAcceptsForEndpoint(ep, cfg);
       const seller = buildSellerBlock(origin, cfg);
       if (!sigHeader) {
+        const cleanTags = sanitizeBazaarTags(ep.tags);
         const challenge = {
           x402Version: 2,
-          resource: { url: `${origin}${ep.path}`, description: ep.description, mimeType: 'application/json' },
+          resource: {
+            url: `${origin}${ep.path}`,
+            description: sanitizeBazaarDescription(ep.description) || ep.title,
+            mimeType: 'application/json',
+            serviceName: 'Incentiv x402 Suite',
+            ...(cleanTags ? { tags: cleanTags } : {})
+          },
           accepts,
+          extensions: {
+            bazaar: buildBazaarExtension(ep)
+          },
           ...(seller ? { seller } : {})
         };
         const b64 = Buffer.from(JSON.stringify(challenge)).toString('base64');
@@ -288,7 +299,24 @@ export function createServer(opts = {}) {
         replayGuard.claim(proofKey, { receipt_id: signed.receipt.receipt_id, tx_hash: settled.receipt.transaction, endpoint: ep.path });
       }
       const pr = Buffer.from(JSON.stringify({ settlement: settled.receipt, signed_receipt: signed })).toString('base64');
-      return sendJson(res, 200, { ...result, payment_receipt: settled.receipt, signed_receipt: signed }, { 'payment-response': pr });
+      const extraHeaders = { 'payment-response': pr };
+      if (settled.extensionResponsesRaw) {
+        extraHeaders['extension-responses'] = settled.extensionResponsesRaw;
+      }
+      if (settled.extensionResponses?.bazaar) {
+        extraHeaders['x-incentiv-bazaar-status'] = String(settled.extensionResponses.bazaar.status || 'unknown');
+      }
+      return sendJson(
+        res,
+        200,
+        {
+          ...result,
+          payment_receipt: settled.receipt,
+          signed_receipt: signed,
+          ...(settled.extensionResponses ? { bazaar_status: settled.extensionResponses.bazaar || settled.extensionResponses } : {})
+        },
+        extraHeaders
+      );
     }
 
     try {
