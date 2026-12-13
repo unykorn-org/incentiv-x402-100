@@ -1,0 +1,19 @@
+{
+  "name": "incentiv-x402-100",
+  "version": "1.0.0",
+  "description": "100 dedicated non-custodial x402 API endpoints built for Incentiv Mainnet (eip155:24101): Account Abstraction, Unified Token Paymaster, TransferGate, Agent Registry, Native DEX, Hyperlane Bridge, CENT Staking, Explorer/Oracles, x402 Facilitator, and Chain Intelligence",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node --test test/suite.test.mjs",
+    "manifest": "node scripts/generate-manifest.mjs",
+    "verify:live": "node scripts/verify-live.mjs"
+  },
+  "dependencies": {
+    "viem": "2.58.10"
+  }
+}

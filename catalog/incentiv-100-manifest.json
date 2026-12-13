@@ -1,0 +1,3312 @@
+{
+  "schema": "incentiv-x402-100-manifest-v1",
+  "network": "eip155:24101",
+  "chain_id": 24101,
+  "asset": "0x16e43840d8D79896A389a3De85aB0B0210C05685",
+  "facilitator": "https://x402.incentiv.io",
+  "total_endpoints": 100,
+  "domains": {
+    "account-abstraction": 10,
+    "paymaster-gas": 10,
+    "transfer-gate": 10,
+    "agent-registry": 10,
+    "dex-swaps": 10,
+    "hyperlane-bridge": 10,
+    "cent-staking": 10,
+    "chain-explorer-oracles": 10,
+    "x402-protocol": 10,
+    "chain-intelligence": 10
+  },
+  "endpoints": [
+    {
+      "id": "aa-derive-smart-account",
+      "domain": "account-abstraction",
+      "method": "POST",
+      "path": "/incentiv/aa/derive-smart-account",
+      "title": "Derive Incentiv Smart Account",
+      "description": "Deterministically derives the ERC-4337 v0.7 smart-account address for an owner EOA via Incentiv AccountFactory and checks on-chain deployment.",
+      "price_atomic": "1000",
+      "price_usdc": "0.001000",
+      "tags": [
+        "incentiv",
+        "account-abstraction",
+        "erc4337",
+        "derive-smart-account"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string"
+          },
+          "salt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "owner"
+        ]
+      },
+      "exampleInput": {
+        "owner": "0x7d9a65d06dcc435a52D5880C6310Bd6E96c156DB",
+        "salt": "0"
+      }
+    },
+    {
+      "id": "aa-account-status",
+      "domain": "account-abstraction",
+      "method": "POST",
+      "path": "/incentiv/aa/account-status",
+      "title": "Smart Account Live Status",
+      "description": "Returns deployment status, factory verification, on-chain owner, EntryPoint nonce and deposit, native CENT, and USDC balance for a smart account.",
+      "price_atomic": "2000",
+      "price_usdc": "0.002000",
+      "tags": [
+        "incentiv",
+        "account-abstraction",
+        "erc4337",
+        "account-status"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "smartAccount": {
+            "type": "string"
+          },
+          "nonceKey": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "smartAccount"
+        ]
+      },
+      "exampleInput": {
+        "smartAccount": "0xa25adE464ad001faddfBF38EA3ba668177Beda9b",
+        "nonceKey": "0"
+      }
+    },
+    {
+      "id": "aa-account-owner",
+      "domain": "account-abstraction",
+      "method": "POST",
+      "path": "/incentiv/aa/account-owner",
+      "title": "Read Smart Account Owner",
+      "description": "Reads the on-chain owner() of a deployed Incentiv smart account and checks bytecode presence.",
+      "price_atomic": "1000",
+      "price_usdc": "0.001000",
+      "tags": [
+        "incentiv",
+        "account-abstraction",
+        "erc4337",
+        "account-owner"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "smartAccount": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "smartAccount"
+        ]
+      },
+      "exampleInput": {
+        "smartAccount": "0xa25adE464ad001faddfBF38EA3ba668177Beda9b"
+      }
+    },
+    {
+      "id": "aa-account-nonce",
+      "domain": "account-abstraction",
+      "method": "POST",
+      "path": "/incentiv/aa/account-nonce",
+      "title": "Read EntryPoint Nonce Lane",
+      "description": "Reads EntryPoint v0.7 getNonce(sender, key) directly or derives the x402 deadline-bound nonce key from (paymentId, validUntil).",
+      "price_atomic": "1000",
+      "price_usdc": "0.001000",
+      "tags": [
+        "incentiv",
+        "account-abstraction",
+        "erc4337",
+        "account-nonce"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sender": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string"
+          },
+          "paymentId": {
+            "type": "string"
+          },
+          "validUntil": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "sender"
+        ]
+      },
+      "exampleInput": {
+        "sender": "0xa25adE464ad001faddfBF38EA3ba668177Beda9b",
+        "key": "0"
+      }
+    },
+    {
+      "id": "aa-entrypoint-deposit",
+      "domain": "account-abstraction",
+      "method": "POST",
+      "path": "/incentiv/aa/entrypoint-deposit",
+      "title": "EntryPoint Deposit Balance",
+      "description": "Queries EntryPoint v0.7 balanceOf(account) to check prefunded gas deposits in CENT.",
+      "price_atomic": "1000",
+      "price_usdc": "0.001000",
+      "tags": [
+        "incentiv",
+        "account-abstraction",
+        "erc4337",
+        "entrypoint-deposit"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "account": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "account"
+        ]
+      },
+      "exampleInput": {
+        "account": "0x43000f785EB43BcB4961C5c70276eD00e088972c"
+      }
+    },
+    {
+      "id": "aa-beacon-version-check",
+      "domain": "account-abstraction",
+      "method": "POST",
+      "path": "/incentiv/aa/beacon-version-check",
+      "title": "Verify AA Core Bytecode Hashes",
+      "description": "Reads live bytecode from EntryPoint, AccountFactory, AccountBeacon, and AccountImplementation on Incentiv and compares keccak256 hashes against pinned mainnet manifest values.",
+      "price_atomic": "1500",
+      "price_usdc": "0.001500",
+      "tags": [
+        "incentiv",
+        "account-abstraction",
+        "erc4337",
+        "beacon-version-check"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "exampleInput": {}
+    },
+    {
+      "id": "aa-build-transfer-userop",
+      "domain": "account-abstraction",
+      "method": "POST",
+      "path": "/incentiv/aa/build-transfer-userop",
+      "title": "Build Unsigned Transfer UserOperation",
+      "description": "Builds an unsigned ERC-4337 v0.7 executeBatch UserOperation for an ERC-20 transfer (or native CENT transfer) and computes its EntryPoint v0.7 sign_hash.",
+      "price_atomic": "2000",
+      "price_usdc": "0.002000",
+      "tags": [
+        "incentiv",
+        "account-abstraction",
+        "erc4337",
+        "build-transfer-userop"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          },
+          "amountAtomic": {
+            "type": "string"
+          },
+          "token": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "owner",
+          "to",
+          "amountAtomic"
+        ]
+      },
+      "exampleInput": {
+        "owner": "0x7d9a65d06dcc435a52D5880C6310Bd6E96c156DB",
+        "to": "0x3eC61c5633BBD7Afa9144C6610930489736a72d4",
+        "amountAtomic": "1000",
+        "token": "USDC"
+      }
+    },
+    {
+      "id": "aa-build-batch-userop",
+      "domain": "account-abstraction",
+      "method": "POST",
+      "path": "/incentiv/aa/build-batch-userop",
+      "title": "Build Unsigned Multi-Call UserOperation",
+      "description": "Builds an unsigned ERC-4337 v0.7 executeBatch UserOperation from up to 8 {to, valueWei, data} calls and computes EntryPoint v0.7 sign_hash.",
+      "price_atomic": "2500",
+      "price_usdc": "0.002500",
+      "tags": [
+        "incentiv",
+        "account-abstraction",
+        "erc4337",
+        "build-batch-userop"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string"
+          },
+          "calls": {
+            "type": "array"
+          }
+        },
+        "required": [
+          "owner",
+          "calls"
+        ]
+      },
+      "exampleInput": {
+        "owner": "0x7d9a65d06dcc435a52D5880C6310Bd6E96c156DB",
+        "calls": [
+          {
+            "to": "0x16e43840d8D79896A389a3De85aB0B0210C05685",
+            "valueWei": "0",
+            "data": "0xa9059cbb000000000000000000000000fcc1d28ad797d65cddb2a7219c5be6b062653cb300000000000000000000000000000000000000000000000000000000000003e8"
+          }
+        ]
+      }
+    },
+    {
+      "id": "aa-estimate-userop-gas",
+      "domain": "account-abstraction",
+      "method": "POST",
+      "path": "/incentiv/aa/estimate-userop-gas",
+      "title": "Estimate UserOperation Gas via Bundler",
+      "description": "Queries Incentiv Bundler eth_supportedEntryPoints and estimates gas via eth_estimateUserOperationGas for a supplied or sample UserOperation.",
+      "price_atomic": "2500",
+      "price_usdc": "0.002500",
+      "tags": [
+        "incentiv",
+        "account-abstraction",
+        "erc4337",
+        "estimate-userop-gas"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sender": {
+            "type": "string"
+          },
+          "callData": {
+            "type": "string"
+          },
+          "userOperation": {
+            "type": "object"
+          }
+        }
+      },
+      "exampleInput": {
+        "sender": "0xa25adE464ad001faddfBF38EA3ba668177Beda9b"
+      }
+    },
+    {
+      "id": "aa-decode-userop-calldata",
+      "domain": "account-abstraction",
+      "method": "POST",
+      "path": "/incentiv/aa/decode-userop-calldata",
+      "title": "Decode & Verify Canonical UserOp Calldata",
+      "description": "Canonically decodes Incentiv Smart Account execute/executeBatch calldata, rejecting trailing bytes or array mismatches and decoding inner ERC-20 transfer/approve calls.",
+      "price_atomic": "1000",
+      "price_usdc": "0.001000",
+      "tags": [
+        "incentiv",
+        "account-abstraction",
+        "erc4337",
+        "decode-userop-calldata"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "callData": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "callData"
+        ]
+      },
+      "exampleInput": {
+        "callData": "0x47e1da2a000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000a000000000000000000000000000000000000000000000000000000000000000e0000000000000000000000000000000000000000000000000000000000000000100000000000000000000000016e43840d8d79896a389a3de85ab0b0210c0568500000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000044a9059cbb000000000000000000000000fcc1d28ad797d65cddb2a7219c5be6b062653cb300000000000000000000000000000000000000000000000000000000000007d000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "pm-config",
+      "domain": "paymaster-gas",
+      "method": "POST",
+      "path": "/incentiv/paymaster/config",
+      "title": "Unified Token Paymaster Configuration",
+      "description": "Reads live on-chain configuration of Incentiv UnifiedTokenPaymaster: quoter, WCENT, USDC token, pool fee, minPaymentUsdc, overheadGas, maxVerificationGas, and EntryPoint deposit.",
+      "price_atomic": "1000",
+      "price_usdc": "0.001000",
+      "tags": [
+        "incentiv",
+        "paymaster",
+        "gas",
+        "config"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "exampleInput": {}
+    },
+    {
+      "id": "pm-deposit",
+      "domain": "paymaster-gas",
+      "method": "POST",
+      "path": "/incentiv/paymaster/deposit",
+      "title": "Paymaster Liquidity & Ops Capacity",
+      "description": "Reads UnifiedTokenPaymaster EntryPoint deposit and live gasPrice to compute how many average UserOperations the paymaster deposit can sponsor.",
+      "price_atomic": "1000",
+      "price_usdc": "0.001000",
+      "tags": [
+        "incentiv",
+        "paymaster",
+        "gas",
+        "deposit"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "gasPerUserOp": {
+            "type": "string"
+          }
+        }
+      },
+      "exampleInput": {
+        "gasPerUserOp": "250000"
+      }
+    },
+    {
+      "id": "pm-token-check",
+      "domain": "paymaster-gas",
+      "method": "POST",
+      "path": "/incentiv/paymaster/token-check",
+      "title": "Paymaster Allowed Payment Tokens",
+      "description": "Checks allowedPaymentToken(address) on Incentiv UnifiedTokenPaymaster for one token or all canonical bridged tokens.",
+      "price_atomic": "1000",
+      "price_usdc": "0.001000",
+      "tags": [
+        "incentiv",
+        "paymaster",
+        "gas",
+        "token-check"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string"
+          }
+        }
+      },
+      "exampleInput": {
+        "token": "USDC"
+      }
+    },
+    {
+      "id": "pm-quote-usdc-gas",
+      "domain": "paymaster-gas",
+      "method": "POST",
+      "path": "/incentiv/paymaster/quote-usdc-gas",
+      "title": "Quote USDC Gas Fee via Paymaster",
+      "description": "Calls paymaster.requiredPaymentUsdc(billableGas) live on-chain and compares against minPaymentUsdc.",
+      "price_atomic": "1500",
+      "price_usdc": "0.001500",
+      "tags": [
+        "incentiv",
+        "paymaster",
+        "gas",
+        "quote-usdc-gas"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "billableGas": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "billableGas"
+        ]
+      },
+      "exampleInput": {
+        "billableGas": "260000"
+      }
+    },
+    {
+      "id": "pm-gas-payment-options",
+      "domain": "paymaster-gas",
+      "method": "POST",
+      "path": "/incentiv/paymaster/gas-payment-options",
+      "title": "Live Gas Payment Options (CENT vs USDC)",
+      "description": "Returns live Incentiv gas price, priority fee, EOA USDC transfer CENT estimate, and UnifiedTokenPaymaster USDC fee options.",
+      "price_atomic": "1500",
+      "price_usdc": "0.001500",
+      "tags": [
+        "incentiv",
+        "paymaster",
+        "gas",
+        "gas-payment-options"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "exampleInput": {}
+    },
+    {
+      "id": "pm-compare-eoa-vs-userop",
+      "domain": "paymaster-gas",
+      "method": "POST",
+      "path": "/incentiv/paymaster/compare-eoa-vs-userop",
+      "title": "Compare EOA vs Smart-Account x402 Cost",
+      "description": "Integer-only comparison of paying an x402 call via incentiv-eoa-tx (USDC + CENT gas) vs incentiv-userop (USDC + paymaster USDC gas), converted via live DEX quote.",
+      "price_atomic": "2000",
+      "price_usdc": "0.002000",
+      "tags": [
+        "incentiv",
+        "paymaster",
+        "gas",
+        "compare-eoa-vs-userop"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "amountUsdc": {
+            "type": "string"
+          },
+          "billableGas": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "amountUsdc"
+        ]
+      },
+      "exampleInput": {
+        "amountUsdc": "0.002",
+        "billableGas": "260000"
+      }
+    },
+    {
+      "id": "pm-basefee-telemetry",
+      "domain": "paymaster-gas",
+      "method": "POST",
+      "path": "/incentiv/paymaster/basefee-telemetry",
+      "title": "MinBaseFeeGovernor & Block Gas Telemetry",
+      "description": "Reads the latest 5 Incentiv Mainnet blocks to report dynamic baseFeePerGas, eth_gasPrice, gas utilization bps, and block timestamps.",
+      "price_atomic": "1500",
+      "price_usdc": "0.001500",
+      "tags": [
+        "incentiv",
+        "paymaster",
+        "gas",
+        "basefee-telemetry"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "blocks": {
+            "type": "integer"
+          }
+        }
+      },
+      "exampleInput": {
+        "blocks": 5
+      }
+    },
+    {
+      "id": "pm-cent-budget-planner",
+      "domain": "paymaster-gas",
+      "method": "POST",
+      "path": "/incentiv/paymaster/cent-budget-planner",
+      "title": "EOA CENT & USDC Gas Budget Planner",
+      "description": "Computes exact expected and 2x-headroom native CENT required for N transactions and quotes the equivalent USDC swap input via QuoterV3.",
+      "price_atomic": "1500",
+      "price_usdc": "0.001500",
+      "tags": [
+        "incentiv",
+        "paymaster",
+        "gas",
+        "cent-budget-planner"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "txCount": {
+            "type": "integer"
+          },
+          "gasPerTx": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "txCount"
+        ]
+      },
+      "exampleInput": {
+        "txCount": 100,
+        "gasPerTx": "65000"
+      }
+    },
+    {
+      "id": "pm-health",
+      "domain": "paymaster-gas",
+      "method": "POST",
+      "path": "/incentiv/paymaster/health",
+      "title": "Paymaster & Bundler Readiness Check",
+      "description": "Verifies UnifiedTokenPaymaster bytecode hash, EntryPoint deposit > 0, USDC allowed, and Bundler eth_supportedEntryPoints.",
+      "price_atomic": "1000",
+      "price_usdc": "0.001000",
+      "tags": [
+        "incentiv",
+        "paymaster",
+        "gas",
+        "health"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "exampleInput": {}
+    },
+    {
+      "id": "pm-simulate-paymaster-op",
+      "domain": "paymaster-gas",
+      "method": "POST",
+      "path": "/incentiv/paymaster/simulate-paymaster-op",
+      "title": "Simulate Paymaster-Sponsored USDC UserOp",
+      "description": "Constructs a paymaster-sponsored USDC executeBatch UserOperation for a smart account and simulates gas via live Bundler eth_estimateUserOperationGas.",
+      "price_atomic": "3000",
+      "price_usdc": "0.003000",
+      "tags": [
+        "incentiv",
+        "paymaster",
+        "gas",
+        "simulate-paymaster-op"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sender": {
+            "type": "string"
+          },
+          "payTo": {
+            "type": "string"
+          },
+          "amountAtomic": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "sender",
+          "payTo",
+          "amountAtomic"
+        ]
+      },
+      "exampleInput": {
+        "sender": "0xa25adE464ad001faddfBF38EA3ba668177Beda9b",
+        "payTo": "0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3",
+        "amountAtomic": "2000"
+      }
+    },
+    {
+      "id": "gate-screen-address",
+      "domain": "transfer-gate",
+      "method": "POST",
+      "path": "/incentiv/gate/screen-address",
+      "title": "TransferGate Address Screening",
+      "description": "Screens an address against TransferGate.globalBlacklist and runs a synthetic USDC transfer approval probe.",
+      "price_atomic": "2000",
+      "price_usdc": "0.002000",
+      "tags": [
+        "incentiv",
+        "transfer-gate",
+        "compliance",
+        "screen-address"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "address": {
+            "type": "string"
+          },
+          "token": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "address"
+        ]
+      },
+      "exampleInput": {
+        "address": "0x7d9a65d06dcc435a52D5880C6310Bd6E96c156DB",
+        "token": "USDC"
+      }
+    },
+    {
+      "id": "gate-check-transfer",
+      "domain": "transfer-gate",
+      "method": "POST",
+      "path": "/incentiv/gate/check-transfer",
+      "title": "Check ERC-20 Transfer Approval",
+      "description": "Simulates TransferGate.checkApproval for an ERC-20 transfer(to, amountAtomic) and returns the exact ApprovalResult and reason enum.",
+      "price_atomic": "2000",
+      "price_usdc": "0.002000",
+      "tags": [
+        "incentiv",
+        "transfer-gate",
+        "compliance",
+        "check-transfer"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          },
+          "amountAtomic": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "to",
+          "amountAtomic"
+        ]
+      },
+      "exampleInput": {
+        "token": "USDC",
+        "to": "0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3",
+        "amountAtomic": "2000"
+      }
+    },
+    {
+      "id": "gate-check-batch",
+      "domain": "transfer-gate",
+      "method": "POST",
+      "path": "/incentiv/gate/check-batch",
+      "title": "Check Batch Call Approvals",
+      "description": "Runs TransferGate.checkApproval across up to 10 { target, valueWei, data } calls in parallel.",
+      "price_atomic": "3000",
+      "price_usdc": "0.003000",
+      "tags": [
+        "incentiv",
+        "transfer-gate",
+        "compliance",
+        "check-batch"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "calls": {
+            "type": "array"
+          }
+        },
+        "required": [
+          "calls"
+        ]
+      },
+      "exampleInput": {
+        "calls": [
+          {
+            "target": "0x16e43840d8D79896A389a3De85aB0B0210C05685",
+            "valueWei": "0",
+            "data": "0xa9059cbb000000000000000000000000fcc1d28ad797d65cddb2a7219c5be6b062653cb300000000000000000000000000000000000000000000000000000000000007d0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gate-check-x402-payment",
+      "domain": "transfer-gate",
+      "method": "POST",
+      "path": "/incentiv/gate/check-x402-payment",
+      "title": "Pre-Screen x402 Payment on TransferGate",
+      "description": "Checks globalBlacklist on payer/payTo and TransferGate.checkApproval for the USDC payment call before broadcasting an x402 settlement.",
+      "price_atomic": "2000",
+      "price_usdc": "0.002000",
+      "tags": [
+        "incentiv",
+        "transfer-gate",
+        "compliance",
+        "check-x402-payment"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "payTo": {
+            "type": "string"
+          },
+          "amountAtomic": {
+            "type": "string"
+          },
+          "payer": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "payTo",
+          "amountAtomic"
+        ]
+      },
+      "exampleInput": {
+        "payTo": "0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3",
+        "amountAtomic": "2000",
+        "payer": "0x7d9a65d06dcc435a52D5880C6310Bd6E96c156DB"
+      }
+    },
+    {
+      "id": "gate-check-swap",
+      "domain": "transfer-gate",
+      "method": "POST",
+      "path": "/incentiv/gate/check-swap",
+      "title": "Pre-Screen DEX Swap on TransferGate",
+      "description": "Runs TransferGate.checkApproval for both approve(SwapRouter, amount) and SwapRouter.exactInputSingle.",
+      "price_atomic": "2500",
+      "price_usdc": "0.002500",
+      "tags": [
+        "incentiv",
+        "transfer-gate",
+        "compliance",
+        "check-swap"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tokenIn": {
+            "type": "string"
+          },
+          "tokenOut": {
+            "type": "string"
+          },
+          "amountInAtomic": {
+            "type": "string"
+          },
+          "recipient": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "amountInAtomic",
+          "recipient"
+        ]
+      },
+      "exampleInput": {
+        "tokenIn": "USDC",
+        "tokenOut": "WCENT",
+        "amountInAtomic": "100000",
+        "recipient": "0x7d9a65d06dcc435a52D5880C6310Bd6E96c156DB"
+      }
+    },
+    {
+      "id": "gate-check-bridge",
+      "domain": "transfer-gate",
+      "method": "POST",
+      "path": "/incentiv/gate/check-bridge",
+      "title": "Pre-Screen Hyperlane Bridge-Out on TransferGate",
+      "description": "Checks TransferGate.checkApproval for a Hyperlane transferRemote call leaving Incentiv.",
+      "price_atomic": "2500",
+      "price_usdc": "0.002500",
+      "tags": [
+        "incentiv",
+        "transfer-gate",
+        "compliance",
+        "check-bridge"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string"
+          },
+          "remoteChain": {
+            "type": "string"
+          },
+          "recipient": {
+            "type": "string"
+          },
+          "amountAtomic": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "recipient",
+          "amountAtomic"
+        ]
+      },
+      "exampleInput": {
+        "symbol": "USDC",
+        "remoteChain": "base",
+        "recipient": "0x7d9a65d06dcc435a52D5880C6310Bd6E96c156DB",
+        "amountAtomic": "1000000"
+      }
+    },
+    {
+      "id": "gate-blacklist-batch",
+      "domain": "transfer-gate",
+      "method": "POST",
+      "path": "/incentiv/gate/blacklist-batch",
+      "title": "Batch Global Blacklist Screening",
+      "description": "Queries TransferGate.globalBlacklist(address) for up to 25 addresses in parallel.",
+      "price_atomic": "2500",
+      "price_usdc": "0.002500",
+      "tags": [
+        "incentiv",
+        "transfer-gate",
+        "compliance",
+        "blacklist-batch"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "addresses": {
+            "type": "array"
+          }
+        },
+        "required": [
+          "addresses"
+        ]
+      },
+      "exampleInput": {
+        "addresses": [
+          "0x7d9a65d06dcc435a52D5880C6310Bd6E96c156DB",
+          "0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3"
+        ]
+      }
+    },
+    {
+      "id": "gate-escrow-risk",
+      "domain": "transfer-gate",
+      "method": "POST",
+      "path": "/incentiv/gate/escrow-risk",
+      "title": "TransferGate Escrow & Rejection Classification",
+      "description": "Evaluates sender + recipient against TransferGate and classifies execution risk (CLEAR, ESCROW_PENDING, BLOCKED_BLACKLIST, BLOCKED_WHITELIST).",
+      "price_atomic": "2500",
+      "price_usdc": "0.002500",
+      "tags": [
+        "incentiv",
+        "transfer-gate",
+        "compliance",
+        "escrow-risk"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          },
+          "token": {
+            "type": "string"
+          },
+          "amountAtomic": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "from",
+          "to"
+        ]
+      },
+      "exampleInput": {
+        "from": "0x7d9a65d06dcc435a52D5880C6310Bd6E96c156DB",
+        "to": "0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3",
+        "token": "USDC",
+        "amountAtomic": "10000"
+      }
+    },
+    {
+      "id": "gate-counterparty-pair",
+      "domain": "transfer-gate",
+      "method": "POST",
+      "path": "/incentiv/gate/counterparty-pair",
+      "title": "Bidirectional Counterparty Gate Check",
+      "description": "Runs TransferGate.checkApproval and globalBlacklist checks in both directions (A->B and B->A) for a token and amount.",
+      "price_atomic": "2500",
+      "price_usdc": "0.002500",
+      "tags": [
+        "incentiv",
+        "transfer-gate",
+        "compliance",
+        "counterparty-pair"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "addressA": {
+            "type": "string"
+          },
+          "addressB": {
+            "type": "string"
+          },
+          "token": {
+            "type": "string"
+          },
+          "amountAtomic": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "addressA",
+          "addressB"
+        ]
+      },
+      "exampleInput": {
+        "addressA": "0x7d9a65d06dcc435a52D5880C6310Bd6E96c156DB",
+        "addressB": "0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3",
+        "token": "USDC",
+        "amountAtomic": "5000"
+      }
+    },
+    {
+      "id": "gate-policy-report",
+      "domain": "transfer-gate",
+      "method": "POST",
+      "path": "/incentiv/gate/policy-report",
+      "title": "TransferGate Contract & Policy Audit",
+      "description": "Verifies TransferGate bytecode hash against Incentiv Mainnet manifest, lists all 7 ApprovalResult enums, and executes a live USDC probe.",
+      "price_atomic": "1500",
+      "price_usdc": "0.001500",
+      "tags": [
+        "incentiv",
+        "transfer-gate",
+        "compliance",
+        "policy-report"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "exampleInput": {}
+    },
+    {
+      "id": "agents-registry-status",
+      "domain": "agent-registry",
+      "method": "POST",
+      "path": "/incentiv/agents/registry-status",
+      "title": "Incentiv AgentRegistry Contract Status",
+      "description": "Reads EIP-1967 implementation slot, maxAgentsPerParent, eip712Domain, and isAccountFactory from Incentiv AgentRegistry.",
+      "price_atomic": "1000",
+      "price_usdc": "0.001000",
+      "tags": [
+        "incentiv",
+        "agent-registry",
+        "incentiv-mcp",
+        "registry-status"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "exampleInput": {}
+    },
+    {
+      "id": "agents-parent-lookup",
+      "domain": "agent-registry",
+      "method": "POST",
+      "path": "/incentiv/agents/parent-lookup",
+      "title": "AgentRegistry Parent & Sub-Agent Lookup",
+      "description": "Queries AgentRegistry.parentOf, agentsOf, agentCount, and isIncentivAccount for a smart account address.",
+      "price_atomic": "1500",
+      "price_usdc": "0.001500",
+      "tags": [
+        "incentiv",
+        "agent-registry",
+        "incentiv-mcp",
+        "parent-lookup"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "account": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "account"
+        ]
+      },
+      "exampleInput": {
+        "account": "0xa25adE464ad001faddfBF38EA3ba668177Beda9b"
+      }
+    },
+    {
+      "id": "agents-nonce-status",
+      "domain": "agent-registry",
+      "method": "POST",
+      "path": "/incentiv/agents/nonce-status",
+      "title": "AgentRegistry & EntryPoint Nonce Status",
+      "description": "Reads AgentRegistry.nonces(account) alongside EntryPoint.getNonce(account, 0) for consent-revocation planning.",
+      "price_atomic": "1000",
+      "price_usdc": "0.001000",
+      "tags": [
+        "incentiv",
+        "agent-registry",
+        "incentiv-mcp",
+        "nonce-status"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "account": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "account"
+        ]
+      },
+      "exampleInput": {
+        "account": "0xa25adE464ad001faddfBF38EA3ba668177Beda9b"
+      }
+    },
+    {
+      "id": "agents-link-digests",
+      "domain": "agent-registry",
+      "method": "POST",
+      "path": "/incentiv/agents/link-digests",
+      "title": "Compute AgentRegistry EIP-712 Link Digests",
+      "description": "Reads parentLinkDigest and agentLinkDigest live from AgentRegistry for non-custodial offline EIP-712 consent signing.",
+      "price_atomic": "1500",
+      "price_usdc": "0.001500",
+      "tags": [
+        "incentiv",
+        "agent-registry",
+        "incentiv-mcp",
+        "link-digests"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "parent": {
+            "type": "string"
+          },
+          "agent": {
+            "type": "string"
+          },
+          "deadlineSeconds": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "parent",
+          "agent"
+        ]
+      },
+      "exampleInput": {
+        "parent": "0xa25adE464ad001faddfBF38EA3ba668177Beda9b",
+        "agent": "0xa25adE464ad001faddfBF38EA3ba668177Beda9b",
+        "deadlineSeconds": 3600
+      }
+    },
+    {
+      "id": "agents-verify-link-event",
+      "domain": "agent-registry",
+      "method": "POST",
+      "path": "/incentiv/agents/verify-link-event",
+      "title": "Verify AgentRegistry Transaction Events",
+      "description": "Fetches a transaction receipt on Incentiv and decodes AgentLinked, AgentUnlinked, and NonceInvalidated events from AgentRegistry.",
+      "price_atomic": "1500",
+      "price_usdc": "0.001500",
+      "tags": [
+        "incentiv",
+        "agent-registry",
+        "incentiv-mcp",
+        "verify-link-event"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "txHash": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "txHash"
+        ]
+      },
+      "exampleInput": {
+        "txHash": "0xd57eb21a4012bb7a23a74bb87cdb64931f90bfa6b79c5d616b27442b0009c17b"
+      }
+    },
+    {
+      "id": "agents-validate-mcp-policy",
+      "domain": "agent-registry",
+      "method": "POST",
+      "path": "/incentiv/agents/validate-mcp-policy",
+      "title": "Validate incentiv-mcp Spending Policy",
+      "description": "Validates an incentiv-mcp v0.4.0 local wallet policy JSON for safe trustedRpcOrigins, integer limits, expiration, and zero embedded secrets.",
+      "price_atomic": "1000",
+      "price_usdc": "0.001000",
+      "tags": [
+        "incentiv",
+        "agent-registry",
+        "incentiv-mcp",
+        "validate-mcp-policy"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "policy": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "policy"
+        ]
+      },
+      "exampleInput": {
+        "policy": {
+          "expiresAt": "2027-01-01T00:00:00Z",
+          "trustedRpcOrigins": [
+            "https://rpc.incentiv.io"
+          ],
+          "maxUsdcPerTxAtomic": "10000",
+          "dailyUsdcCapAtomic": "500000"
+        }
+      }
+    },
+    {
+      "id": "agents-generate-mcp-policy",
+      "domain": "agent-registry",
+      "method": "POST",
+      "path": "/incentiv/agents/generate-mcp-policy",
+      "title": "Generate Hardened incentiv-mcp Policy",
+      "description": "Generates a least-privilege incentiv-mcp v0.4.0 policy JSON with integer USDC/CENT caps, trusted RPC origin, and finite expiration.",
+      "price_atomic": "1500",
+      "price_usdc": "0.001500",
+      "tags": [
+        "incentiv",
+        "agent-registry",
+        "incentiv-mcp",
+        "generate-mcp-policy"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "maxUsdcPerCall": {
+            "type": "string"
+          },
+          "dailyUsdcCap": {
+            "type": "string"
+          },
+          "validDays": {
+            "type": "integer"
+          }
+        }
+      },
+      "exampleInput": {
+        "maxUsdcPerCall": "0.05",
+        "dailyUsdcCap": "2.00",
+        "validDays": 30
+      }
+    },
+    {
+      "id": "agents-readiness-audit",
+      "domain": "agent-registry",
+      "method": "POST",
+      "path": "/incentiv/agents/readiness-audit",
+      "title": "Full Incentiv Agent Wallet Readiness Audit",
+      "description": "Runs an end-to-end readiness check for an owner EOA: derives smart account, checks deployment, AgentRegistry link, TransferGate blacklist, and USDC/CENT balances.",
+      "price_atomic": "3000",
+      "price_usdc": "0.003000",
+      "tags": [
+        "incentiv",
+        "agent-registry",
+        "incentiv-mcp",
+        "readiness-audit"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "owner"
+        ]
+      },
+      "exampleInput": {
+        "owner": "0x7d9a65d06dcc435a52D5880C6310Bd6E96c156DB"
+      }
+    },
+    {
+      "id": "agents-spend-envelope",
+      "domain": "agent-registry",
+      "method": "POST",
+      "path": "/incentiv/agents/spend-envelope",
+      "title": "Agent x402 Call Capacity Envelope",
+      "description": "Calculates exact integer maximum calls an EOA or Smart Account can execute at a given USDC call price under live gas conditions.",
+      "price_atomic": "2000",
+      "price_usdc": "0.002000",
+      "tags": [
+        "incentiv",
+        "agent-registry",
+        "incentiv-mcp",
+        "spend-envelope"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "address": {
+            "type": "string"
+          },
+          "pricePerCallUsdc": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "address"
+        ]
+      },
+      "exampleInput": {
+        "address": "0x7d9a65d06dcc435a52D5880C6310Bd6E96c156DB",
+        "pricePerCallUsdc": "0.002"
+      }
+    },
+    {
+      "id": "agents-erc8004-map",
+      "domain": "agent-registry",
+      "method": "POST",
+      "path": "/incentiv/agents/erc8004-map",
+      "title": "Generate ERC-8004 × Incentiv Agent Service Card",
+      "description": "Builds an A2A / ERC-8004 compatible service registration block binding an Incentiv smart account, x402 endpoint, and eip155:24101 payTo.",
+      "price_atomic": "1500",
+      "price_usdc": "0.001500",
+      "tags": [
+        "incentiv",
+        "agent-registry",
+        "incentiv-mcp",
+        "erc8004-map"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "owner": {
+            "type": "string"
+          },
+          "endpointUrl": {
+            "type": "string"
+          },
+          "payTo": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "owner",
+          "endpointUrl"
+        ]
+      },
+      "exampleInput": {
+        "name": "Incentiv Research Agent",
+        "owner": "0x7d9a65d06dcc435a52D5880C6310Bd6E96c156DB",
+        "endpointUrl": "https://twin.unykorn.org/v1/chat/completions",
+        "payTo": "0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3"
+      }
+    },
+    {
+      "id": "dex-pools-overview",
+      "domain": "dex-swaps",
+      "method": "POST",
+      "path": "/incentiv/dex/pools-overview",
+      "title": "Canonical Incentiv DEX Pools Overview",
+      "description": "Reads live slot0, liquidity, token0, token1, and fee across all 5 canonical Incentiv Uniswap V3 pools.",
+      "price_atomic": "2000",
+      "price_usdc": "0.002000",
+      "tags": [
+        "incentiv",
+        "dex",
+        "uniswap-v3",
+        "pools-overview"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "exampleInput": {}
+    },
+    {
+      "id": "dex-pool-state",
+      "domain": "dex-swaps",
+      "method": "POST",
+      "path": "/incentiv/dex/pool-state",
+      "title": "Single DEX Pool Live State",
+      "description": "Looks up any Uniswap V3 pool on Incentiv via DEX Factory and reads live slot0 and liquidity.",
+      "price_atomic": "1500",
+      "price_usdc": "0.001500",
+      "tags": [
+        "incentiv",
+        "dex",
+        "uniswap-v3",
+        "pool-state"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tokenA": {
+            "type": "string"
+          },
+          "tokenB": {
+            "type": "string"
+          },
+          "fee": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "tokenA",
+          "tokenB"
+        ]
+      },
+      "exampleInput": {
+        "tokenA": "USDC",
+        "tokenB": "WCENT",
+        "fee": 3000
+      }
+    },
+    {
+      "id": "dex-quote-exact-in",
+      "domain": "dex-swaps",
+      "method": "POST",
+      "path": "/incentiv/dex/quote-exact-in",
+      "title": "DEX Quote Exact Input",
+      "description": "Calls QuoterV3.quoteExactInputSingle live on Incentiv Mainnet.",
+      "price_atomic": "1500",
+      "price_usdc": "0.001500",
+      "tags": [
+        "incentiv",
+        "dex",
+        "uniswap-v3",
+        "quote-exact-in"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tokenIn": {
+            "type": "string"
+          },
+          "tokenOut": {
+            "type": "string"
+          },
+          "amountInAtomic": {
+            "type": "string"
+          },
+          "fee": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "tokenIn",
+          "tokenOut",
+          "amountInAtomic"
+        ]
+      },
+      "exampleInput": {
+        "tokenIn": "USDC",
+        "tokenOut": "WCENT",
+        "amountInAtomic": "100000",
+        "fee": 3000
+      }
+    },
+    {
+      "id": "dex-quote-exact-out",
+      "domain": "dex-swaps",
+      "method": "POST",
+      "path": "/incentiv/dex/quote-exact-out",
+      "title": "DEX Quote Exact Output",
+      "description": "Calls QuoterV3.quoteExactOutputSingle live on Incentiv Mainnet.",
+      "price_atomic": "1500",
+      "price_usdc": "0.001500",
+      "tags": [
+        "incentiv",
+        "dex",
+        "uniswap-v3",
+        "quote-exact-out"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tokenIn": {
+            "type": "string"
+          },
+          "tokenOut": {
+            "type": "string"
+          },
+          "amountOutAtomic": {
+            "type": "string"
+          },
+          "fee": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "tokenIn",
+          "tokenOut",
+          "amountOutAtomic"
+        ]
+      },
+      "exampleInput": {
+        "tokenIn": "USDC",
+        "tokenOut": "WCENT",
+        "amountOutAtomic": "10000000000000000000",
+        "fee": 3000
+      }
+    },
+    {
+      "id": "dex-quote-multihop",
+      "domain": "dex-swaps",
+      "method": "POST",
+      "path": "/incentiv/dex/quote-multihop",
+      "title": "DEX Multi-Hop Quote via WCENT",
+      "description": "Encodes a 2-hop Uniswap V3 path (tokenIn -> WCENT -> tokenOut at 0.3% fee) and quotes live via QuoterV3.quoteExactInput.",
+      "price_atomic": "2000",
+      "price_usdc": "0.002000",
+      "tags": [
+        "incentiv",
+        "dex",
+        "uniswap-v3",
+        "quote-multihop"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tokenIn": {
+            "type": "string"
+          },
+          "tokenOut": {
+            "type": "string"
+          },
+          "amountInAtomic": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "tokenIn",
+          "tokenOut",
+          "amountInAtomic"
+        ]
+      },
+      "exampleInput": {
+        "tokenIn": "USDC",
+        "tokenOut": "WETH",
+        "amountInAtomic": "1000000"
+      }
+    },
+    {
+      "id": "dex-cent-spot-price",
+      "domain": "dex-swaps",
+      "method": "POST",
+      "path": "/incentiv/dex/cent-spot-price",
+      "title": "Live CENT/USD Spot Price from DEX",
+      "description": "Quotes 1 USDC and 1 USDT into WCENT via QuoterV3 to compute implied live CENT/USD price in integer micro-USD.",
+      "price_atomic": "1500",
+      "price_usdc": "0.001500",
+      "tags": [
+        "incentiv",
+        "dex",
+        "uniswap-v3",
+        "cent-spot-price"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "exampleInput": {}
+    },
+    {
+      "id": "dex-build-swap-calldata",
+      "domain": "dex-swaps",
+      "method": "POST",
+      "path": "/incentiv/dex/build-swap-calldata",
+      "title": "Build Unsigned DEX Swap Calldata",
+      "description": "Quotes exactInputSingle on QuoterV3, applies integer slippageBps floor rounding, and builds unsigned approve + SwapRouter.exactInputSingle calldata.",
+      "price_atomic": "2000",
+      "price_usdc": "0.002000",
+      "tags": [
+        "incentiv",
+        "dex",
+        "uniswap-v3",
+        "build-swap-calldata"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tokenIn": {
+            "type": "string"
+          },
+          "tokenOut": {
+            "type": "string"
+          },
+          "amountInAtomic": {
+            "type": "string"
+          },
+          "recipient": {
+            "type": "string"
+          },
+          "slippageBps": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "tokenIn",
+          "tokenOut",
+          "amountInAtomic",
+          "recipient"
+        ]
+      },
+      "exampleInput": {
+        "tokenIn": "USDC",
+        "tokenOut": "WCENT",
+        "amountInAtomic": "100000",
+        "recipient": "0x7d9a65d06dcc435a52D5880C6310Bd6E96c156DB",
+        "slippageBps": 300
+      }
+    },
+    {
+      "id": "dex-build-usdc-to-cent-userop",
+      "domain": "dex-swaps",
+      "method": "POST",
+      "path": "/incentiv/dex/build-usdc-to-cent-userop",
+      "title": "Build Unsigned Smart-Account USDC->CENT Swap Batch",
+      "description": "Quotes USDC->WCENT + live paymaster fee and returns unsigned executeBatch calldata (paymaster transfer + approve + exactInputSingle + unwrapWETH9 to recipient).",
+      "price_atomic": "2500",
+      "price_usdc": "0.002500",
+      "tags": [
+        "incentiv",
+        "dex",
+        "uniswap-v3",
+        "build-usdc-to-cent-userop"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "amountUsdcAtomic": {
+            "type": "string"
+          },
+          "recipient": {
+            "type": "string"
+          },
+          "slippageBps": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "amountUsdcAtomic",
+          "recipient"
+        ]
+      },
+      "exampleInput": {
+        "amountUsdcAtomic": "100000",
+        "recipient": "0x7d9a65d06dcc435a52D5880C6310Bd6E96c156DB",
+        "slippageBps": 300
+      }
+    },
+    {
+      "id": "dex-lp-position",
+      "domain": "dex-swaps",
+      "method": "POST",
+      "path": "/incentiv/dex/lp-position",
+      "title": "Read Uniswap V3 LP NFT Position",
+      "description": "Reads ownerOf(tokenId) and positions(tokenId) from Incentiv DEX NonfungiblePositionManager.",
+      "price_atomic": "1500",
+      "price_usdc": "0.001500",
+      "tags": [
+        "incentiv",
+        "dex",
+        "uniswap-v3",
+        "lp-position"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tokenId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "tokenId"
+        ]
+      },
+      "exampleInput": {
+        "tokenId": "1"
+      }
+    },
+    {
+      "id": "dex-slippage-audit",
+      "domain": "dex-swaps",
+      "method": "POST",
+      "path": "/incentiv/dex/slippage-audit",
+      "title": "DEX Trade Price Impact & Slippage Audit",
+      "description": "Compares a small baseline quote against the full trade size on QuoterV3 to compute exact integer price impact in basis points.",
+      "price_atomic": "2000",
+      "price_usdc": "0.002000",
+      "tags": [
+        "incentiv",
+        "dex",
+        "uniswap-v3",
+        "slippage-audit"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tokenIn": {
+            "type": "string"
+          },
+          "tokenOut": {
+            "type": "string"
+          },
+          "amountInAtomic": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "tokenIn",
+          "tokenOut",
+          "amountInAtomic"
+        ]
+      },
+      "exampleInput": {
+        "tokenIn": "USDC",
+        "tokenOut": "WCENT",
+        "amountInAtomic": "100000000"
+      }
+    },
+    {
+      "id": "bridge-routes",
+      "domain": "hyperlane-bridge",
+      "method": "POST",
+      "path": "/incentiv/bridge/routes",
+      "title": "Incentiv Hyperlane Bridge Route Directory",
+      "description": "Lists all canonical Hyperlane bridge routes into and out of Incentiv Mainnet (24101) with remote routers, wrapped tokens, and mailbox metadata.",
+      "price_atomic": "1000",
+      "price_usdc": "0.001000",
+      "tags": [
+        "incentiv",
+        "bridge",
+        "hyperlane",
+        "routes"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string"
+          },
+          "remoteChain": {
+            "type": "string"
+          }
+        }
+      },
+      "exampleInput": {}
+    },
+    {
+      "id": "bridge-route-detail",
+      "domain": "hyperlane-bridge",
+      "method": "POST",
+      "path": "/incentiv/bridge/route-detail",
+      "title": "Verify Live Hyperlane Bridge Route Pairing",
+      "description": "Verifies bidirectional Hyperlane router registration between the remote chain collateral router and Incentiv synthetic token.",
+      "price_atomic": "2000",
+      "price_usdc": "0.002000",
+      "tags": [
+        "incentiv",
+        "bridge",
+        "hyperlane",
+        "route-detail"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string"
+          },
+          "remoteChain": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "symbol",
+          "remoteChain"
+        ]
+      },
+      "exampleInput": {
+        "symbol": "USDC",
+        "remoteChain": "base"
+      }
+    },
+    {
+      "id": "bridge-quote-in",
+      "domain": "hyperlane-bridge",
+      "method": "POST",
+      "path": "/incentiv/bridge/quote-in",
+      "title": "Quote Hyperlane Bridge-In Gas Fee",
+      "description": "Calls quoteTransferRemote(24101, recipient, amountAtomic) live on the remote chain router (e.g., Base -> Incentiv).",
+      "price_atomic": "2000",
+      "price_usdc": "0.002000",
+      "tags": [
+        "incentiv",
+        "bridge",
+        "hyperlane",
+        "quote-in"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string"
+          },
+          "remoteChain": {
+            "type": "string"
+          },
+          "recipient": {
+            "type": "string"
+          },
+          "amountAtomic": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "recipient",
+          "amountAtomic"
+        ]
+      },
+      "exampleInput": {
+        "symbol": "USDC",
+        "remoteChain": "base",
+        "recipient": "0x7d9a65d06dcc435a52D5880C6310Bd6E96c156DB",
+        "amountAtomic": "1000000"
+      }
+    },
+    {
+      "id": "bridge-quote-out",
+      "domain": "hyperlane-bridge",
+      "method": "POST",
+      "path": "/incentiv/bridge/quote-out",
+      "title": "Quote Hyperlane Bridge-Out Gas Fee (Incentiv -> EVM)",
+      "description": "Calls quoteTransferRemote(remoteDomain, recipient, amountAtomic) live on the Incentiv synthetic bridged token.",
+      "price_atomic": "2000",
+      "price_usdc": "0.002000",
+      "tags": [
+        "incentiv",
+        "bridge",
+        "hyperlane",
+        "quote-out"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string"
+          },
+          "remoteChain": {
+            "type": "string"
+          },
+          "recipient": {
+            "type": "string"
+          },
+          "amountAtomic": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "recipient",
+          "amountAtomic"
+        ]
+      },
+      "exampleInput": {
+        "symbol": "USDC",
+        "remoteChain": "base",
+        "recipient": "0x7d9a65d06dcc435a52D5880C6310Bd6E96c156DB",
+        "amountAtomic": "1000000"
+      }
+    },
+    {
+      "id": "bridge-check-allowance",
+      "domain": "hyperlane-bridge",
+      "method": "POST",
+      "path": "/incentiv/bridge/check-allowance",
+      "title": "Check Remote Bridge Token Balance & Allowance",
+      "description": "Reads remote chain ERC-20 balance, allowance to the Hyperlane router, and native gas balance before bridging into Incentiv.",
+      "price_atomic": "1500",
+      "price_usdc": "0.001500",
+      "tags": [
+        "incentiv",
+        "bridge",
+        "hyperlane",
+        "check-allowance"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string"
+          },
+          "remoteChain": {
+            "type": "string"
+          },
+          "owner": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "owner"
+        ]
+      },
+      "exampleInput": {
+        "symbol": "USDC",
+        "remoteChain": "base",
+        "owner": "0x7d9a65d06dcc435a52D5880C6310Bd6E96c156DB"
+      }
+    },
+    {
+      "id": "bridge-build-in-tx",
+      "domain": "hyperlane-bridge",
+      "method": "POST",
+      "path": "/incentiv/bridge/build-in-tx",
+      "title": "Build Unsigned Hyperlane Bridge-In Transactions",
+      "description": "Quotes live Hyperlane gas on the remote chain and returns unsigned approve + transferRemote transaction payloads to bridge into Incentiv.",
+      "price_atomic": "2500",
+      "price_usdc": "0.002500",
+      "tags": [
+        "incentiv",
+        "bridge",
+        "hyperlane",
+        "build-in-tx"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string"
+          },
+          "remoteChain": {
+            "type": "string"
+          },
+          "recipient": {
+            "type": "string"
+          },
+          "amountAtomic": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "recipient",
+          "amountAtomic"
+        ]
+      },
+      "exampleInput": {
+        "symbol": "USDC",
+        "remoteChain": "base",
+        "recipient": "0x7d9a65d06dcc435a52D5880C6310Bd6E96c156DB",
+        "amountAtomic": "1000000"
+      }
+    },
+    {
+      "id": "bridge-build-out-userop",
+      "domain": "hyperlane-bridge",
+      "method": "POST",
+      "path": "/incentiv/bridge/build-out-userop",
+      "title": "Build Unsigned Smart-Account Bridge-Out Calldata",
+      "description": "Quotes Hyperlane bridge-out gas on Incentiv and returns unsigned executeBatch calldata for a smart account.",
+      "price_atomic": "2500",
+      "price_usdc": "0.002500",
+      "tags": [
+        "incentiv",
+        "bridge",
+        "hyperlane",
+        "build-out-userop"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string"
+          },
+          "remoteChain": {
+            "type": "string"
+          },
+          "recipient": {
+            "type": "string"
+          },
+          "amountAtomic": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "recipient",
+          "amountAtomic"
+        ]
+      },
+      "exampleInput": {
+        "symbol": "USDC",
+        "remoteChain": "base",
+        "recipient": "0x7d9a65d06dcc435a52D5880C6310Bd6E96c156DB",
+        "amountAtomic": "1000000"
+      }
+    },
+    {
+      "id": "bridge-mailbox-status",
+      "domain": "hyperlane-bridge",
+      "method": "POST",
+      "path": "/incentiv/bridge/mailbox-status",
+      "title": "Hyperlane Mailbox On-Chain Status",
+      "description": "Reads localDomain(), message count(), and bytecode verification of Incentiv Hyperlane Mailbox.",
+      "price_atomic": "1000",
+      "price_usdc": "0.001000",
+      "tags": [
+        "incentiv",
+        "bridge",
+        "hyperlane",
+        "mailbox-status"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "exampleInput": {}
+    },
+    {
+      "id": "bridge-token-parity",
+      "domain": "hyperlane-bridge",
+      "method": "POST",
+      "path": "/incentiv/bridge/token-parity",
+      "title": "Bridged Synthetic Token Supply & Code Audit",
+      "description": "Reads live totalSupply(), decimals(), symbol(), and bytecode hash across all 5 Hyperlane-bridged tokens on Incentiv.",
+      "price_atomic": "2000",
+      "price_usdc": "0.002000",
+      "tags": [
+        "incentiv",
+        "bridge",
+        "hyperlane",
+        "token-parity"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "exampleInput": {}
+    },
+    {
+      "id": "bridge-cost-compare",
+      "domain": "hyperlane-bridge",
+      "method": "POST",
+      "path": "/incentiv/bridge/cost-compare",
+      "title": "Compare Hyperlane Bridge-In Fees Across Chains",
+      "description": "Queries live quoteTransferRemote across Base, Arbitrum, Optimism, Polygon, and Ethereum for bridging a given USDC amount into Incentiv.",
+      "price_atomic": "3000",
+      "price_usdc": "0.003000",
+      "tags": [
+        "incentiv",
+        "bridge",
+        "hyperlane",
+        "cost-compare"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "amountAtomic": {
+            "type": "string"
+          },
+          "recipient": {
+            "type": "string"
+          }
+        }
+      },
+      "exampleInput": {
+        "amountAtomic": "1000000",
+        "recipient": "0x7d9a65d06dcc435a52D5880C6310Bd6E96c156DB"
+      }
+    },
+    {
+      "id": "staking-overview",
+      "domain": "cent-staking",
+      "method": "POST",
+      "path": "/incentiv/staking/overview",
+      "title": "CENT Staking Contract Overview & TVL",
+      "description": "Reads StakingRewards Proxy live state: paused(), router(), bonusReserveAvailable(), WCENT staked TVL, and EIP-1967 implementation.",
+      "price_atomic": "1500",
+      "price_usdc": "0.001500",
+      "tags": [
+        "incentiv",
+        "staking",
+        "cent",
+        "overview"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "exampleInput": {}
+    },
+    {
+      "id": "staking-plans",
+      "domain": "cent-staking",
+      "method": "POST",
+      "path": "/incentiv/staking/plans",
+      "title": "CENT Staking Plans & Bonus Rates",
+      "description": "Reads live StakingRewards constants for Flexible, 6-Month, and 12-Month staking plans and computes bonusFor(sampleAmountWei, plan).",
+      "price_atomic": "1500",
+      "price_usdc": "0.001500",
+      "tags": [
+        "incentiv",
+        "staking",
+        "cent",
+        "plans"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sampleAmountWei": {
+            "type": "string"
+          }
+        }
+      },
+      "exampleInput": {
+        "sampleAmountWei": "1000000000000000000000"
+      }
+    },
+    {
+      "id": "staking-position",
+      "domain": "cent-staking",
+      "method": "POST",
+      "path": "/incentiv/staking/position",
+      "title": "Inspect Staking Position by Account & ID",
+      "description": "Reads positionCount, positionStatus, isPrincipalClaimable, claimableBonus, and previewFlexibleExit for a given staker and positionId.",
+      "price_atomic": "1500",
+      "price_usdc": "0.001500",
+      "tags": [
+        "incentiv",
+        "staking",
+        "cent",
+        "position"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "account": {
+            "type": "string"
+          },
+          "positionId": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "account"
+        ]
+      },
+      "exampleInput": {
+        "account": "0x7d9a65d06dcc435a52D5880C6310Bd6E96c156DB",
+        "positionId": 0
+      }
+    },
+    {
+      "id": "staking-pending-rewards",
+      "domain": "cent-staking",
+      "method": "POST",
+      "path": "/incentiv/staking/pending-rewards",
+      "title": "Aggregate Pending Staking Bonuses",
+      "description": "Iterates an account staking positions (up to 50) and sums exact integer claimableBonus in CENT.",
+      "price_atomic": "2000",
+      "price_usdc": "0.002000",
+      "tags": [
+        "incentiv",
+        "staking",
+        "cent",
+        "pending-rewards"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "account": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "account"
+        ]
+      },
+      "exampleInput": {
+        "account": "0x7d9a65d06dcc435a52D5880C6310Bd6E96c156DB"
+      }
+    },
+    {
+      "id": "staking-router-config",
+      "domain": "cent-staking",
+      "method": "POST",
+      "path": "/incentiv/staking/router-config",
+      "title": "Verify StakingRouter & WCENT Pairing",
+      "description": "Reads StakingRouter.core() and StakingRouter.wcent() and verifies alignment with StakingRewards Proxy and WCENT.",
+      "price_atomic": "1000",
+      "price_usdc": "0.001000",
+      "tags": [
+        "incentiv",
+        "staking",
+        "cent",
+        "router-config"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "exampleInput": {}
+    },
+    {
+      "id": "staking-build-stake-calldata",
+      "domain": "cent-staking",
+      "method": "POST",
+      "path": "/incentiv/staking/build-stake-calldata",
+      "title": "Build Unsigned CENT Stake Calldata",
+      "description": "Queries live bonusFor and scheduleFor on StakingRewards and builds unsigned WCENT.approve + StakingRewards.stake(amount, plan) calldata.",
+      "price_atomic": "2000",
+      "price_usdc": "0.002000",
+      "tags": [
+        "incentiv",
+        "staking",
+        "cent",
+        "build-stake-calldata"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "amountWei": {
+            "type": "string"
+          },
+          "plan": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "amountWei",
+          "plan"
+        ]
+      },
+      "exampleInput": {
+        "amountWei": "10000000000000000000",
+        "plan": 1
+      }
+    },
+    {
+      "id": "staking-build-claim-calldata",
+      "domain": "cent-staking",
+      "method": "POST",
+      "path": "/incentiv/staking/build-claim-calldata",
+      "title": "Build Unsigned Claim / Exit Staking Calldata",
+      "description": "Builds unsigned calldata for claimBonus, claimBonusNative, or requestFlexibleExit for a positionId.",
+      "price_atomic": "1500",
+      "price_usdc": "0.001500",
+      "tags": [
+        "incentiv",
+        "staking",
+        "cent",
+        "build-claim-calldata"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "positionId": {
+            "type": "integer"
+          },
+          "action": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "positionId"
+        ]
+      },
+      "exampleInput": {
+        "positionId": 0,
+        "action": "claimBonusNative"
+      }
+    },
+    {
+      "id": "staking-build-wrap-wcent",
+      "domain": "cent-staking",
+      "method": "POST",
+      "path": "/incentiv/staking/build-wrap-wcent",
+      "title": "Build Unsigned CENT -> WCENT Wrap Calldata",
+      "description": "Builds unsigned WCENT.deposit() calldata with exact CENT value in wei.",
+      "price_atomic": "1000",
+      "price_usdc": "0.001000",
+      "tags": [
+        "incentiv",
+        "staking",
+        "cent",
+        "build-wrap-wcent"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "amountWei": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "amountWei"
+        ]
+      },
+      "exampleInput": {
+        "amountWei": "1000000000000000000"
+      }
+    },
+    {
+      "id": "staking-build-unwrap-wcent",
+      "domain": "cent-staking",
+      "method": "POST",
+      "path": "/incentiv/staking/build-unwrap-wcent",
+      "title": "Build Unsigned WCENT -> CENT Unwrap Calldata",
+      "description": "Builds unsigned WCENT.withdraw(amountWei) calldata to unwrap WCENT back to native CENT.",
+      "price_atomic": "1000",
+      "price_usdc": "0.001000",
+      "tags": [
+        "incentiv",
+        "staking",
+        "cent",
+        "build-unwrap-wcent"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "amountWei": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "amountWei"
+        ]
+      },
+      "exampleInput": {
+        "amountWei": "1000000000000000000"
+      }
+    },
+    {
+      "id": "staking-fee-distributor",
+      "domain": "cent-staking",
+      "method": "POST",
+      "path": "/incentiv/staking/fee-distributor",
+      "title": "Incentiv+ FeeDistributor State & Claim Check",
+      "description": "Reads live FeeDistributor Proxy state: currentRoot, lastBlockNumber, paused, owner, native CENT / WCENT balances, and claimed(account).",
+      "price_atomic": "1500",
+      "price_usdc": "0.001500",
+      "tags": [
+        "incentiv",
+        "staking",
+        "cent",
+        "fee-distributor"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "account": {
+            "type": "string"
+          }
+        }
+      },
+      "exampleInput": {
+        "account": "0x7d9a65d06dcc435a52D5880C6310Bd6E96c156DB"
+      }
+    },
+    {
+      "id": "chain-network-stats",
+      "domain": "chain-explorer-oracles",
+      "method": "POST",
+      "path": "/incentiv/chain/network-stats",
+      "title": "Incentiv Mainnet Live Stats",
+      "description": "Combines live Blockscout v2 /stats with rpc.incentiv.io blockNumber and eth_gasPrice.",
+      "price_atomic": "1000",
+      "price_usdc": "0.001000",
+      "tags": [
+        "incentiv",
+        "explorer",
+        "oracles",
+        "lending",
+        "network-stats"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "exampleInput": {}
+    },
+    {
+      "id": "chain-bulk-balances",
+      "domain": "chain-explorer-oracles",
+      "method": "POST",
+      "path": "/incentiv/chain/bulk-balances",
+      "title": "Bulk Token Balances via BulkBalanceReader",
+      "description": "Calls on-chain BulkBalanceReader.readBalances plus native CENT balance in a single RPC pass.",
+      "price_atomic": "1500",
+      "price_usdc": "0.001500",
+      "tags": [
+        "incentiv",
+        "explorer",
+        "oracles",
+        "lending",
+        "bulk-balances"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string"
+          },
+          "tokens": {
+            "type": "array"
+          }
+        },
+        "required": [
+          "owner"
+        ]
+      },
+      "exampleInput": {
+        "owner": "0x7d9a65d06dcc435a52D5880C6310Bd6E96c156DB"
+      }
+    },
+    {
+      "id": "chain-account-portfolio",
+      "domain": "chain-explorer-oracles",
+      "method": "POST",
+      "path": "/incentiv/chain/account-portfolio",
+      "title": "Complete Incentiv Account Portfolio",
+      "description": "Aggregates native CENT, canonical BulkBalanceReader holdings, derived Smart Account address, and Blockscout discovered tokens.",
+      "price_atomic": "2500",
+      "price_usdc": "0.002500",
+      "tags": [
+        "incentiv",
+        "explorer",
+        "oracles",
+        "lending",
+        "account-portfolio"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "address": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "address"
+        ]
+      },
+      "exampleInput": {
+        "address": "0x7d9a65d06dcc435a52D5880C6310Bd6E96c156DB"
+      }
+    },
+    {
+      "id": "chain-account-activity",
+      "domain": "chain-explorer-oracles",
+      "method": "POST",
+      "path": "/incentiv/chain/account-activity",
+      "title": "Account Transactions & Token Transfers",
+      "description": "Queries Blockscout v2 /addresses/{addr}/transactions and /token-transfers for recent on-chain activity.",
+      "price_atomic": "2000",
+      "price_usdc": "0.002000",
+      "tags": [
+        "incentiv",
+        "explorer",
+        "oracles",
+        "lending",
+        "account-activity"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "address": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "address"
+        ]
+      },
+      "exampleInput": {
+        "address": "0x7d9a65d06dcc435a52D5880C6310Bd6E96c156DB",
+        "limit": 10
+      }
+    },
+    {
+      "id": "chain-tx-forensics",
+      "domain": "chain-explorer-oracles",
+      "method": "POST",
+      "path": "/incentiv/chain/tx-forensics",
+      "title": "Transaction Receipt & Log Forensics",
+      "description": "Fetches eth_getTransactionByHash + eth_getTransactionReceipt and decodes ERC-20 Transfer and UserOperationEvent logs.",
+      "price_atomic": "2000",
+      "price_usdc": "0.002000",
+      "tags": [
+        "incentiv",
+        "explorer",
+        "oracles",
+        "lending",
+        "tx-forensics"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "txHash": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "txHash"
+        ]
+      },
+      "exampleInput": {
+        "txHash": "0xd57eb21a4012bb7a23a74bb87cdb64931f90bfa6b79c5d616b27442b0009c17b"
+      }
+    },
+    {
+      "id": "chain-userop-forensics",
+      "domain": "chain-explorer-oracles",
+      "method": "POST",
+      "path": "/incentiv/chain/userop-forensics",
+      "title": "UserOperation Bundler Receipt Forensics",
+      "description": "Queries bundler.incentiv.io eth_getUserOperationReceipt and eth_getUserOperationByHash to inspect execution outcome and inner bundle logs.",
+      "price_atomic": "2000",
+      "price_usdc": "0.002000",
+      "tags": [
+        "incentiv",
+        "explorer",
+        "oracles",
+        "lending",
+        "userop-forensics"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "userOpHash": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "userOpHash"
+        ]
+      },
+      "exampleInput": {
+        "userOpHash": "0x0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "chain-token-directory",
+      "domain": "chain-explorer-oracles",
+      "method": "POST",
+      "path": "/incentiv/chain/token-directory",
+      "title": "Incentiv Explorer Token Directory",
+      "description": "Queries Blockscout v2 /tokens (filterable by symbol/name query or ERC-20/ERC-721 type) with live holder counts.",
+      "price_atomic": "1500",
+      "price_usdc": "0.001500",
+      "tags": [
+        "incentiv",
+        "explorer",
+        "oracles",
+        "lending",
+        "token-directory"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "integer"
+          }
+        }
+      },
+      "exampleInput": {
+        "type": "ERC-20",
+        "limit": 15
+      }
+    },
+    {
+      "id": "chain-finant-reserves",
+      "domain": "chain-explorer-oracles",
+      "method": "POST",
+      "path": "/incentiv/chain/finant-reserves",
+      "title": "Finant Lending Reserves & Utilization",
+      "description": "Reads live totalSupply() across Finant fTokens and variableDebt tokens on Incentiv to compute integer utilization in basis points.",
+      "price_atomic": "2000",
+      "price_usdc": "0.002000",
+      "tags": [
+        "incentiv",
+        "explorer",
+        "oracles",
+        "lending",
+        "finant-reserves"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "exampleInput": {}
+    },
+    {
+      "id": "chain-redstone-oracles",
+      "domain": "chain-explorer-oracles",
+      "method": "POST",
+      "path": "/incentiv/chain/redstone-oracles",
+      "title": "RedStone ETH & BTC Oracle Feeds",
+      "description": "Reads decimals() and latestRoundData() on Incentiv RedStone ETH and BTC feeds, decoding both active rounds and StaleValue(feedId, dataTs, blockTs, value) reverts.",
+      "price_atomic": "1500",
+      "price_usdc": "0.001500",
+      "tags": [
+        "incentiv",
+        "explorer",
+        "oracles",
+        "lending",
+        "redstone-oracles"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "exampleInput": {}
+    },
+    {
+      "id": "chain-contract-registry",
+      "domain": "chain-explorer-oracles",
+      "method": "POST",
+      "path": "/incentiv/chain/contract-registry",
+      "title": "ContractRegistry Slot Probe & Hash Audit",
+      "description": "Queries Incentiv ContractRegistry.getContract(0..15) live on-chain and verifies code presence and manifest hashes.",
+      "price_atomic": "1500",
+      "price_usdc": "0.001500",
+      "tags": [
+        "incentiv",
+        "explorer",
+        "oracles",
+        "lending",
+        "contract-registry"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "maxIndex": {
+            "type": "integer"
+          }
+        }
+      },
+      "exampleInput": {
+        "maxIndex": 12
+      }
+    },
+    {
+      "id": "x402-facilitator-health",
+      "domain": "x402-protocol",
+      "method": "POST",
+      "path": "/incentiv/x402/facilitator-health",
+      "title": "Incentiv x402 Facilitator Health & Latency",
+      "description": "Probes GET https://x402.incentiv.io/health and reports live RPC, bundler, and response latency.",
+      "price_atomic": "1000",
+      "price_usdc": "0.001000",
+      "tags": [
+        "incentiv",
+        "x402",
+        "bazaar",
+        "facilitator",
+        "facilitator-health"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "exampleInput": {}
+    },
+    {
+      "id": "x402-facilitator-schemes",
+      "domain": "x402-protocol",
+      "method": "POST",
+      "path": "/incentiv/x402/facilitator-schemes",
+      "title": "Incentiv Facilitator Supported Schemes & Extensions",
+      "description": "Queries GET https://x402.incentiv.io/supported for active x402 v2 schemes, networks, extensions, and signers.",
+      "price_atomic": "1000",
+      "price_usdc": "0.001000",
+      "tags": [
+        "incentiv",
+        "x402",
+        "bazaar",
+        "facilitator",
+        "facilitator-schemes"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "exampleInput": {}
+    },
+    {
+      "id": "x402-bazaar-search",
+      "domain": "x402-protocol",
+      "method": "POST",
+      "path": "/incentiv/x402/bazaar-search",
+      "title": "Search Live Incentiv x402 Bazaar Directory",
+      "description": "Queries https://x402.incentiv.io/discovery/resources and filters listings by query, tag, host, scheme, or integer maxAmountAtomic.",
+      "price_atomic": "1500",
+      "price_usdc": "0.001500",
+      "tags": [
+        "incentiv",
+        "x402",
+        "bazaar",
+        "facilitator",
+        "bazaar-search"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "tag": {
+            "type": "string"
+          },
+          "host": {
+            "type": "string"
+          },
+          "scheme": {
+            "type": "string"
+          },
+          "maxAmountAtomic": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "integer"
+          }
+        }
+      },
+      "exampleInput": {
+        "tag": "inference",
+        "limit": 10
+      }
+    },
+    {
+      "id": "x402-bazaar-analytics",
+      "domain": "x402-protocol",
+      "method": "POST",
+      "path": "/incentiv/x402/bazaar-analytics",
+      "title": "Incentiv x402 Bazaar Ecosystem Analytics",
+      "description": "Analyzes live Incentiv Bazaar listings across hosts, schemes, tags, and integer min/max USDC prices.",
+      "price_atomic": "2000",
+      "price_usdc": "0.002000",
+      "tags": [
+        "incentiv",
+        "x402",
+        "bazaar",
+        "facilitator",
+        "bazaar-analytics"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "exampleInput": {}
+    },
+    {
+      "id": "x402-validate-well-known",
+      "domain": "x402-protocol",
+      "method": "POST",
+      "path": "/incentiv/x402/validate-well-known",
+      "title": "Validate Merchant /.well-known/x402-incentiv",
+      "description": "Fetches an SSRF-guarded HTTPS merchant /.well-known/x402-incentiv document (no redirects) and checks Incentiv Bazaar verification rules.",
+      "price_atomic": "1500",
+      "price_usdc": "0.001500",
+      "tags": [
+        "incentiv",
+        "x402",
+        "bazaar",
+        "facilitator",
+        "validate-well-known"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "origin": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "origin"
+        ]
+      },
+      "exampleInput": {
+        "origin": "https://twin.unykorn.org"
+      }
+    },
+    {
+      "id": "x402-lint-challenge",
+      "domain": "x402-protocol",
+      "method": "POST",
+      "path": "/incentiv/x402/lint-challenge",
+      "title": "Lint Live HTTP 402 Payment Challenge",
+      "description": "Sends an unpaid probe to an SSRF-guarded HTTPS endpoint and validates its x402 v2 Incentiv challenge fields.",
+      "price_atomic": "2000",
+      "price_usdc": "0.002000",
+      "tags": [
+        "incentiv",
+        "x402",
+        "bazaar",
+        "facilitator",
+        "lint-challenge"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "method": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ]
+      },
+      "exampleInput": {
+        "url": "https://twin.unykorn.org/v1/chat/completions",
+        "method": "POST"
+      }
+    },
+    {
+      "id": "x402-decode-payment",
+      "domain": "x402-protocol",
+      "method": "POST",
+      "path": "/incentiv/x402/decode-payment",
+      "title": "Offline x402 PAYMENT-SIGNATURE Decoder",
+      "description": "Decodes a base64 x402 v2 PAYMENT-SIGNATURE header locally (without broadcasting) and verifies Incentiv fields.",
+      "price_atomic": "1000",
+      "price_usdc": "0.001000",
+      "tags": [
+        "incentiv",
+        "x402",
+        "bazaar",
+        "facilitator",
+        "decode-payment"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "paymentSignatureBase64": {
+            "type": "string"
+          },
+          "payTo": {
+            "type": "string"
+          },
+          "amountAtomic": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "paymentSignatureBase64"
+        ]
+      },
+      "exampleInput": {
+        "paymentSignatureBase64": "eyJ4NDAyVmVyc2lvbiI6MiwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiaW5jZW50aXYtZW9hLXR4IiwibmV0d29yayI6ImVpcDE1NToyNDEwMSIsImFzc2V0IjoiMHgxNmU0Mzg0MGQ4RDc5ODk2QTM4OWEzRGU4NWFCMEIwMjEwQzA1Njg1IiwiYW1vdW50IjoiMjAwMCIsInBheVRvIjoiMHhGQ2MxRDI4QWQ3OTdkNjVDRERiMkE3MjE5YzVCRTZCMDYyNjUzY2IzIn0sInBheWxvYWQiOnt9fQ=="
+      }
+    },
+    {
+      "id": "x402-verify-userop-offline",
+      "domain": "x402-protocol",
+      "method": "POST",
+      "path": "/incentiv/x402/verify-userop-offline",
+      "title": "Verify incentiv-userop Payload Against SPEC.md s4.3",
+      "description": "Runs full Incentiv SPEC.md section 4.3 verification offline: EntryPoint v0.7 userOpHash, paymentNonceKey binding, and canonical executeBatch decoding.",
+      "price_atomic": "1500",
+      "price_usdc": "0.001500",
+      "tags": [
+        "incentiv",
+        "x402",
+        "bazaar",
+        "facilitator",
+        "verify-userop-offline"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "paymentPayload": {
+            "type": "object"
+          },
+          "paymentRequirements": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "paymentPayload",
+          "paymentRequirements"
+        ]
+      },
+      "exampleInput": {
+        "paymentPayload": {
+          "x402Version": 2,
+          "accepted": {
+            "scheme": "incentiv-userop",
+            "network": "eip155:24101",
+            "asset": "0x16e43840d8D79896A389a3De85aB0B0210C05685",
+            "amount": "2000",
+            "payTo": "0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3"
+          },
+          "payload": {}
+        },
+        "paymentRequirements": {
+          "scheme": "incentiv-userop",
+          "asset": "0x16e43840d8D79896A389a3De85aB0B0210C05685",
+          "amount": "2000",
+          "payTo": "0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3"
+        }
+      }
+    },
+    {
+      "id": "x402-merchant-audit",
+      "domain": "x402-protocol",
+      "method": "POST",
+      "path": "/incentiv/x402/merchant-audit",
+      "title": "End-to-End Incentiv Merchant Readiness Audit",
+      "description": "Audits a merchant origin: checks /.well-known/x402-incentiv, TransferGate blacklist on payTo, facilitator health, and optional sample route 402.",
+      "price_atomic": "3000",
+      "price_usdc": "0.003000",
+      "tags": [
+        "incentiv",
+        "x402",
+        "bazaar",
+        "facilitator",
+        "merchant-audit"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "origin": {
+            "type": "string"
+          },
+          "payTo": {
+            "type": "string"
+          },
+          "samplePath": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "origin",
+          "payTo"
+        ]
+      },
+      "exampleInput": {
+        "origin": "https://twin.unykorn.org",
+        "payTo": "0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3",
+        "samplePath": "/v1/chat/completions"
+      }
+    },
+    {
+      "id": "x402-fee-and-ratelimit-calc",
+      "domain": "x402-protocol",
+      "method": "POST",
+      "path": "/incentiv/x402/fee-and-ratelimit-calc",
+      "title": "x402 Throughput & Gas Cost Calculator",
+      "description": "Computes hourly call throughput under Incentiv facilitator defaults (120 verify/min, 60 settle/min) and live EOA vs Paymaster gas costs.",
+      "price_atomic": "1500",
+      "price_usdc": "0.001500",
+      "tags": [
+        "incentiv",
+        "x402",
+        "bazaar",
+        "facilitator",
+        "fee-and-ratelimit-calc"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "callsPerMinute": {
+            "type": "integer"
+          },
+          "pricePerCallUsdc": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "callsPerMinute"
+        ]
+      },
+      "exampleInput": {
+        "callsPerMinute": 30,
+        "pricePerCallUsdc": "0.002"
+      }
+    },
+    {
+      "id": "ai-portfolio-brief",
+      "domain": "chain-intelligence",
+      "method": "POST",
+      "path": "/incentiv/ai/portfolio-brief",
+      "title": "AI Portfolio & Account Readiness Brief",
+      "description": "Synthesizes live CENT, USDC, smart-account derivation, staking positions, and TransferGate status for an address.",
+      "price_atomic": "5000",
+      "price_usdc": "0.005000",
+      "tags": [
+        "incentiv",
+        "intelligence",
+        "agents",
+        "portfolio-brief"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "address": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "address"
+        ]
+      },
+      "exampleInput": {
+        "address": "0x7d9a65d06dcc435a52D5880C6310Bd6E96c156DB"
+      }
+    },
+    {
+      "id": "ai-userop-debugger",
+      "domain": "chain-intelligence",
+      "method": "POST",
+      "path": "/incentiv/ai/userop-debugger",
+      "title": "AI UserOperation Pre-Flight Debugger",
+      "description": "Diagnoses an unsigned/failed UserOperation against live EntryPoint nonce, smart-account deployment, paymaster deposit, and canonical executeBatch rules.",
+      "price_atomic": "5000",
+      "price_usdc": "0.005000",
+      "tags": [
+        "incentiv",
+        "intelligence",
+        "agents",
+        "userop-debugger"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "userOperation": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "userOperation"
+        ]
+      },
+      "exampleInput": {
+        "userOperation": {
+          "sender": "0xa25adE464ad001faddfBF38EA3ba668177Beda9b",
+          "nonce": "0x0",
+          "callData": "0x"
+        }
+      }
+    },
+    {
+      "id": "ai-transfergate-explainer",
+      "domain": "chain-intelligence",
+      "method": "POST",
+      "path": "/incentiv/ai/transfergate-explainer",
+      "title": "AI TransferGate Compliance Explainer",
+      "description": "Runs live TransferGate.checkApproval + globalBlacklist and generates remediation guidance for any non-approved status.",
+      "price_atomic": "4000",
+      "price_usdc": "0.004000",
+      "tags": [
+        "incentiv",
+        "intelligence",
+        "agents",
+        "transfergate-explainer"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "to": {
+            "type": "string"
+          },
+          "amountAtomic": {
+            "type": "string"
+          },
+          "token": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "to",
+          "amountAtomic"
+        ]
+      },
+      "exampleInput": {
+        "to": "0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3",
+        "amountAtomic": "2000",
+        "token": "USDC"
+      }
+    },
+    {
+      "id": "ai-swap-advisor",
+      "domain": "chain-intelligence",
+      "method": "POST",
+      "path": "/incentiv/ai/swap-advisor",
+      "title": "AI DEX Swap Route & Slippage Advisor",
+      "description": "Queries live QuoterV3 on Incentiv, calculates price impact in basis points, and recommends slippage tolerance.",
+      "price_atomic": "4000",
+      "price_usdc": "0.004000",
+      "tags": [
+        "incentiv",
+        "intelligence",
+        "agents",
+        "swap-advisor"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tokenIn": {
+            "type": "string"
+          },
+          "tokenOut": {
+            "type": "string"
+          },
+          "amountInAtomic": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "amountInAtomic"
+        ]
+      },
+      "exampleInput": {
+        "tokenIn": "USDC",
+        "tokenOut": "WCENT",
+        "amountInAtomic": "1000000"
+      }
+    },
+    {
+      "id": "ai-bridge-planner",
+      "domain": "chain-intelligence",
+      "method": "POST",
+      "path": "/incentiv/ai/bridge-planner",
+      "title": "AI Cross-Chain Hyperlane Bridge Execution Planner",
+      "description": "Checks live Base USDC balance, allowance, and Hyperlane ETH gas quote to output an actionable bridge-in plan to Incentiv.",
+      "price_atomic": "5000",
+      "price_usdc": "0.005000",
+      "tags": [
+        "incentiv",
+        "intelligence",
+        "agents",
+        "bridge-planner"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string"
+          },
+          "amountUsdc": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "owner"
+        ]
+      },
+      "exampleInput": {
+        "owner": "0x7d9a65d06dcc435a52D5880C6310Bd6E96c156DB",
+        "amountUsdc": "3.00"
+      }
+    },
+    {
+      "id": "ai-staking-advisor",
+      "domain": "chain-intelligence",
+      "method": "POST",
+      "path": "/incentiv/ai/staking-advisor",
+      "title": "AI CENT Staking Yield & Lockup Advisor",
+      "description": "Queries live StakingRewards bonusFor() across Flexible, 6-Month, and 12-Month plans for a CENT stake amount and checks bonusReserveAvailable.",
+      "price_atomic": "4000",
+      "price_usdc": "0.004000",
+      "tags": [
+        "incentiv",
+        "intelligence",
+        "agents",
+        "staking-advisor"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "amountCent": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "amountCent"
+        ]
+      },
+      "exampleInput": {
+        "amountCent": "1000"
+      }
+    },
+    {
+      "id": "ai-tx-explainer",
+      "domain": "chain-intelligence",
+      "method": "POST",
+      "path": "/incentiv/ai/tx-explainer",
+      "title": "AI Transaction Audit & Summary",
+      "description": "Fetches a live Incentiv transaction + receipt and explains its status, gas spent in CENT, and value movement.",
+      "price_atomic": "4000",
+      "price_usdc": "0.004000",
+      "tags": [
+        "incentiv",
+        "intelligence",
+        "agents",
+        "tx-explainer"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "txHash": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "txHash"
+        ]
+      },
+      "exampleInput": {
+        "txHash": "0xd57eb21a4012bb7a23a74bb87cdb64931f90bfa6b79c5d616b27442b0009c17b"
+      }
+    },
+    {
+      "id": "ai-mcp-policy-reviewer",
+      "domain": "chain-intelligence",
+      "method": "POST",
+      "path": "/incentiv/ai/mcp-policy-reviewer",
+      "title": "AI Security Review for incentiv-mcp Policy",
+      "description": "Audits an incentiv-mcp policy JSON for overly permissive spend caps, missing expiration, untrusted RPC origins, or key leaks.",
+      "price_atomic": "3000",
+      "price_usdc": "0.003000",
+      "tags": [
+        "incentiv",
+        "intelligence",
+        "agents",
+        "mcp-policy-reviewer"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "policy": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "policy"
+        ]
+      },
+      "exampleInput": {
+        "policy": {
+          "trustedRpcOrigins": [
+            "https://rpc.incentiv.io"
+          ],
+          "limits": {
+            "perCallUsdcAtomic": "10000"
+          }
+        }
+      }
+    },
+    {
+      "id": "ai-x402-integration-gen",
+      "domain": "chain-intelligence",
+      "method": "POST",
+      "path": "/incentiv/ai/x402-integration-gen",
+      "title": "Generate Ready-to-Run Incentiv x402 Server Snippet",
+      "description": "Generates turnkey Express/Node x402 server configuration and /.well-known/x402-incentiv JSON for an Incentiv merchant.",
+      "price_atomic": "3000",
+      "price_usdc": "0.003000",
+      "tags": [
+        "incentiv",
+        "intelligence",
+        "agents",
+        "x402-integration-gen"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "payTo": {
+            "type": "string"
+          },
+          "routePath": {
+            "type": "string"
+          },
+          "priceUsd": {
+            "type": "string"
+          },
+          "includeUserOp": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "payTo"
+        ]
+      },
+      "exampleInput": {
+        "payTo": "0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3",
+        "routePath": "/api/infer",
+        "priceUsd": "0.005",
+        "includeUserOp": true
+      }
+    },
+    {
+      "id": "ai-ecosystem-snapshot",
+      "domain": "chain-intelligence",
+      "method": "POST",
+      "path": "/incentiv/ai/ecosystem-snapshot",
+      "title": "Executive Incentiv Mainnet Ecosystem Snapshot",
+      "description": "Aggregates live Blockscout stats, live CENT/USD DEX price, live Paymaster deposit, live Staking TVL, live Finant reserves, and live x402 Bazaar count into one snapshot.",
+      "price_atomic": "10000",
+      "price_usdc": "0.010000",
+      "tags": [
+        "incentiv",
+        "intelligence",
+        "agents",
+        "ecosystem-snapshot"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "exampleInput": {}
+    }
+  ]
+}
