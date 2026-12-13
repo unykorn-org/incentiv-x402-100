@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { privateKeyToAccount, generatePrivateKey } from 'viem/accounts';
-import { encodeFunctionData, parseAbi } from 'viem';
+import { encodeFunctionData, keccak256, parseAbi } from 'viem';
 import { ENDPOINTS, BY_PATH, buildManifest } from '../src/catalog.mjs';
 import { createServer } from '../src/server.mjs';
 import { CANONICAL_TOKENS, INCENTIV_CHAIN } from '../src/registry/mainnet.mjs';
@@ -127,6 +127,90 @@ test('offline deterministic endpoints execute cleanly via HTTP in freePreview mo
     const gen = await call('/incentiv/ai/x402-integration-gen', { payTo: '0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3', routePath: '/api/infer', priceUsd: '0.005' });
     assert.equal(gen.status, 200);
     assert.equal(gen.json.data.well_known_x402_incentiv.network, 'eip155:24101');
+  } finally {
+    srv.close();
+  }
+});
+
+test('ERC-8004, A2A, MCP discovery, Ed25519 signed receipts, X-AGENT-ID, and 409 replay protection', async () => {
+  const payTo = '0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3';
+  const srv = createServer({
+    payTo,
+    useropEnabled: true,
+    freePreview: false,
+    settleFn: async (payment, req) => ({
+      ok: true,
+      receipt: {
+        success: true,
+        transaction: keccak256(payment.payload.signedTransaction),
+        network: INCENTIV_CHAIN.network,
+        payer: '0x7d9a65d06dcc435a52D5880C6310Bd6E96c156DB',
+        amount: req.amount
+      }
+    })
+  });
+  await new Promise((r) => srv.listen(0, '127.0.0.1', r));
+  const base = `http://127.0.0.1:${srv.address().port}`;
+  try {
+    const reg = await (await fetch(`${base}/.well-known/agent-registration.json`)).json();
+    assert.equal(reg.type, 'https://eips.ethereum.org/EIPS/eip-8004#registration-v1');
+    assert.equal(reg.registrations[0].agentId, 95721);
+
+    const a2a = await (await fetch(`${base}/.well-known/agent-card.json`)).json();
+    assert.equal(a2a.skills.length, 100);
+    assert.equal(a2a.erc8004.agent_id, 95721);
+
+    const apiCat = await fetch(`${base}/.well-known/api-catalog`);
+    assert.ok(apiCat.headers.get('content-type').includes('application/linkset+json'));
+
+    const mcp = await (await fetch(`${base}/.well-known/mcp/server-card.json`)).json();
+    assert.equal(mcp.tools.length, 100);
+
+    const testPath = '/incentiv/staking/build-wrap-wcent';
+    const c402 = await (await fetch(`${base}${testPath}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' })).json();
+    assert.equal(c402.seller.agent_id, 95721);
+    const req = c402.accepts[0];
+
+    const acct = privateKeyToAccount(generatePrivateKey());
+    const validUntil = Math.floor(Date.now() / 1000) + 90;
+    const rawTx = await acct.signTransaction({
+      type: 'eip1559',
+      chainId: INCENTIV_CHAIN.id,
+      to: CANONICAL_TOKENS.USDC.address,
+      value: 0n,
+      nonce: 0,
+      gas: 100000n,
+      maxFeePerGas: 10_000_000_000n,
+      maxPriorityFeePerGas: 1_000_000_000n,
+      data: encodeFunctionData({ abi: parseAbi(['function transfer(address,uint256)']), functionName: 'transfer', args: [payTo, BigInt(req.amount)] }),
+      accessList: [{ address: markerAddress(validUntil), storageKeys: [] }]
+    });
+    const sigHdr = Buffer.from(JSON.stringify({ x402Version: 2, accepted: req, payload: { signedTransaction: rawTx } })).toString('base64');
+
+    const okRes = await fetch(`${base}${testPath}`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'payment-signature': sigHdr, 'x-agent-id': '95721' },
+      body: JSON.stringify({ amountWei: '1000000000000000000' })
+    });
+    assert.equal(okRes.status, 200);
+    const okJson = await okRes.json();
+    assert.equal(okJson.signed_receipt.receipt.buyer_agent_id, '95721');
+
+    const verRes = await fetch(`${base}/receipts/verify`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ receipt: okJson.signed_receipt.receipt, signature: okJson.signed_receipt.signature })
+    });
+    assert.equal(verRes.status, 200);
+    assert.equal((await verRes.json()).valid, true);
+
+    const replayRes = await fetch(`${base}${testPath}`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'payment-signature': sigHdr },
+      body: JSON.stringify({ amountWei: '1000000000000000000' })
+    });
+    assert.equal(replayRes.status, 409);
+    assert.equal((await replayRes.json()).error, 'payment_already_settled');
   } finally {
     srv.close();
   }

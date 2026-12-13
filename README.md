@@ -45,14 +45,33 @@ INCENTIV_USEROP_ENABLED=true \
 npm start
 ```
 
-Free discovery endpoints:
+Free discovery, identity & receipt endpoints:
+- `GET /` (RFC 8288 `Link` headers)
 - `GET /health`
-- `GET /.well-known/x402-incentiv`
-- `GET /.well-known/x402`
-- `GET /openapi.json`
-- `GET /catalog`
+- `GET /.well-known/x402-incentiv` (Incentiv origin ownership proof)
+- `GET /.well-known/x402` (x402 v2 catalog + ERC-8004 `seller` block)
+- `GET /.well-known/agent-registration.json` (EIP-8004 `registration-v1`, agent `#95721`, cross-linked to Incentiv `AgentRegistry`)
+- `GET /.well-known/agent-card.json` (A2A v1.0 AgentCard exposing all 100 skills)
+- `GET /.well-known/api-catalog` (RFC 9727 `application/linkset+json`)
+- `GET /.well-known/mcp/server-card.json` (MCP Server Card with 100 tools)
+- `GET /.well-known/agent-skills/index.json` & `SKILL.md` (Agent Skills Discovery 0.2.0)
+- `GET /openapi.json`, `/catalog`, `/llms.txt`, `/robots.txt`, `/sitemap.xml`
+- `GET /receipts/keys`, `GET /receipts/stats`, `POST /receipts/verify` (Ed25519 signed receipts + `409` replay protection)
 
-See [catalog/incentiv-100-manifest.json](catalog/incentiv-100-manifest.json) for all 100 endpoint IDs, schemas, prices, and examples.
+### Run Audit Gauntlet & Real-Money Proof
+
+```bash
+# Offline CI gauntlet (governance, discovery, adversarial x402, Ed25519 receipts, 409 replay)
+npm run gauntlet:offline
+
+# Full 100/100 live sweep against Incentiv Mainnet (24101) — generates docs/VERIFICATION-REPORT.md
+npm run gauntlet
+
+# Owner-interactive real-money proof call (moves real USDC, verifies balance delta on-chain)
+node scripts/live-paid-proof.mjs --url https://twin.unykorn.org/v1/chat/completions --dry-run
+```
+
+See [catalog/incentiv-100-manifest.json](catalog/incentiv-100-manifest.json) and [docs/VERIFICATION-REPORT.md](docs/VERIFICATION-REPORT.md).
 
 ---
 
