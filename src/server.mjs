@@ -20,6 +20,7 @@ import {
   sitemapXml
 } from './lib/agent-ready.mjs';
 import { createReceiptSigner, createReplayGuard } from './lib/receipts.mjs';
+import { DEFAULT_STATUS_FILE, readGuardianStatus, renderStatusHtml } from './lib/status-page.mjs';
 
 const DEFAULT_PAYTO = '0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3';
 
@@ -127,9 +128,35 @@ export function createServer(opts = {}) {
           agent_skills: `${origin}/.well-known/agent-skills/index.json`,
           openapi: `${origin}/openapi.json`,
           llms_txt: `${origin}/llms.txt`,
-          receipt_keys: `${origin}/receipts/keys`
+          receipt_keys: `${origin}/receipts/keys`,
+          status: `${origin}/status`,
+          status_json: `${origin}/status.json`
         }
       }, { Link: linkHeader(origin) });
+    }
+
+    if (req.method === 'GET' && (p === '/status' || p === '/status.json')) {
+      const seller = buildSellerBlock(origin, cfg);
+      const statusFile = opts.statusFile || process.env.GUARDIAN_STATUS_FILE || DEFAULT_STATUS_FILE;
+      const guardian = readGuardianStatus(statusFile);
+      const payload = {
+        status: guardian && guardian.ok === false ? 'degraded' : 'ok',
+        service: 'incentiv-x402-100',
+        network: INCENTIV_CHAIN.network,
+        chain_id: INCENTIV_CHAIN.id,
+        public_origin: origin,
+        payTo: cfg.payTo,
+        schemes: cfg.useropEnabled ? ['incentiv-eoa-tx', 'incentiv-userop'] : ['incentiv-eoa-tx'],
+        total_endpoints: ENDPOINTS.length,
+        erc8004_agent_id: seller ? seller.agent_id : null,
+        status_file: statusFile,
+        checked_at: new Date().toISOString(),
+        guardian
+      };
+      if (p === '/status.json') {
+        return sendJson(res, 200, payload);
+      }
+      return sendText(res, 200, renderStatusHtml(payload), 'text/html; charset=utf-8');
     }
 
     if (req.method === 'GET' && p === '/health') {

@@ -73,7 +73,9 @@ if (process.env.INCENTIV_BUYER_SIGNER_MODULE) {
 } else {
   console.error('Set INCENTIV_BUYER_SIGNER_MODULE or INCENTIV_PRIVATE_KEY (or pass --dry-run).');
   process.exitCode = 2;
-} else {
+}
+
+if (signer) {
 
 const [payToBefore, nonce, gasPrice] = await Promise.all([
   client.readContract({ address: CANONICAL_TOKENS.USDC.address, abi: ERC20_ABI, functionName: 'balanceOf', args: [offer.payTo] }),
