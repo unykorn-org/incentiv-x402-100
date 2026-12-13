@@ -9,7 +9,7 @@
   },
   "scripts": {
     "start": "node src/server.mjs",
-    "test": "node --test test/suite.test.mjs test/bazaar.test.mjs",
+    "test": "node --test test/suite.test.mjs test/bazaar.test.mjs test/status.test.mjs",
     "manifest": "node scripts/generate-manifest.mjs",
     "verify:live": "node scripts/verify-live.mjs",
     "gauntlet": "node scripts/gauntlet-audit.mjs",
