@@ -7,6 +7,7 @@
  * Usage:
  *   node scripts/live-paid-proof.mjs [--url https://twin.unykorn.org/v1/chat/completions] [--max-usdc 0.01] [--dry-run]
  */
+import { setTimeout as delay } from 'node:timers/promises';
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
 import { createPublicClient, encodeFunctionData, http, parseAbi } from 'viem';
@@ -29,24 +30,23 @@ const first = await fetch(url, { method: 'POST', headers: { 'content-type': 'app
 const firstText = await first.text();
 if (first.status !== 402) {
   console.error(`Expected HTTP 402 challenge from ${url}, got ${first.status}: ${firstText}`);
-  process.exit(1);
-}
+  process.exitCode = 1;
+} else {
 const hdr = first.headers.get('payment-required');
 const challenge = hdr ? JSON.parse(Buffer.from(hdr, 'base64').toString('utf8')) : JSON.parse(firstText);
 const offer = (challenge.accepts || []).find((a) => a.network === INCENTIV_CHAIN.network && a.scheme === 'incentiv-eoa-tx');
 if (!offer) {
   console.error(`No incentiv-eoa-tx offer on ${INCENTIV_CHAIN.network} at ${url}`);
-  process.exit(1);
-}
-if (!sameAddr(offer.asset, CANONICAL_TOKENS.USDC.address)) {
+  process.exitCode = 1;
+} else if (!sameAddr(offer.asset, CANONICAL_TOKENS.USDC.address)) {
   console.error(`Asset mismatch: ${offer.asset}`);
-  process.exit(1);
-}
+  process.exitCode = 1;
+} else {
 const amountAtomic = BigInt(offer.amount);
 if (amountAtomic > maxAtomic) {
   console.error(`Price ${formatAtomic(amountAtomic, 6, 6)} exceeds cap ${formatAtomic(maxAtomic, 6, 6)}`);
-  process.exit(2);
-}
+  process.exitCode = 2;
+} else {
 
 const validUntil = Math.floor(Date.now() / 1000) + Math.min(Number(offer.maxTimeoutSeconds || 120), 120);
 const txPlan = {
@@ -72,8 +72,8 @@ if (process.env.INCENTIV_BUYER_SIGNER_MODULE) {
   signer = { address: acct.address, signTransaction: (tx) => acct.signTransaction(tx) };
 } else {
   console.error('Set INCENTIV_BUYER_SIGNER_MODULE or INCENTIV_PRIVATE_KEY (or pass --dry-run).');
-  process.exit(2);
-}
+  process.exitCode = 2;
+} else {
 
 const [payToBefore, nonce, gasPrice] = await Promise.all([
   client.readContract({ address: CANONICAL_TOKENS.USDC.address, abi: ERC20_ABI, functionName: 'balanceOf', args: [offer.payTo] }),
@@ -88,10 +88,25 @@ const second = await fetch(url, {
   method: 'POST',
   headers: { 'content-type': 'application/json', 'PAYMENT-SIGNATURE': paymentHdr },
   body: bodyPayload,
-  signal: AbortSignal.timeout(65000)
+  signal: AbortSignal.timeout(75000)
 });
 const secondBody = await second.json().catch(() => null);
-const payToAfter = await client.readContract({ address: CANONICAL_TOKENS.USDC.address, abi: ERC20_ABI, functionName: 'balanceOf', args: [offer.payTo] });
+let payToAfter = await client.readContract({ address: CANONICAL_TOKENS.USDC.address, abi: ERC20_ABI, functionName: 'balanceOf', args: [offer.payTo] });
+
+let postTimeoutCheck = null;
+if (second.status === 504) {
+  await delay(5000);
+  payToAfter = await client.readContract({ address: CANONICAL_TOKENS.USDC.address, abi: ERC20_ABI, functionName: 'balanceOf', args: [offer.payTo] });
+  const origin = new URL(url).origin;
+  const rcp = await fetch(`${origin}/receipts?limit=5`, { signal: AbortSignal.timeout(8000) }).then((r) => r.json()).catch(() => null);
+  const matched = Array.isArray(rcp?.receipts)
+    ? rcp.receipts.find((x) => x.rail === 'incentiv:usdc') || null
+    : null;
+  postTimeoutCheck = {
+    settled_on_chain_after_delay: payToAfter > payToBefore,
+    latest_incentiv_receipt: matched
+  };
+}
 
 console.log(JSON.stringify({
   paid: second.status >= 200 && second.status < 300,
@@ -104,7 +119,8 @@ console.log(JSON.stringify({
   payto_usdc_after: formatAtomic(payToAfter, 6, 6),
   payto_delta_usdc: formatAtomic(payToAfter - payToBefore, 6, 6),
   explorer_address_url: `${INCENTIV_CHAIN.explorerWebUrl}/address/${offer.payTo}`,
-  response: secondBody
+  response: secondBody,
+  ...(postTimeoutCheck ? { post_timeout_check: postTimeoutCheck } : {})
 }, null, 2));
 if (!(second.status >= 200 && second.status < 300)) process.exitCode = 3;
-}
+} } } } }

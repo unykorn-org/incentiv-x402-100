@@ -171,7 +171,14 @@ export async function settleViaFacilitator(payment, requirements) {
       signal: AbortSignal.timeout(62000)
     });
     const j = await r.json().catch(() => null);
-    return { status: r.status, json: j };
+    let extensionResponses = null;
+    const extHdr = r.headers.get('extension-responses');
+    if (extHdr) {
+      try {
+        extensionResponses = JSON.parse(Buffer.from(extHdr, 'base64').toString('utf8'));
+      } catch { /* ignore malformed facilitator extension header */ }
+    }
+    return { status: r.status, json: j, extensionResponses, extensionResponsesRaw: extHdr || null };
   };
   const v = await post('/verify');
   if (v.status !== 200 || !v.json || v.json.isValid !== true) {
@@ -181,5 +188,10 @@ export async function settleViaFacilitator(payment, requirements) {
   if (s.status !== 200 || !s.json || s.json.success !== true || !s.json.transaction) {
     return { ok: false, status: 503, charged: 'unknown', detail: s.json || { status: s.status } };
   }
-  return { ok: true, receipt: s.json };
+  return {
+    ok: true,
+    receipt: s.json,
+    extensionResponses: s.extensionResponses,
+    extensionResponsesRaw: s.extensionResponsesRaw
+  };
 }
