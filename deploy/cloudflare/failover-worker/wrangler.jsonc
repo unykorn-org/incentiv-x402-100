@@ -1,0 +1,26 @@
+{
+  "name": "incentiv-edge-failover",
+  "main": "worker.js",
+  "compatibility_date": "2026-03-01",
+  "workers_dev": false,
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "routes": [
+    {
+      "pattern": "incentiv.genesis402.com/*",
+      "zone_name": "genesis402.com"
+    },
+    {
+      "pattern": "incentiv.digitalgiant.xyz/*",
+      "zone_name": "digitalgiant.xyz"
+    }
+  ],
+  "vars": {
+    "PRIMARY_TIMEOUT_MS": "8000",
+    "PAID_TIMEOUT_MS": "75000"
+  }
+}
