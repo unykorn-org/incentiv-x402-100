@@ -3,8 +3,19 @@
  * preflight-incentiv-8004.mjs — read-only live verification of Incentiv (eip155:24101),
  * /watch Settlement Ladder, twin.unykorn.org Core Rail, btc402 full node, Incentiv Bazaar,
  * and rail-v2.unykorn.org Post-Quantum (sha512-mldsa87-ed25519) keyset. Exits 1 on any failure.
+ *
+ * Expected Incentiv Merchant Receivers (M-3):
+ *   - 0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9 (twin.unykorn.org, incentiv.genesis402.com, rail-v2.unykorn.org)
+ *   - 0x96c3153f5fAeAD667059d1cDf162a7fE1dcAA226 (incentiv.digitalgiant.xyz — FTH agent fth-records)
  */
-const DENIED = new Set(['0xfcc1d28ad797d65cddb2a7219c5be6b062653cb3']);
+// Vault/ERC-8004 owner wallet isolated from merchant payTo settlement
+const VAULT_NON_PAYTO_DENYLIST = new Set(['0xfcc1d28ad797d65cddb2a7219c5be6b062653cb3']);
+export const EXPECTED_MERCHANT_PAYTOS = {
+  'twin.unykorn.org': '0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9',
+  'incentiv.genesis402.com': '0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9',
+  'rail-v2.unykorn.org': '0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9',
+  'incentiv.digitalgiant.xyz': '0x96c3153f5fAeAD667059d1cDf162a7fE1dcAA226' // FTH agent fth-records
+};
 const checks = [];
 
 async function check(name, fn) {
@@ -40,7 +51,7 @@ await check('incentiv.genesis402.com /status.json & 402 gate', async () => {
   const ch = decodePaymentRequired(p);
   const inc = (ch.accepts || []).filter((a) => a.network === 'eip155:24101');
   if (!inc.length) throw new Error('no eip155:24101 offer');
-  for (const a of inc) if (DENIED.has(String(a.payTo || '').toLowerCase())) throw new Error(`deny-listed payTo ${a.payTo}`);
+  for (const a of inc) if (VAULT_NON_PAYTO_DENYLIST.has(String(a.payTo || '').toLowerCase())) throw new Error(`non-payTo Vault address ${a.payTo}`);
   return `block=${st.json.guardian.chain_block}, schemes=${inc.map((x) => x.scheme).join(',')}`;
 });
 
@@ -52,7 +63,7 @@ await check('incentiv.digitalgiant.xyz /status.json & 402 gate', async () => {
   const ch = decodePaymentRequired(p);
   const inc = (ch.accepts || []).filter((a) => a.network === 'eip155:24101');
   if (!inc.length) throw new Error('no eip155:24101 offer');
-  for (const a of inc) if (DENIED.has(String(a.payTo || '').toLowerCase())) throw new Error(`deny-listed payTo ${a.payTo}`);
+  for (const a of inc) if (VAULT_NON_PAYTO_DENYLIST.has(String(a.payTo || '').toLowerCase())) throw new Error(`non-payTo Vault address ${a.payTo}`);
   return `block=${st.json.guardian.chain_block}, payTo=${inc[0].payTo}`;
 });
 
@@ -75,7 +86,7 @@ await check('twin.unykorn.org /status (380/380 & owed_open=0) & Incentiv 402 gat
   const ch = decodePaymentRequired(p);
   const inc = (ch.accepts || []).filter((a) => a.network === 'eip155:24101');
   if (!inc.length) throw new Error('no eip155:24101 offer');
-  for (const a of inc) if (DENIED.has(String(a.payTo || '').toLowerCase())) throw new Error(`deny-listed payTo ${a.payTo}`);
+  for (const a of inc) if (VAULT_NON_PAYTO_DENYLIST.has(String(a.payTo || '').toLowerCase())) throw new Error(`non-payTo Vault address ${a.payTo}`);
   return `payable=${st.json.endpoints.payable}/${st.json.endpoints.advertised}, owed_open=0, payTo=${inc[0].payTo}`;
 });
 

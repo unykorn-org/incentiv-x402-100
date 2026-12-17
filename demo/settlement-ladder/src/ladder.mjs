@@ -32,7 +32,7 @@ export function bumpGold() { const c = counter(); c.gold_previews += 1; c.update
 export const realHistory = () => {
   const h = Object.values(LADDER.onchain_hosts).filter((x) => !isDenied(x.payTo)); const n = h.reduce((s, x) => s + x.transfers_in, 0);
   const a = h.reduce((s, x) => s + BigInt(x.total_atomic), 0n);
-  return { settlements: n, amount_atomic: String(a), network: 'Incentiv mainnet (eip155:24101)', excluded: 'twin payTo 0xFCc1…3cb3 (deny-listed, compromised) not counted', note: 'real on-chain USDC into our two Incentiv-host payTo wallets, all from our own operator test wallets (Dec 12-13); read from the Incentiv explorer' };
+  return { settlements: n, amount_atomic: String(a), network: 'Incentiv mainnet (eip155:24101)', excluded: 'twin payTo 0xFCc1…3cb3 (Vault/ERC-8004 owner wallet isolated from merchant payTo settlement) not counted', note: 'real on-chain USDC into our two Incentiv-host payTo wallets, all from our own operator test wallets (Dec 12-13); read from the Incentiv explorer' };
 };
 
 async function probe(r) {

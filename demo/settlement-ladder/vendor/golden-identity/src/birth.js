@@ -77,7 +77,7 @@ export function deriveBirth({ shared, agent, entropy, attestation = null }) {
     'agent.declaredBirthTime': agent.declaredBirthTime, 'agent.quantumNative': agent.quantumNative,
     'entropy (record, label)': entropy ? { record: entropy.record, label: entropy.label } : null };
   for (const p of findProblems(req, '$')) problems.push({ field: p.path.replace('$.', ''), problem: p.problem });
-  if (typeof agent.owner === 'string' && DENIED_OWNERS.includes(agent.owner.toLowerCase())) problems.push({ field: 'agent.owner', problem: 'this address belongs to the compromised setup and must never be reused' });
+  if (typeof agent.owner === 'string' && DENIED_OWNERS.includes(agent.owner.toLowerCase())) problems.push({ field: 'agent.owner', problem: 'Vault/ERC-8004 owner wallet isolated from merchant payTo settlement' });
   if (problems.length) throw new RefusalError(problems);
 
   const record = entropy.record;

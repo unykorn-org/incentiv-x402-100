@@ -45,7 +45,7 @@ export async function runGold(emit) {
   add('tampered receipt is refused', !tv.ok, tv.reason || '');
   add('entropy leaf: honest label, swappable module', P.entropy.label === 'public-beacon-not-quantum' && P.entropy.quantum === false && card.birth.entropy.label === 'public-beacon-not-quantum',
     'module ' + P.entropy.module + ' · swappable: ' + P.entropy.swappableModules.map((m) => (typeof m === 'string' ? m : m.variant || m.id || m.name || JSON.stringify(m))).join(', ') + ' · public beacon, NOT quantum');
-  add('owner not on the template deny-list (compromised setup)', !DENIED.has(P.identity.owner.toLowerCase()) && !DENIED.has(card.birth.owner.toLowerCase()), 'owner ' + P.identity.owner.slice(0, 6) + '…' + P.identity.owner.slice(-4));
+  add('owner not on the template non-payTo deny-list (isolated Vault wallet)', !DENIED.has(P.identity.owner.toLowerCase()) && !DENIED.has(card.birth.owner.toLowerCase()), 'owner ' + P.identity.owner.slice(0, 6) + '…' + P.identity.owner.slice(-4));
   add('registration only on a local anvil fork + Base Sepolia eth_call simulation; nothing broadcast', /local anvil fork/.test(P.registration.kind) && P.registration.baseSepoliaSimulation.callOk === true,
     P.registration.kind + ' · Base Sepolia simulation gas ' + P.registration.baseSepoliaSimulation.gas + ' (not sent)');
   const ok = checks.every((c) => c.ok);

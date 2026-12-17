@@ -24,7 +24,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { ADDR_RE } from '../src/lib/math.mjs';
-import { DENIED_PAYTO_ADDRESSES } from '../src/server.mjs';
+import { VAULT_NON_PAYTO_DENYLIST } from '../src/server.mjs';
 import { generatePqSeedAndKeys } from '../src/lib/pq-receipts.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -86,8 +86,8 @@ export function cloneAgentSuite(rawOpts) {
   if (!ADDR_RE.test(opts.payTo)) {
     throw new Error(`Invalid --pay-to EVM address: ${opts.payTo}`);
   }
-  if (DENIED_PAYTO_ADDRESSES.has(opts.payTo.toLowerCase())) {
-    throw new Error(`Refusing deny-listed compromised --pay-to address: ${opts.payTo}`);
+  if (VAULT_NON_PAYTO_DENYLIST.has(opts.payTo.toLowerCase())) {
+    throw new Error(`Refusing Vault/ERC-8004 owner address isolated from merchant payTo settlement (--pay-to): ${opts.payTo}`);
   }
   if (!/^(0|[1-9]\d{0,29})$/.test(String(opts.agentId))) {
     throw new Error(`Invalid --agent-id: ${opts.agentId}`);
@@ -126,11 +126,121 @@ export function cloneAgentSuite(rawOpts) {
     license: srcPkg.license || 'MIT',
     engines: srcPkg.engines,
     scripts: {
-      start: 'node src/server.mjs'
+      start: 'node src/server.mjs',
+      test: 'node --test test/smoke.test.mjs'
     },
     dependencies: srcPkg.dependencies
   };
   fs.writeFileSync(path.join(targetDir, 'package.json'), JSON.stringify(clonedPkg, null, 2) + '\n', 'utf8');
+
+  const smokeTestLines = [
+    "import test from 'node:test';",
+    "import assert from 'node:assert/strict';",
+    "import { privateKeyToAccount, generatePrivateKey } from 'viem/accounts';",
+    "import { encodeFunctionData, keccak256, parseAbi } from 'viem';",
+    "import { createServer, VAULT_NON_PAYTO_DENYLIST } from '../src/server.mjs';",
+    "import { CANONICAL_TOKENS, INCENTIV_CHAIN } from '../src/registry/mainnet.mjs';",
+    "import { markerAddress } from '../src/lib/x402-gate.mjs';",
+    "import { PQ_SUITE, PQ_TYPE, createPqReceiptEngine, generatePqSeedAndKeys } from '../src/lib/pq-receipts.mjs';",
+    '',
+    `const PAYTO = '${opts.payTo}';`,
+    "const VAULT_ADDR = '0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3';",
+    '',
+    "test('deny-list blocks Vault/ERC-8004 owner address from merchant payTo settlement', () => {",
+    '  assert.equal(VAULT_NON_PAYTO_DENYLIST.has(VAULT_ADDR.toLowerCase()), true);',
+    '  assert.throws(() => createServer({ payTo: VAULT_ADDR }), /Vault\\/ERC-8004/);',
+    '});',
+    '',
+    "test('/health, /receipts/pq-keys, and Run-Before-Settle 400 charged:false work cleanly', async () => {",
+    '  const buyer = privateKeyToAccount(generatePrivateKey());',
+    '  const generated = generatePqSeedAndKeys();',
+    '  const pqEngine = createPqReceiptEngine({',
+    '    enabled: true,',
+    '    seedHex: generated.seed_hex,',
+    "    env: { RECEIPT_PQ: 'on', RECEIPT_PQ_ALLOW_DEV_KEY: 'on' }",
+    '  });',
+    '  let settleCalls = 0;',
+    '  const srv = createServer({',
+    '    payTo: PAYTO,',
+    '    useropEnabled: true,',
+    '    freePreview: false,',
+    '    pqReceipts: pqEngine,',
+    '    settleFn: async (payment, req) => {',
+    '      settleCalls += 1;',
+    '      return {',
+    '        ok: true,',
+    '        receipt: {',
+    '          success: true,',
+    '          transaction: keccak256(payment.payload.signedTransaction),',
+    '          network: INCENTIV_CHAIN.network,',
+    '          payer: buyer.address,',
+    '          amount: req.amount',
+    '        }',
+    '      };',
+    '    }',
+    '  });',
+    "  await new Promise((r) => srv.listen(0, '127.0.0.1', r));",
+    '  const base = `http://127.0.0.1:${srv.address().port}`;',
+    '  try {',
+    '    const healthRes = await fetch(`${base}/health`);',
+    '    assert.equal(healthRes.status, 200);',
+    '    const health = await healthRes.json();',
+    "    assert.equal(health.status, 'ok');",
+    "    assert.equal(health.receipt_pq?.status, 'ok');",
+    '',
+    '    const keysRes = await fetch(`${base}/receipts/pq-keys`);',
+    '    assert.equal(keysRes.status, 200);',
+    '    const keys = await keysRes.json();',
+    '    assert.equal(keys.type, PQ_TYPE);',
+    '    assert.equal(keys.suite, PQ_SUITE);',
+    '    assert.equal(keys.key_fingerprint, generated.public_keys.key_fingerprint);',
+    '',
+    "    const epPath = '/incentiv/staking/build-wrap-wcent';",
+    "    const c402 = await (await fetch(`${base}${epPath}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' })).json();",
+    '    const req = c402.accepts[0];',
+    '    const validUntil = Math.floor(Date.now() / 1000) + 90;',
+    '    const signedTransaction = await buyer.signTransaction({',
+    "      type: 'eip1559',",
+    '      chainId: INCENTIV_CHAIN.id,',
+    '      to: CANONICAL_TOKENS.USDC.address,',
+    '      value: 0n,',
+    '      nonce: 0,',
+    '      gas: 100000n,',
+    '      maxFeePerGas: 10_000_000_000n,',
+    '      maxPriorityFeePerGas: 1_000_000_000n,',
+    '      data: encodeFunctionData({',
+    "        abi: parseAbi(['function transfer(address,uint256)']),",
+    "        functionName: 'transfer',",
+    '        args: [PAYTO, BigInt(req.amount)]',
+    '      }),',
+    '      accessList: [{ address: markerAddress(validUntil), storageKeys: [] }]',
+    '    });',
+    "    const sigHdr = Buffer.from(JSON.stringify({ x402Version: 2, accepted: req, payload: { signedTransaction } })).toString('base64');",
+    '',
+    '    const badRes = await fetch(`${base}${epPath}`, {',
+    "      method: 'POST',",
+    "      headers: { 'content-type': 'application/json', 'payment-signature': sigHdr },",
+    "      body: '{}'",
+    '    });',
+    '    assert.equal(badRes.status, 400);',
+    '    assert.equal((await badRes.json()).charged, false);',
+    '    assert.equal(settleCalls, 0);',
+    '',
+    '    const okRes = await fetch(`${base}${epPath}`, {',
+    "      method: 'POST',",
+    "      headers: { 'content-type': 'application/json', 'payment-signature': sigHdr },",
+    "      body: JSON.stringify({ amountWei: '1000000000000000000' })",
+    '    });',
+    '    assert.equal(okRes.status, 200);',
+    '    assert.equal(settleCalls, 1);',
+    '  } finally {',
+    '    srv.close();',
+    '  }',
+    '});',
+    ''
+  ];
+  fs.mkdirSync(path.join(targetDir, 'test'), { recursive: true });
+  fs.writeFileSync(path.join(targetDir, 'test', 'smoke.test.mjs'), smokeTestLines.join('\n'), 'utf8');
 
   const srcLockPath = path.join(ROOT, 'package-lock.json');
   if (fs.existsSync(srcLockPath)) {

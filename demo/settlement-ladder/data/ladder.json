@@ -1059,7 +1059,7 @@
             "network": "eip155:24101",
             "asset": "0x16e43840d8D79896A389a3De85aB0B0210C05685",
             "amount": "2000",
-            "payTo": "0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3"
+            "payTo": "0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9"
           },
           "payload": {}
         },
@@ -1067,7 +1067,7 @@
           "scheme": "incentiv-userop",
           "asset": "0x16e43840d8D79896A389a3De85aB0B0210C05685",
           "amount": "2000",
-          "payTo": "0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3"
+          "payTo": "0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9"
         }
       },
       "payTo": "0x96c3153f5fAeAD667059d1cDf162a7fE1dcAA226",
@@ -1128,7 +1128,7 @@
         "name": "Incentiv Research Agent",
         "owner": "0x7d9a65d06dcc435a52D5880C6310Bd6E96c156DB",
         "endpointUrl": "https://twin.unykorn.org/v1/chat/completions",
-        "payTo": "0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3"
+        "payTo": "0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9"
       },
       "payTo": "0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9",
       "offered_schemes": [
@@ -2142,7 +2142,7 @@
       "method": "POST",
       "example_body": {
         "token": "USDC",
-        "to": "0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3",
+        "to": "0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9",
         "amountAtomic": "2000"
       },
       "payTo": "0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9",
@@ -2172,7 +2172,7 @@
       "path": "/incentiv/gate/check-x402-payment",
       "method": "POST",
       "example_body": {
-        "payTo": "0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3",
+        "payTo": "0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9",
         "amountAtomic": "2000",
         "payer": "0x7d9a65d06dcc435a52D5880C6310Bd6E96c156DB"
       },
@@ -2493,7 +2493,7 @@
       "example_body": {
         "addresses": [
           "0x7d9a65d06dcc435a52D5880C6310Bd6E96c156DB",
-          "0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3"
+          "0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9"
         ]
       },
       "payTo": "0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9",
@@ -2588,7 +2588,7 @@
       "method": "POST",
       "example_body": {
         "addressA": "0x7d9a65d06dcc435a52D5880C6310Bd6E96c156DB",
-        "addressB": "0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3",
+        "addressB": "0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9",
         "token": "USDC",
         "amountAtomic": "5000"
       },
@@ -2620,7 +2620,7 @@
       "method": "POST",
       "example_body": {
         "from": "0x7d9a65d06dcc435a52D5880C6310Bd6E96c156DB",
-        "to": "0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3",
+        "to": "0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9",
         "token": "USDC",
         "amountAtomic": "10000"
       },
@@ -2687,7 +2687,7 @@
       "path": "/incentiv/ai/x402-integration-gen",
       "method": "POST",
       "example_body": {
-        "payTo": "0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3",
+        "payTo": "0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9",
         "routePath": "/api/infer",
         "priceUsd": "0.005",
         "includeUserOp": true
@@ -2750,7 +2750,7 @@
       "method": "POST",
       "example_body": {
         "origin": "https://twin.unykorn.org",
-        "payTo": "0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3",
+        "payTo": "0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9",
         "samplePath": "/v1/chat/completions"
       },
       "payTo": "0x96c3153f5fAeAD667059d1cDf162a7fE1dcAA226",
@@ -2845,7 +2845,7 @@
       "method": "POST",
       "example_body": {
         "sender": "0xa25adE464ad001faddfBF38EA3ba668177Beda9b",
-        "payTo": "0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3",
+        "payTo": "0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9",
         "amountAtomic": "2000"
       },
       "payTo": "0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9",
@@ -2966,7 +2966,7 @@
       "path": "/incentiv/ai/transfergate-explainer",
       "method": "POST",
       "example_body": {
-        "to": "0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3",
+        "to": "0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9",
         "amountAtomic": "2000",
         "token": "USDC"
       },
