@@ -17,7 +17,7 @@ import { markerAddress } from '../src/lib/x402-gate.mjs';
 
 const offline = process.argv.includes('--offline');
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
-const PAYTO = '0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3';
+const PAYTO = '0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9';
 
 let totalPass = 0;
 let totalFail = 0;

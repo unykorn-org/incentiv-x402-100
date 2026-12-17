@@ -37,7 +37,7 @@ async function runCheckApproval(target, value, data) {
 }
 
 const SAMPLE_ADDR = '0x7d9a65d06dcc435a52D5880C6310Bd6E96c156DB';
-const SAMPLE_PAYTO = '0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3';
+const SAMPLE_PAYTO = '0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9';
 
 export const endpoints = [
   ep(
@@ -88,7 +88,7 @@ export const endpoints = [
     'Runs TransferGate.checkApproval across up to 10 { target, valueWei, data } calls in parallel.',
     '3000',
     { type: 'object', properties: { calls: { type: 'array' } }, required: ['calls'] },
-    { calls: [{ target: CANONICAL_TOKENS.USDC.address, valueWei: '0', data: '0xa9059cbb000000000000000000000000fcc1d28ad797d65cddb2a7219c5be6b062653cb300000000000000000000000000000000000000000000000000000000000007d0' }] },
+    { calls: [{ target: CANONICAL_TOKENS.USDC.address, valueWei: '0', data: '0xa9059cbb0000000000000000000000008f6db4e660c37a60dbeded5d7bf1716b9468f4b900000000000000000000000000000000000000000000000000000000000007d0' }] },
     async (p) => {
       if (!Array.isArray(p.calls) || p.calls.length === 0 || p.calls.length > 10) {
         throw new ValidationError('params.calls must contain 1 to 10 items');

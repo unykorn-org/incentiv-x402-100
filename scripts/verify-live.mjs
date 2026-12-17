@@ -13,7 +13,7 @@ const PROBES = [
   ['02 Paymaster', '/incentiv/paymaster/config', {}],
   ['02 Paymaster', '/incentiv/paymaster/health', {}],
   ['03 TransferGate', '/incentiv/gate/policy-report', {}],
-  ['03 TransferGate', '/incentiv/gate/check-x402-payment', { payTo: '0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3', amountAtomic: '2000', payer: '0x7d9a65d06dcc435a52D5880C6310Bd6E96c156DB' }],
+  ['03 TransferGate', '/incentiv/gate/check-x402-payment', { payTo: '0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9', amountAtomic: '2000', payer: '0x7d9a65d06dcc435a52D5880C6310Bd6E96c156DB' }],
   ['04 Agents', '/incentiv/agents/registry-status', {}],
   ['04 Agents', '/incentiv/agents/readiness-audit', { owner: '0x7d9a65d06dcc435a52D5880C6310Bd6E96c156DB' }],
   ['05 DEX', '/incentiv/dex/pools-overview', {}],

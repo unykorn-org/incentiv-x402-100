@@ -8,7 +8,7 @@ The Incentiv x402 facilitator (`https://x402.incentiv.io`) catalogs routes on In
    ```json
    {
      "network": "eip155:24101",
-     "payTo": ["0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3"]
+     "payTo": ["0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9"]
    }
    ```
 2. A paid request settles through `https://x402.incentiv.io/settle` carrying both:
@@ -72,5 +72,5 @@ node scripts/bazaar-register.mjs --origin https://incentiv.genesis402.com --pres
 Verify live listings directly from Incentiv's Bazaar:
 
 ```bash
-curl -fsS "https://x402.incentiv.io/discovery/resources?payTo=0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3&limit=100"
+curl -fsS "https://x402.incentiv.io/discovery/resources?payTo=0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9&limit=100"
 ```

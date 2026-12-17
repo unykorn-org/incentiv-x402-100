@@ -303,7 +303,7 @@ export const endpoints = [
     'Builds an A2A / ERC-8004 compatible service registration block binding an Incentiv smart account, x402 endpoint, and eip155:24101 payTo.',
     '1500',
     { type: 'object', properties: { name: { type: 'string' }, owner: { type: 'string' }, endpointUrl: { type: 'string' }, payTo: { type: 'string' } }, required: ['name', 'owner', 'endpointUrl'] },
-    { name: 'Incentiv Research Agent', owner: SAMPLE_OWNER, endpointUrl: 'https://twin.unykorn.org/v1/chat/completions', payTo: '0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3' },
+    { name: 'Incentiv Research Agent', owner: SAMPLE_OWNER, endpointUrl: 'https://twin.unykorn.org/v1/chat/completions', payTo: '0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9' },
     async (p) => {
       const name = reqString(p, 'name', { min: 2, max: 120 });
       const owner = getAddress(reqAddress(p, 'owner'));

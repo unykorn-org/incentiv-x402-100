@@ -9,14 +9,18 @@
   },
   "scripts": {
     "start": "node src/server.mjs",
-    "test": "node --test test/suite.test.mjs test/bazaar.test.mjs test/status.test.mjs deploy/cloudflare/failover-worker/worker.test.mjs test/settlement-ladder.test.mjs test/pq-and-denylist.test.mjs",
+    "test": "node --test test/suite.test.mjs test/bazaar.test.mjs test/status.test.mjs deploy/cloudflare/failover-worker/worker.test.mjs test/settlement-ladder.test.mjs test/pq-and-denylist.test.mjs test/pq-hardening-and-clone.test.mjs",
     "manifest": "node scripts/generate-manifest.mjs",
     "verify:live": "node scripts/verify-live.mjs",
     "preflight": "node scripts/preflight-incentiv-8004.mjs",
     "gauntlet": "node scripts/gauntlet-audit.mjs",
-    "gauntlet:offline": "node scripts/gauntlet-audit.mjs --offline"
+    "gauntlet:offline": "node scripts/gauntlet-audit.mjs --offline",
+    "clone:agent": "node scripts/clone-agent-suite.mjs"
   },
   "dependencies": {
+    "@noble/curves": "2.0.1",
+    "@noble/hashes": "2.0.1",
+    "@noble/post-quantum": "0.8.0",
     "viem": "2.58.10"
   }
 }
