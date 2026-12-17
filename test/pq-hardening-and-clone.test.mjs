@@ -256,6 +256,10 @@ test('Cookie-Cutter Clone CLI refuses deny-listed payTo and clones a clean harde
       genPqKeysDir: secretsDir
     });
     assert.equal(res.ok, true);
+    assert.ok(fs.existsSync(path.join(targetDir, 'package-lock.json')), 'clone must emit deterministic package-lock.json for npm ci');
+    const lock = JSON.parse(fs.readFileSync(path.join(targetDir, 'package-lock.json'), 'utf8'));
+    assert.equal(lock.name, 'partner-incentiv-agent');
+    assert.equal(lock.packages[''].name, 'partner-incentiv-agent');
     assert.ok(fs.existsSync(path.join(targetDir, 'src', 'server.mjs')));
     assert.ok(fs.existsSync(path.join(targetDir, 'src', 'lib', 'pq-receipts.mjs')));
     assert.ok(fs.existsSync(path.join(targetDir, 'deploy', 'systemd', 'partner-incentiv-agent.service')));
