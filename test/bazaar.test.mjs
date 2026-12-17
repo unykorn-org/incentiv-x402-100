@@ -19,7 +19,7 @@ import {
 } from '../src/lib/bazaar.mjs';
 
 test('canonicalJson sorts keys recursively, omits undefined, and preserves address casing when normalizeAddresses=false', () => {
-  const checksumAddr = '0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9';
+  const checksumAddr = '0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3';
   const obj = { z: 1, nested: { b: checksumAddr, a: undefined, c: [2, 1] }, a: 'first' };
   const s = canonicalJson(obj, false);
   assert.equal(s, `{"a":"first","nested":{"b":"${checksumAddr}","c":[2,1]},"z":1}`);

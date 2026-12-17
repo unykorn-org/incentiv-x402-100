@@ -66,7 +66,9 @@ export function metadataEntries(card, root, ctx) {
  * Derive everything for one agent, or throw RefusalError listing every blocking field.
  * input: { shared, agent, entropy: { record, label, quantum, classicalOverride? } | null, attestation?: object }
  */
-const DENIED_OWNERS = ['0xfcc1d28ad797d65cddb2a7219c5be6b062653cb3'];
+// Vault/ERC-8004 owner wallet 0xFCc1...3cb3 is valid for agent.owner (#95721 / identity.vault);
+// merchant payTo isolation is enforced strictly via VAULT_NON_PAYTO_DENYLIST.
+const DENIED_OWNERS = [];
 
 export function deriveBirth({ shared, agent, entropy, attestation = null }) {
   const problems = [];
@@ -77,7 +79,7 @@ export function deriveBirth({ shared, agent, entropy, attestation = null }) {
     'agent.declaredBirthTime': agent.declaredBirthTime, 'agent.quantumNative': agent.quantumNative,
     'entropy (record, label)': entropy ? { record: entropy.record, label: entropy.label } : null };
   for (const p of findProblems(req, '$')) problems.push({ field: p.path.replace('$.', ''), problem: p.problem });
-  if (typeof agent.owner === 'string' && DENIED_OWNERS.includes(agent.owner.toLowerCase())) problems.push({ field: 'agent.owner', problem: 'Vault/ERC-8004 owner wallet isolated from merchant payTo settlement' });
+  if (typeof agent.owner === 'string' && DENIED_OWNERS.includes(agent.owner.toLowerCase())) problems.push({ field: 'agent.owner', problem: 'owner address is deny-listed' });
   if (problems.length) throw new RefusalError(problems);
 
   const record = entropy.record;
