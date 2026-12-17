@@ -33,7 +33,7 @@ test('disabled origin keeps /watch as 404 not_found', async () => {
   } finally { srv.close(); }
 });
 
-for (const host of ['incentiv.genesis402.com', 'incentiv.digitalgiant.xyz']) test(host + ': /watch, /api/ladder, gold ball; twin rungs stay BLOCKED; existing routes unchanged', async () => {
+for (const host of ['incentiv.genesis402.com', 'incentiv.digitalgiant.xyz']) test(host + ': /watch, /api/ladder, gold ball; twin rungs rotated to clean payTo (0 blocked); existing routes unchanged', async () => {
   const { srv, base } = await start({ publicOrigin: 'https://' + host });
   try {
     const w = await fetch(base + '/watch');
@@ -49,13 +49,16 @@ for (const host of ['incentiv.genesis402.com', 'incentiv.digitalgiant.xyz']) tes
     assert.equal(j.real_money_moved, false);
     assert.ok(j.rungs.length >= 100);
     const blocked = j.rungs.filter((r) => r.blocked);
-    assert.equal(blocked.length, 3);
-    for (const r of blocked) assert.match(r.endpoint, /^twin\.unykorn\.org\//);
-    for (const b of j.blocked) assert.equal(b.payTo.toLowerCase(), DENIED_TWIN);
-
-    const br = await (await fetch(base + '/api/run?rung=' + blocked[0].rung)).text();
-    assert.match(br, /event: blocked/);
-    assert.doesNotMatch(br, /event: probe/);
+    assert.equal(blocked.length, 0);
+    assert.equal((j.blocked || []).length, 0);
+    const twinRungs = j.rungs.filter((r) => /^twin\.unykorn\.org\//.test(r.endpoint));
+    assert.equal(twinRungs.length, 3);
+    for (const r of twinRungs) {
+      assert.equal(r.blocked, false);
+      assert.equal(r.blocked_reason, null);
+    }
+    const { isDenied } = await import('../demo/settlement-ladder/src/denylist.mjs');
+    assert.equal(isDenied(DENIED_TWIN), true);
 
     for (const p of ['/', '/health', '/status.json', '/.well-known/x402-incentiv', '/catalog']) {
       assert.equal((await fetch(base + p)).status, 200, p);

@@ -9,7 +9,7 @@ User=ubuntu
 WorkingDirectory=/opt/incentiv-x402-100
 Environment=NODE_ENV=production
 Environment=PORT=4021
-Environment=INCENTIV_PAYTO=0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3
+Environment=INCENTIV_PAYTO=0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9
 Environment=INCENTIV_USEROP_ENABLED=true
 Environment=X402_FREE_PREVIEW=false
 Environment=PUBLIC_ORIGIN=https://incentiv.genesis402.com
