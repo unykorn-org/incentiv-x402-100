@@ -20,10 +20,15 @@ import {
   sitemapXml
 } from './lib/agent-ready.mjs';
 import { createReceiptSigner, createReplayGuard } from './lib/receipts.mjs';
+import { RECEIPT_ID_RE, createPqReceiptEngine } from './lib/pq-receipts.mjs';
+import { computeCodeFingerprint, readBuildSha } from './lib/runtime-fingerprint.mjs';
 import { DEFAULT_STATUS_FILE, readGuardianStatus, renderStatusHtml } from './lib/status-page.mjs';
 import { handleLadder, ladderEnabled } from './lib/settlement-ladder.mjs';
 
-const DEFAULT_PAYTO = '0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3';
+export const DEFAULT_PAYTO = '0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9';
+export const DENIED_PAYTO_ADDRESSES = new Set([
+  '0xfcc1d28ad797d65cddb2a7219c5be6b062653cb3'
+]);
 
 function readJsonBody(req, limitBytes = 65536) {
   return new Promise((resolve, reject) => {
@@ -83,6 +88,17 @@ function paymentProofKey(payment, localCheck) {
   return null;
 }
 
+function paymentRequestId(payment, localCheck) {
+  if (localCheck && localCheck.userOpHash) return String(localCheck.userOpHash).toLowerCase();
+  const st = payment?.payload?.signedTransaction;
+  if (typeof st === 'string' && /^0x02[0-9a-fA-F]+$/.test(st)) {
+    return keccak256(st).toLowerCase();
+  }
+  const authNonce = payment?.payload?.authorization?.nonce;
+  if (typeof authNonce === 'string' && authNonce) return authNonce.toLowerCase();
+  return '0x' + '00'.repeat(32);
+}
+
 function parseBuyerAgentId(headerVal) {
   if (!headerVal) return null;
   const s = String(headerVal).trim();
@@ -95,6 +111,9 @@ function parseBuyerAgentId(headerVal) {
 export function createServer(opts = {}) {
   const payTo = String(opts.payTo || process.env.INCENTIV_PAYTO || DEFAULT_PAYTO).trim();
   if (!ADDR_RE.test(payTo)) throw new Error(`Invalid INCENTIV_PAYTO address: ${payTo}`);
+  if (DENIED_PAYTO_ADDRESSES.has(payTo.toLowerCase())) {
+    throw new Error(`Refusing deny-listed compromised INCENTIV_PAYTO address: ${payTo}`);
+  }
   const cfg = {
     payTo,
     useropEnabled: opts.useropEnabled ?? (process.env.INCENTIV_USEROP_ENABLED !== 'false'),
@@ -105,6 +124,9 @@ export function createServer(opts = {}) {
   const settleFn = opts.settleFn || settleViaFacilitator;
   const receiptSigner = opts.receiptSigner || createReceiptSigner();
   const replayGuard = opts.replayGuard || createReplayGuard();
+  const pqReceipts = opts.pqReceipts || createPqReceiptEngine(opts.pqOptions || { env: opts.env || process.env });
+  const buildSha = readBuildSha();
+  const codeFingerprint = computeCodeFingerprint();
 
   return http.createServer(async (req, res) => {
     const url = new URL(req.url || '/', `http://${req.headers.host || '127.0.0.1'}`);
@@ -131,6 +153,7 @@ export function createServer(opts = {}) {
           openapi: `${origin}/openapi.json`,
           llms_txt: `${origin}/llms.txt`,
           receipt_keys: `${origin}/receipts/keys`,
+          receipt_pq_keys: `${origin}/receipts/pq-keys`,
           status: `${origin}/status`,
           status_json: `${origin}/status.json`
         }
@@ -141,9 +164,12 @@ export function createServer(opts = {}) {
       const seller = buildSellerBlock(origin, cfg);
       const statusFile = opts.statusFile || process.env.GUARDIAN_STATUS_FILE || DEFAULT_STATUS_FILE;
       const guardian = readGuardianStatus(statusFile);
+      const pqStatus = pqReceipts.status();
       const payload = {
-        status: guardian && guardian.ok === false ? 'degraded' : 'ok',
+        status: (guardian && guardian.ok === false) || pqStatus.status === 'degraded' ? 'degraded' : 'ok',
         service: 'incentiv-x402-100',
+        build_sha: buildSha,
+        code_fingerprint: codeFingerprint,
         network: INCENTIV_CHAIN.network,
         chain_id: INCENTIV_CHAIN.id,
         public_origin: origin,
@@ -151,6 +177,7 @@ export function createServer(opts = {}) {
         schemes: cfg.useropEnabled ? ['incentiv-eoa-tx', 'incentiv-userop'] : ['incentiv-eoa-tx'],
         total_endpoints: ENDPOINTS.length,
         erc8004_agent_id: seller ? seller.agent_id : null,
+        receipt_pq: pqStatus,
         status_file: statusFile,
         checked_at: new Date().toISOString(),
         guardian
@@ -163,9 +190,12 @@ export function createServer(opts = {}) {
 
     if (req.method === 'GET' && p === '/health') {
       const seller = buildSellerBlock(origin, cfg);
+      const pqStatus = pqReceipts.status();
       return sendJson(res, 200, {
-        status: 'ok',
+        status: pqStatus.status === 'degraded' ? 'degraded' : 'ok',
         service: 'incentiv-x402-100',
+        build_sha: buildSha,
+        code_fingerprint: codeFingerprint,
         network: INCENTIV_CHAIN.network,
         chain_id: INCENTIV_CHAIN.id,
         payTo: cfg.payTo,
@@ -174,6 +204,7 @@ export function createServer(opts = {}) {
         total_endpoints: ENDPOINTS.length,
         ...(seller ? { erc8004_agent_id: seller.agent_id, erc8004_registry: seller.registry } : {}),
         receipt_key_id: receiptSigner.keyId,
+        receipt_pq: pqStatus,
         ...replayGuard.stats()
       });
     }
@@ -220,8 +251,24 @@ export function createServer(opts = {}) {
     if (req.method === 'GET' && p === '/receipts/keys') {
       return sendJson(res, 200, receiptSigner.publicKeyInfo());
     }
+    if (req.method === 'GET' && p === '/receipts/pq-keys') {
+      const k = pqReceipts.keysRoute();
+      return sendJson(res, k.status, k.body);
+    }
+    const pqMatch = req.method === 'GET' ? /^\/receipts\/([a-z0-9_-]{8,80})\/pq$/.exec(p) : null;
+    if (pqMatch) {
+      const recId = pqMatch[1];
+      if (!RECEIPT_ID_RE.test(recId)) {
+        return sendJson(res, 400, { error: 'invalid_receipt_id', receipt_id: recId });
+      }
+      const stored = pqReceipts.getStored(recId);
+      if (!stored) {
+        return sendJson(res, 404, { error: 'pq_receipt_not_found', receipt_id: recId });
+      }
+      return sendJson(res, 200, stored);
+    }
     if (req.method === 'GET' && p === '/receipts/stats') {
-      return sendJson(res, 200, { key_id: receiptSigner.keyId, ...replayGuard.stats() });
+      return sendJson(res, 200, { key_id: receiptSigner.keyId, receipt_pq: pqReceipts.status(), ...replayGuard.stats() });
     }
     if (req.method === 'POST' && p === '/receipts/verify') {
       let body;
@@ -230,6 +277,20 @@ export function createServer(opts = {}) {
       }
       const ver = receiptSigner.verifyReceipt(body.receipt, body.signature);
       return sendJson(res, ver.valid ? 200 : 400, ver);
+    }
+    if (req.method === 'POST' && p === '/receipts/pq-verify') {
+      let body;
+      try { body = await readJsonBody(req); } catch (e) {
+        return sendJson(res, e.status || 400, { error: e.code || 'invalid_input', message: e.message });
+      }
+      const k = pqReceipts.keysRoute();
+      const facilitatorKeys = body.facilitator_keys || (k.status === 200 ? k.body : null);
+      const ver = pqReceipts.verify(body.receipt_pq, {
+        facilitatorKeys,
+        expect: body.expect || {},
+        allowUnchecked: ['settlement']
+      });
+      return sendJson(res, ver.ok ? 200 : 400, ver);
     }
 
     const ep = BY_PATH.get(p);
@@ -300,27 +361,33 @@ export function createServer(opts = {}) {
           prior_receipt: replayGuard.get(proofKey)
         });
       }
+      // Run-Before-Settle: execute the non-custodial read handler AFTER cryptographic local payment
+      // verification and replay checks, and BEFORE broadcasting settlement to the facilitator.
+      // Any ValidationError (400), UpstreamError (502), or runtime error (500) returns charged:false
+      // so a buyer is NEVER charged for a failed or malformed call.
+      let result;
+      try {
+        result = await ep.handler(params, { cfg, preSettlement: true });
+      } catch (e) {
+        if (e instanceof ValidationError) {
+          return sendJson(res, 400, { error: e.code, message: e.message, detail: e.detail, charged: false });
+        }
+        if (e instanceof UpstreamError) {
+          return sendJson(res, 502, { error: e.code, message: e.message, detail: e.detail, charged: false });
+        }
+        return sendJson(res, 500, { error: 'internal_error', message: String(e?.message || e), charged: false });
+      }
       const settled = await settleFn(payment, matchedReq);
       if (!settled.ok) {
         return sendJson(res, settled.status, { error: 'settlement_failed', charged: settled.charged, detail: settled.detail });
       }
-      let result;
-      try {
-        result = await ep.handler(params, { cfg, payment: settled.receipt });
-      } catch (e) {
-        if (e instanceof ValidationError) {
-          return sendJson(res, 400, { error: e.code, message: e.message, detail: e.detail });
-        }
-        if (e instanceof UpstreamError) {
-          return sendJson(res, 502, { error: e.code, message: e.message, detail: e.detail });
-        }
-        return sendJson(res, 500, { error: 'internal_error', message: String(e?.message || e) });
-      }
+      const payerAddr = settled.receipt.payer || localCheck.payer;
+      const settledNetwork = settled.receipt.network || INCENTIV_CHAIN.network;
       const signed = receiptSigner.issueReceipt({
         txHash: settled.receipt.transaction,
-        network: settled.receipt.network || INCENTIV_CHAIN.network,
+        network: settledNetwork,
         scheme,
-        payer: settled.receipt.payer || localCheck.payer,
+        payer: payerAddr,
         payTo: cfg.payTo,
         amountAtomic: matchedReq.amount,
         endpoint: ep.path,
@@ -339,7 +406,33 @@ export function createServer(opts = {}) {
             }
           }
         : {};
-      const pr = Buffer.from(JSON.stringify({ settlement: settled.receipt, signed_receipt: signed, ...feedbackHint })).toString('base64');
+      const basePaidBody = {
+        ...result,
+        payment_receipt: settled.receipt,
+        signed_receipt: signed,
+        ...feedbackHint,
+        ...(settled.extensionResponses ? { bazaar_status: settled.extensionResponses.bazaar || settled.extensionResponses } : {})
+      };
+      const finalPaidBody = pqReceipts.finalize(basePaidBody, {
+        protocol: 'x402/2',
+        scheme,
+        network: settledNetwork,
+        asset: matchedReq.asset,
+        amount: matchedReq.amount,
+        payer: payerAddr,
+        payee: cfg.payTo,
+        txHash: settled.receipt.transaction,
+        requestId: paymentRequestId(payment, localCheck),
+        receiptId: signed.receipt.receipt_id,
+        resourceUrl: `${origin}${ep.path}`,
+        settledAt: signed.receipt.issued_at
+      }, opts.pqDeps);
+      const pr = Buffer.from(JSON.stringify({
+        settlement: settled.receipt,
+        signed_receipt: signed,
+        ...(finalPaidBody.receipt_pq ? { receipt_pq_digest: JSON.parse(finalPaidBody.receipt_pq).attestation_digest } : {}),
+        ...feedbackHint
+      })).toString('base64');
       const extraHeaders = { 'payment-response': pr };
       if (settled.extensionResponsesRaw) {
         extraHeaders['extension-responses'] = settled.extensionResponsesRaw;
@@ -350,13 +443,7 @@ export function createServer(opts = {}) {
       return sendJson(
         res,
         200,
-        {
-          ...result,
-          payment_receipt: settled.receipt,
-          signed_receipt: signed,
-          ...feedbackHint,
-          ...(settled.extensionResponses ? { bazaar_status: settled.extensionResponses.bazaar || settled.extensionResponses } : {})
-        },
+        finalPaidBody,
         extraHeaders
       );
     }

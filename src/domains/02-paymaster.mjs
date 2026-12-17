@@ -318,7 +318,7 @@ export const endpoints = [
     'Constructs a paymaster-sponsored USDC executeBatch UserOperation for a smart account and simulates gas via live Bundler eth_estimateUserOperationGas.',
     '3000',
     { type: 'object', properties: { sender: { type: 'string' }, payTo: { type: 'string' }, amountAtomic: { type: 'string' } }, required: ['sender', 'payTo', 'amountAtomic'] },
-    { sender: '0xa25adE464ad001faddfBF38EA3ba668177Beda9b', payTo: '0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3', amountAtomic: '2000' },
+    { sender: '0xa25adE464ad001faddfBF38EA3ba668177Beda9b', payTo: '0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9', amountAtomic: '2000' },
     async (p) => {
       const sender = getAddress(reqAddress(p, 'sender'));
       const payTo = getAddress(reqAddress(p, 'payTo'));

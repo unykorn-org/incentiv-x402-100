@@ -117,7 +117,7 @@ export const endpoints = [
     'Runs live TransferGate.checkApproval + globalBlacklist and generates remediation guidance for any non-approved status.',
     '4000',
     { type: 'object', properties: { to: { type: 'string' }, amountAtomic: { type: 'string' }, token: { type: 'string' } }, required: ['to', 'amountAtomic'] },
-    { to: '0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3', amountAtomic: '2000', token: 'USDC' },
+    { to: '0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9', amountAtomic: '2000', token: 'USDC' },
     async (p) => {
       const to = getAddress(reqAddress(p, 'to'));
       const amt = parseUint(p.amountAtomic, 'amountAtomic');
@@ -303,7 +303,7 @@ export const endpoints = [
     'Generates turnkey Express/Node x402 server configuration and /.well-known/x402-incentiv JSON for an Incentiv merchant.',
     '3000',
     { type: 'object', properties: { payTo: { type: 'string' }, routePath: { type: 'string' }, priceUsd: { type: 'string' }, includeUserOp: { type: 'boolean' } }, required: ['payTo'] },
-    { payTo: '0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3', routePath: '/api/infer', priceUsd: '0.005', includeUserOp: true },
+    { payTo: '0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9', routePath: '/api/infer', priceUsd: '0.005', includeUserOp: true },
     async (p) => {
       const payTo = getAddress(reqAddress(p, 'payTo'));
       const routePath = reqString(p, 'routePath', { defaultVal: '/api/infer' });

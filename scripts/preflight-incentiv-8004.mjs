@@ -79,13 +79,35 @@ await check('twin.unykorn.org /status (380/380 & owed_open=0) & Incentiv 402 gat
   return `payable=${st.json.endpoints.payable}/${st.json.endpoints.advertised}, owed_open=0, payTo=${inc[0].payTo}`;
 });
 
-await check('rail-v2.unykorn.org PQ keyset (sha512-mldsa87-ed25519)', async () => {
-  const k = await fetchJson('https://rail-v2.unykorn.org/receipts/pq-keys');
-  if (k.status !== 200 || k.json?.suite !== 'sha512-mldsa87-ed25519') throw new Error(`status=${k.status} suite=${k.json?.suite}`);
-  if ((k.json.ed25519_hex || '').length !== 64) throw new Error(`ed25519_hex len=${(k.json.ed25519_hex || '').length}`);
-  if ((k.json.mldsa87_hex || '').length !== 5184) throw new Error(`mldsa87_hex len=${(k.json.mldsa87_hex || '').length}`);
-  return `suite=${k.json.suite}, ed25519=32B, mldsa87=2592B`;
-});
+for (const origin of [
+  'https://twin.unykorn.org',
+  'https://rail-v2.unykorn.org',
+  'https://incentiv.genesis402.com',
+  'https://incentiv.digitalgiant.xyz'
+]) {
+  const host = new URL(origin).host;
+  await check(`${host} PQ keyset & runtime health (sha512-mldsa87-ed25519)`, async () => {
+    const k = await fetchJson(`${origin}/receipts/pq-keys`);
+    if (k.status !== 200 || k.json?.suite !== 'sha512-mldsa87-ed25519') {
+      throw new Error(`status=${k.status} suite=${k.json?.suite}`);
+    }
+    if ((k.json.ed25519_hex || '').length !== 64) {
+      throw new Error(`ed25519_hex len=${(k.json.ed25519_hex || '').length}`);
+    }
+    if ((k.json.mldsa87_hex || '').length !== 5184) {
+      throw new Error(`mldsa87_hex len=${(k.json.mldsa87_hex || '').length}`);
+    }
+    const h = await fetchJson(`${origin}/health`);
+    if (h.status !== 200 || h.json?.status !== 'ok') {
+      throw new Error(`/health status=${h.status} body.status=${h.json?.status}`);
+    }
+    const sha = h.json?.build_sha || 'unknown';
+    const fp = h.json?.code_fingerprint?.sha256 || 'none';
+    const pqSt = h.json?.receipt_pq?.status || h.json?.pq || 'unknown';
+    if (pqSt !== 'ok') throw new Error(`/health receipt_pq=${pqSt}`);
+    return `suite=${k.json.suite}, build_sha=${sha}, code_fp=${fp}, ed25519=32B, mldsa87=2592B`;
+  });
+}
 
 await check('btc402.genesis402.com /health', async () => {
   const h = await fetchJson('https://btc402.genesis402.com/health');

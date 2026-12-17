@@ -218,7 +218,7 @@ export const endpoints = [
     'Decodes a base64 x402 v2 PAYMENT-SIGNATURE header locally (without broadcasting) and verifies Incentiv fields.',
     '1000',
     { type: 'object', properties: { paymentSignatureBase64: { type: 'string' }, payTo: { type: 'string' }, amountAtomic: { type: 'string' } }, required: ['paymentSignatureBase64'] },
-    { paymentSignatureBase64: Buffer.from(JSON.stringify({ x402Version: 2, accepted: { scheme: 'incentiv-eoa-tx', network: 'eip155:24101', asset: CANONICAL_TOKENS.USDC.address, amount: '2000', payTo: '0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3' }, payload: {} })).toString('base64') },
+    { paymentSignatureBase64: Buffer.from(JSON.stringify({ x402Version: 2, accepted: { scheme: 'incentiv-eoa-tx', network: 'eip155:24101', asset: CANONICAL_TOKENS.USDC.address, amount: '2000', payTo: '0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9' }, payload: {} })).toString('base64') },
     async (p) => {
       const b64 = reqString(p, 'paymentSignatureBase64', { min: 4, max: 32000 });
       let decoded;
@@ -249,7 +249,7 @@ export const endpoints = [
     'Runs full Incentiv SPEC.md section 4.3 verification offline: EntryPoint v0.7 userOpHash, paymentNonceKey binding, and canonical executeBatch decoding.',
     '1500',
     { type: 'object', properties: { paymentPayload: { type: 'object' }, paymentRequirements: { type: 'object' } }, required: ['paymentPayload', 'paymentRequirements'] },
-    { paymentPayload: { x402Version: 2, accepted: { scheme: 'incentiv-userop', network: 'eip155:24101', asset: CANONICAL_TOKENS.USDC.address, amount: '2000', payTo: '0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3' }, payload: {} }, paymentRequirements: { scheme: 'incentiv-userop', asset: CANONICAL_TOKENS.USDC.address, amount: '2000', payTo: '0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3' } },
+    { paymentPayload: { x402Version: 2, accepted: { scheme: 'incentiv-userop', network: 'eip155:24101', asset: CANONICAL_TOKENS.USDC.address, amount: '2000', payTo: '0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9' }, payload: {} }, paymentRequirements: { scheme: 'incentiv-userop', asset: CANONICAL_TOKENS.USDC.address, amount: '2000', payTo: '0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9' } },
     async (p) => {
       if (!p.paymentPayload || !p.paymentRequirements) throw new ValidationError('paymentPayload and paymentRequirements are required');
       const res = await verifyPaymentPayloadLocally(p.paymentPayload, { ...p.paymentRequirements, scheme: 'incentiv-userop' });
@@ -263,7 +263,7 @@ export const endpoints = [
     'Audits a merchant origin: checks /.well-known/x402-incentiv, TransferGate blacklist on payTo, facilitator health, and optional sample route 402.',
     '3000',
     { type: 'object', properties: { origin: { type: 'string' }, payTo: { type: 'string' }, samplePath: { type: 'string' } }, required: ['origin', 'payTo'] },
-    { origin: 'https://twin.unykorn.org', payTo: '0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3', samplePath: '/v1/chat/completions' },
+    { origin: 'https://twin.unykorn.org', payTo: '0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9', samplePath: '/v1/chat/completions' },
     async (p) => {
       const origin = new URL(reqSafeHttpsUrl(p, 'origin')).origin;
       const payTo = getAddress(reqAddress(p, 'payTo'));

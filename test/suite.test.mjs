@@ -42,7 +42,7 @@ test('integer BigInt math and SSRF protections behave strictly', () => {
 });
 
 test('server serves discovery metadata, /.well-known/x402-incentiv, and x402 402 challenges', async () => {
-  const srv = createServer({ payTo: '0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3', useropEnabled: true, freePreview: false });
+  const srv = createServer({ payTo: '0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9', useropEnabled: true, freePreview: false });
   await new Promise((r) => srv.listen(0, '127.0.0.1', r));
   const base = `http://127.0.0.1:${srv.address().port}`;
   try {
@@ -51,7 +51,7 @@ test('server serves discovery metadata, /.well-known/x402-incentiv, and x402 402
     assert.deepEqual(h.schemes, ['incentiv-eoa-tx', 'incentiv-userop']);
 
     const wk = await (await fetch(`${base}/.well-known/x402-incentiv`)).json();
-    assert.deepEqual(wk, { network: 'eip155:24101', payTo: ['0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3'] });
+    assert.deepEqual(wk, { network: 'eip155:24101', payTo: ['0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9'] });
 
     const cat = await (await fetch(`${base}/catalog`)).json();
     assert.equal(cat.total_endpoints, 100);
@@ -73,7 +73,7 @@ test('server serves discovery metadata, /.well-known/x402-incentiv, and x402 402
 
 test('local EOA payment verifier validates signed EIP-1559 transfer + x402 marker and rejects tampering', async () => {
   const acct = privateKeyToAccount(generatePrivateKey());
-  const payTo = '0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3';
+  const payTo = '0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9';
   const req = buildAcceptsForEndpoint(BY_PATH.get('/incentiv/aa/derive-smart-account'), { payTo, useropEnabled: false })[0];
   const nowS = Math.floor(Date.now() / 1000);
   const validUntil = nowS + 90;
@@ -124,7 +124,7 @@ test('offline deterministic endpoints execute cleanly via HTTP in freePreview mo
     assert.equal(wrap.status, 200);
     assert.equal(wrap.json.data.value, '1000000000000000000');
 
-    const gen = await call('/incentiv/ai/x402-integration-gen', { payTo: '0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3', routePath: '/api/infer', priceUsd: '0.005' });
+    const gen = await call('/incentiv/ai/x402-integration-gen', { payTo: '0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9', routePath: '/api/infer', priceUsd: '0.005' });
     assert.equal(gen.status, 200);
     assert.equal(gen.json.data.well_known_x402_incentiv.network, 'eip155:24101');
   } finally {
@@ -133,7 +133,7 @@ test('offline deterministic endpoints execute cleanly via HTTP in freePreview mo
 });
 
 test('ERC-8004, A2A, MCP discovery, Ed25519 signed receipts, X-AGENT-ID, and 409 replay protection', async () => {
-  const payTo = '0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3';
+  const payTo = '0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9';
   const srv = createServer({
     payTo,
     useropEnabled: true,
