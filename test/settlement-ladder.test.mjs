@@ -17,14 +17,15 @@ test('ladder paths never collide with the 100 catalog paths', () => {
 
 test('ladder enabled only for incentiv.genesis402.com unless overridden', () => {
   assert.equal(ladderEnabled('https://incentiv.genesis402.com', {}), true);
-  assert.equal(ladderEnabled('https://incentiv.digitalgiant.xyz', {}), false);
+  assert.equal(ladderEnabled('https://incentiv.digitalgiant.xyz', {}), true);
+  assert.equal(ladderEnabled('https://twin.unykorn.org', {}), false);
   assert.equal(ladderEnabled('http://127.0.0.1:4021', {}), false);
   assert.equal(ladderEnabled('https://incentiv.genesis402.com', { SETTLEMENT_LADDER: 'false' }), false);
   assert.equal(ladderEnabled('http://127.0.0.1:4021', { SETTLEMENT_LADDER: 'true' }), true);
 });
 
 test('disabled origin keeps /watch as 404 not_found', async () => {
-  const { srv, base } = await start({ publicOrigin: 'https://incentiv.digitalgiant.xyz' });
+  const { srv, base } = await start({ publicOrigin: 'https://twin.unykorn.org' });
   try {
     const r = await fetch(base + '/watch');
     assert.equal(r.status, 404);
@@ -32,13 +33,15 @@ test('disabled origin keeps /watch as 404 not_found', async () => {
   } finally { srv.close(); }
 });
 
-test('/watch, /api/ladder and a simulated rung work; twin rungs stay BLOCKED; existing routes unchanged', async () => {
-  const { srv, base } = await start({ publicOrigin: 'https://incentiv.genesis402.com' });
+for (const host of ['incentiv.genesis402.com', 'incentiv.digitalgiant.xyz']) test(host + ': /watch, /api/ladder, gold ball; twin rungs stay BLOCKED; existing routes unchanged', async () => {
+  const { srv, base } = await start({ publicOrigin: 'https://' + host });
   try {
     const w = await fetch(base + '/watch');
     assert.equal(w.status, 200);
     assert.match(w.headers.get('content-type'), /text\/html/);
-    assert.match(await w.text(), /Settlement Ladder/);
+    const html = await w.text();
+    assert.match(html, /Settlement Ladder/);
+    assert.match(html, /LIVE LOG/);
 
     const l = await fetch(base + '/api/ladder');
     assert.equal(l.status, 200);
@@ -60,5 +63,7 @@ test('/watch, /api/ladder and a simulated rung work; twin rungs stay BLOCKED; ex
     const unpaid = await fetch(base + ENDPOINTS[0].path, { method: ENDPOINTS[0].method, headers: { 'content-type': 'application/json' }, body: '{}' });
     assert.equal(unpaid.status, 402);
     assert.equal((await fetch(base + '/api/run', { method: 'POST' })).status, 404);
+    const g = await (await fetch(base + '/api/gold')).text();
+    assert.match(g, /"verdict":"PASS","checks":17,"passed":17/);
   } finally { srv.close(); }
 });

@@ -1,6 +1,6 @@
 // Settlement Ladder demo (/watch) mounted on the origin. Preview only: lanes are labelled SIMULATED (Stellar testnet when a
 // testnet wallet file is present), receipts are signed with a demo key (never a rail key), nothing pays, nothing is minted.
-// Enabled only for the incentiv.genesis402.com origin (or SETTLEMENT_LADDER=true); SETTLEMENT_LADDER=false turns it off.
+// Enabled only for the incentiv.genesis402.com and incentiv.digitalgiant.xyz origins (or SETTLEMENT_LADDER=true); SETTLEMENT_LADDER=false turns it off.
 // Demo modules load lazily, so a problem in the demo can never affect the 100 x402 routes.
 import { readFile } from 'node:fs/promises';
 
@@ -9,10 +9,12 @@ const DEMO = new URL('../../demo/settlement-ladder/', import.meta.url);
 const MAX_CONCURRENT = 4;
 const MAX_PER_MINUTE = 120;
 
+export const LADDER_HOSTS = new Set(['incentiv.genesis402.com', 'incentiv.digitalgiant.xyz']);
+
 export function ladderEnabled(publicOrigin, env = process.env) {
   if (env.SETTLEMENT_LADDER === 'false') return false;
   if (env.SETTLEMENT_LADDER === 'true') return true;
-  try { return new URL(publicOrigin).hostname === 'incentiv.genesis402.com'; } catch { return false; }
+  try { return LADDER_HOSTS.has(new URL(publicOrigin).hostname); } catch { return false; }
 }
 
 let mods = null;
