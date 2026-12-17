@@ -1,0 +1,3196 @@
+{
+ "generated_at": "2026-12-14T20:09:58.024Z",
+ "blocked": [
+  {
+   "rung": 75,
+   "resource": "https://twin.unykorn.org/v1/chat/completions",
+   "payTo": "0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3",
+   "payTo_source": "Incentiv Bazaar listing accepts[].payTo (x402.incentiv.io/discovery/resources) + live 402 challenge",
+   "deny_source": "FTHTrading/unykorn-8004-quantum-identity src/birth.js DENIED_OWNERS (+ docs/WALLETS.md)"
+  },
+  {
+   "rung": 94,
+   "resource": "https://twin.unykorn.org/hash-sha256",
+   "payTo": "0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3",
+   "payTo_source": "Incentiv Bazaar listing accepts[].payTo (x402.incentiv.io/discovery/resources) + live 402 challenge",
+   "deny_source": "FTHTrading/unykorn-8004-quantum-identity src/birth.js DENIED_OWNERS (+ docs/WALLETS.md)"
+  },
+  {
+   "rung": 103,
+   "resource": "https://twin.unykorn.org/check/address",
+   "payTo": "0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3",
+   "payTo_source": "Incentiv Bazaar listing accepts[].payTo (x402.incentiv.io/discovery/resources) + live 402 challenge",
+   "deny_source": "FTHTrading/unykorn-8004-quantum-identity src/birth.js DENIED_OWNERS (+ docs/WALLETS.md)"
+  }
+ ],
+ "chains": {
+  "incentiv": {
+   "label": "Incentiv",
+   "color": "#F97316",
+   "testnet": "Incentiv testnet",
+   "caip2": "eip155:28802"
+  },
+  "base": {
+   "label": "Base",
+   "color": "#3B82F6",
+   "testnet": "Base Sepolia",
+   "caip2": "eip155:84532"
+  },
+  "polygon": {
+   "label": "Polygon",
+   "color": "#A855F7",
+   "testnet": "Polygon Amoy",
+   "caip2": "eip155:80002"
+  },
+  "stellar": {
+   "label": "Stellar",
+   "color": "#10B981",
+   "testnet": "Stellar testnet",
+   "caip2": "stellar:testnet"
+  },
+  "solana": {
+   "label": "Solana",
+   "color": "#EC4899",
+   "testnet": "Solana devnet",
+   "caip2": "solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1"
+  }
+ },
+ "endpoints_real": 103,
+ "settled_on_chain": 102,
+ "no_settlement_on_record": [
+  "https://twin.unykorn.org/check/address"
+ ],
+ "onchain_min_usdc": 0.001,
+ "onchain_max_usdc": 0.01,
+ "onchain_hosts": {
+  "incentiv.genesis402.com": {
+   "payTo": "0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9",
+   "transfers_in": 61,
+   "total_atomic": "102000"
+  },
+  "incentiv.digitalgiant.xyz": {
+   "payTo": "0x96c3153f5fAeAD667059d1cDf162a7fE1dcAA226",
+   "transfers_in": 58,
+   "total_atomic": "129000"
+  },
+  "twin.unykorn.org": {
+   "payTo": "0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3",
+   "transfers_in": 10,
+   "total_atomic": "286000"
+  }
+ },
+ "rungs": [
+  {
+   "rung": 1,
+   "resource": "https://incentiv.digitalgiant.xyz/incentiv/chain/network-stats",
+   "host": "incentiv.digitalgiant.xyz",
+   "path": "/incentiv/chain/network-stats",
+   "method": "POST",
+   "example_body": {},
+   "payTo": "0x96c3153f5fAeAD667059d1cDf162a7fE1dcAA226",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "1000",
+   "description": "Combines live Blockscout v2 /stats with rpc.incentiv.io blockNumber and eth_gasPrice.",
+   "onchain": {
+    "amount_atomic": "1000",
+    "amount_usdc": 0.001,
+    "settled_type": "eoa",
+    "settlement_count": 9,
+    "example_tx": "0x10c3c4a9d91413fe286d88a1fe9e99c89137515d388010d25649b8c376c42afd",
+    "example_block": 7296242,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "incentiv",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 2,
+   "resource": "https://incentiv.genesis402.com/incentiv/aa/derive-smart-account",
+   "host": "incentiv.genesis402.com",
+   "path": "/incentiv/aa/derive-smart-account",
+   "method": "POST",
+   "example_body": {
+    "owner": "0x7d9a65d06dcc435a52D5880C6310Bd6E96c156DB",
+    "salt": "0"
+   },
+   "payTo": "0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9",
+   "offered_schemes": [
+    "incentiv-userop",
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "1000",
+   "description": "Deterministically derives the ERC-4337 v0.7 smart-account address for an owner EOA via Incentiv AccountFactory and checks on-chain deployment.",
+   "onchain": {
+    "amount_atomic": "1000",
+    "amount_usdc": 0.001,
+    "settled_type": "mixed",
+    "settlement_count": 16,
+    "example_tx": "0x0ce403cbb112c3fac353039ca7dfa44d3328539732893651ad435f808a561395",
+    "example_block": 7296265,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "incentiv",
+   "path_kind": "erc4337-gasless",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 3,
+   "resource": "https://incentiv.digitalgiant.xyz/incentiv/bridge/mailbox-status",
+   "host": "incentiv.digitalgiant.xyz",
+   "path": "/incentiv/bridge/mailbox-status",
+   "method": "POST",
+   "example_body": {},
+   "payTo": "0x96c3153f5fAeAD667059d1cDf162a7fE1dcAA226",
+   "offered_schemes": [
+    "incentiv-userop",
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "1000",
+   "description": "Reads localDomain(), message count(), and bytecode verification of Incentiv Hyperlane Mailbox.",
+   "onchain": {
+    "amount_atomic": "1000",
+    "amount_usdc": 0.001,
+    "settled_type": "mixed",
+    "settlement_count": 11,
+    "example_tx": "0xaa7ba9df324ae7da608e90fa34b9a7e9ca78bcb1a351f38e329a10d337b2fb57",
+    "example_block": 7296884,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "base",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 4,
+   "resource": "https://incentiv.digitalgiant.xyz/incentiv/bridge/routes",
+   "host": "incentiv.digitalgiant.xyz",
+   "path": "/incentiv/bridge/routes",
+   "method": "POST",
+   "example_body": {},
+   "payTo": "0x96c3153f5fAeAD667059d1cDf162a7fE1dcAA226",
+   "offered_schemes": [
+    "incentiv-userop",
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "1000",
+   "description": "Lists all canonical Hyperlane bridge routes into and out of Incentiv Mainnet (24101) with remote routers, wrapped tokens, and mailbox metadata.",
+   "onchain": {
+    "amount_atomic": "1000",
+    "amount_usdc": 0.001,
+    "settled_type": "mixed",
+    "settlement_count": 11,
+    "example_tx": "0xaa7ba9df324ae7da608e90fa34b9a7e9ca78bcb1a351f38e329a10d337b2fb57",
+    "example_block": 7296884,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "polygon",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 5,
+   "resource": "https://incentiv.digitalgiant.xyz/incentiv/staking/build-unwrap-wcent",
+   "host": "incentiv.digitalgiant.xyz",
+   "path": "/incentiv/staking/build-unwrap-wcent",
+   "method": "POST",
+   "example_body": {
+    "amountWei": "1000000000000000000"
+   },
+   "payTo": "0x96c3153f5fAeAD667059d1cDf162a7fE1dcAA226",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "1000",
+   "description": "Builds unsigned WCENT.withdraw(amountWei) calldata to unwrap WCENT back to native CENT.",
+   "onchain": {
+    "amount_atomic": "1000",
+    "amount_usdc": 0.001,
+    "settled_type": "eoa",
+    "settlement_count": 9,
+    "example_tx": "0x10c3c4a9d91413fe286d88a1fe9e99c89137515d388010d25649b8c376c42afd",
+    "example_block": 7296242,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "stellar",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 6,
+   "resource": "https://incentiv.digitalgiant.xyz/incentiv/staking/build-wrap-wcent",
+   "host": "incentiv.digitalgiant.xyz",
+   "path": "/incentiv/staking/build-wrap-wcent",
+   "method": "POST",
+   "example_body": {
+    "amountWei": "1000000000000000000"
+   },
+   "payTo": "0x96c3153f5fAeAD667059d1cDf162a7fE1dcAA226",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "1000",
+   "description": "Builds unsigned WCENT.deposit() calldata with exact CENT value in wei.",
+   "onchain": {
+    "amount_atomic": "1000",
+    "amount_usdc": 0.001,
+    "settled_type": "eoa",
+    "settlement_count": 9,
+    "example_tx": "0x10c3c4a9d91413fe286d88a1fe9e99c89137515d388010d25649b8c376c42afd",
+    "example_block": 7296242,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "solana",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 7,
+   "resource": "https://incentiv.digitalgiant.xyz/incentiv/staking/router-config",
+   "host": "incentiv.digitalgiant.xyz",
+   "path": "/incentiv/staking/router-config",
+   "method": "POST",
+   "example_body": {},
+   "payTo": "0x96c3153f5fAeAD667059d1cDf162a7fE1dcAA226",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "1000",
+   "description": "Reads StakingRouter.core() and StakingRouter.wcent() and verifies alignment with StakingRewards Proxy and WCENT.",
+   "onchain": {
+    "amount_atomic": "1000",
+    "amount_usdc": 0.001,
+    "settled_type": "eoa",
+    "settlement_count": 9,
+    "example_tx": "0x10c3c4a9d91413fe286d88a1fe9e99c89137515d388010d25649b8c376c42afd",
+    "example_block": 7296242,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "incentiv",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 8,
+   "resource": "https://incentiv.digitalgiant.xyz/incentiv/x402/decode-payment",
+   "host": "incentiv.digitalgiant.xyz",
+   "path": "/incentiv/x402/decode-payment",
+   "method": "POST",
+   "example_body": {
+    "paymentSignatureBase64": "eyJ4NDAyVmVyc2lvbiI6MiwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiaW5jZW50aXYtZW9hLXR4IiwibmV0d29yayI6ImVpcDE1NToyNDEwMSIsImFzc2V0IjoiMHgxNmU0Mzg0MGQ4RDc5ODk2QTM4OWEzRGU4NWFCMEIwMjEwQzA1Njg1IiwiYW1vdW50IjoiMjAwMCIsInBheVRvIjoiMHhGQ2MxRDI4QWQ3OTdkNjVDRERiMkE3MjE5YzVCRTZCMDYyNjUzY2IzIn0sInBheWxvYWQiOnt9fQ=="
+   },
+   "payTo": "0x96c3153f5fAeAD667059d1cDf162a7fE1dcAA226",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "1000",
+   "description": "Decodes a base64 x402 v2 PAYMENT-SIGNATURE header locally (without broadcasting) and verifies Incentiv fields.",
+   "onchain": {
+    "amount_atomic": "1000",
+    "amount_usdc": 0.001,
+    "settled_type": "eoa",
+    "settlement_count": 9,
+    "example_tx": "0x10c3c4a9d91413fe286d88a1fe9e99c89137515d388010d25649b8c376c42afd",
+    "example_block": 7296242,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "base",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 9,
+   "resource": "https://incentiv.digitalgiant.xyz/incentiv/x402/facilitator-health",
+   "host": "incentiv.digitalgiant.xyz",
+   "path": "/incentiv/x402/facilitator-health",
+   "method": "POST",
+   "example_body": {},
+   "payTo": "0x96c3153f5fAeAD667059d1cDf162a7fE1dcAA226",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "1000",
+   "description": "Probes GET https://x402.incentiv.io/health and reports live RPC, bundler, and response latency.",
+   "onchain": {
+    "amount_atomic": "1000",
+    "amount_usdc": 0.001,
+    "settled_type": "eoa",
+    "settlement_count": 9,
+    "example_tx": "0x10c3c4a9d91413fe286d88a1fe9e99c89137515d388010d25649b8c376c42afd",
+    "example_block": 7296242,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "polygon",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 10,
+   "resource": "https://incentiv.digitalgiant.xyz/incentiv/x402/facilitator-schemes",
+   "host": "incentiv.digitalgiant.xyz",
+   "path": "/incentiv/x402/facilitator-schemes",
+   "method": "POST",
+   "example_body": {},
+   "payTo": "0x96c3153f5fAeAD667059d1cDf162a7fE1dcAA226",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "1000",
+   "description": "Queries GET https://x402.incentiv.io/supported for active x402 v2 schemes, networks, extensions, and signers.",
+   "onchain": {
+    "amount_atomic": "1000",
+    "amount_usdc": 0.001,
+    "settled_type": "eoa",
+    "settlement_count": 9,
+    "example_tx": "0x10c3c4a9d91413fe286d88a1fe9e99c89137515d388010d25649b8c376c42afd",
+    "example_block": 7296242,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "stellar",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 11,
+   "resource": "https://incentiv.genesis402.com/incentiv/aa/account-nonce",
+   "host": "incentiv.genesis402.com",
+   "path": "/incentiv/aa/account-nonce",
+   "method": "POST",
+   "example_body": {
+    "sender": "0xa25adE464ad001faddfBF38EA3ba668177Beda9b",
+    "key": "0"
+   },
+   "payTo": "0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9",
+   "offered_schemes": [
+    "incentiv-userop",
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "1000",
+   "description": "Reads EntryPoint v0.7 getNonce(sender, key) directly or derives the x402 deadline-bound nonce key from (paymentId, validUntil).",
+   "onchain": {
+    "amount_atomic": "1000",
+    "amount_usdc": 0.001,
+    "settled_type": "mixed",
+    "settlement_count": 19,
+    "example_tx": "0x24e24382e390d4ae11972a94401ca18d3f62ef29c2d1096031e2b9ab9f9214a5",
+    "example_block": 7296872,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "solana",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 12,
+   "resource": "https://incentiv.genesis402.com/incentiv/aa/account-owner",
+   "host": "incentiv.genesis402.com",
+   "path": "/incentiv/aa/account-owner",
+   "method": "POST",
+   "example_body": {
+    "smartAccount": "0xa25adE464ad001faddfBF38EA3ba668177Beda9b"
+   },
+   "payTo": "0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9",
+   "offered_schemes": [
+    "incentiv-userop",
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "1000",
+   "description": "Reads the on-chain owner() of a deployed Incentiv smart account and checks bytecode presence.",
+   "onchain": {
+    "amount_atomic": "1000",
+    "amount_usdc": 0.001,
+    "settled_type": "mixed",
+    "settlement_count": 19,
+    "example_tx": "0x24e24382e390d4ae11972a94401ca18d3f62ef29c2d1096031e2b9ab9f9214a5",
+    "example_block": 7296872,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "incentiv",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 13,
+   "resource": "https://incentiv.genesis402.com/incentiv/aa/decode-userop-calldata",
+   "host": "incentiv.genesis402.com",
+   "path": "/incentiv/aa/decode-userop-calldata",
+   "method": "POST",
+   "example_body": {
+    "callData": "0x47e1da2a000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000a000000000000000000000000000000000000000000000000000000000000000e0000000000000000000000000000000000000000000000000000000000000000100000000000000000000000016e43840d8d79896a389a3de85ab0b0210c0568500000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000044a9059cbb000000000000000000000000fcc1d28ad797d65cddb2a7219c5be6b062653cb300000000000000000000000000000000000000000000000000000000000007d000000000000000000000000000000000000000000000000000000000"
+   },
+   "payTo": "0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "1000",
+   "description": "Canonically decodes Incentiv Smart Account execute/executeBatch calldata, rejecting trailing bytes or array mismatches and decoding inner ERC-20 transfer/approve calls.",
+   "onchain": {
+    "amount_atomic": "1000",
+    "amount_usdc": 0.001,
+    "settled_type": "mixed",
+    "settlement_count": 16,
+    "example_tx": "0x0ce403cbb112c3fac353039ca7dfa44d3328539732893651ad435f808a561395",
+    "example_block": 7296265,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "base",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 14,
+   "resource": "https://incentiv.genesis402.com/incentiv/aa/entrypoint-deposit",
+   "host": "incentiv.genesis402.com",
+   "path": "/incentiv/aa/entrypoint-deposit",
+   "method": "POST",
+   "example_body": {
+    "account": "0x43000f785EB43BcB4961C5c70276eD00e088972c"
+   },
+   "payTo": "0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9",
+   "offered_schemes": [
+    "incentiv-userop",
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "1000",
+   "description": "Queries EntryPoint v0.7 balanceOf(account) to check prefunded gas deposits in CENT.",
+   "onchain": {
+    "amount_atomic": "1000",
+    "amount_usdc": 0.001,
+    "settled_type": "mixed",
+    "settlement_count": 19,
+    "example_tx": "0x24e24382e390d4ae11972a94401ca18d3f62ef29c2d1096031e2b9ab9f9214a5",
+    "example_block": 7296872,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "polygon",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 15,
+   "resource": "https://incentiv.genesis402.com/incentiv/agents/nonce-status",
+   "host": "incentiv.genesis402.com",
+   "path": "/incentiv/agents/nonce-status",
+   "method": "POST",
+   "example_body": {
+    "account": "0xa25adE464ad001faddfBF38EA3ba668177Beda9b"
+   },
+   "payTo": "0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "1000",
+   "description": "Reads AgentRegistry.nonces(account) alongside EntryPoint.getNonce(account, 0) for consent-revocation planning.",
+   "onchain": {
+    "amount_atomic": "1000",
+    "amount_usdc": 0.001,
+    "settled_type": "mixed",
+    "settlement_count": 16,
+    "example_tx": "0x0ce403cbb112c3fac353039ca7dfa44d3328539732893651ad435f808a561395",
+    "example_block": 7296265,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "stellar",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 16,
+   "resource": "https://incentiv.genesis402.com/incentiv/agents/registry-status",
+   "host": "incentiv.genesis402.com",
+   "path": "/incentiv/agents/registry-status",
+   "method": "POST",
+   "example_body": {},
+   "payTo": "0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "1000",
+   "description": "Reads EIP-1967 implementation slot, maxAgentsPerParent, eip712Domain, and isAccountFactory from Incentiv AgentRegistry.",
+   "onchain": {
+    "amount_atomic": "1000",
+    "amount_usdc": 0.001,
+    "settled_type": "mixed",
+    "settlement_count": 16,
+    "example_tx": "0x0ce403cbb112c3fac353039ca7dfa44d3328539732893651ad435f808a561395",
+    "example_block": 7296265,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "solana",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 17,
+   "resource": "https://incentiv.genesis402.com/incentiv/agents/validate-mcp-policy",
+   "host": "incentiv.genesis402.com",
+   "path": "/incentiv/agents/validate-mcp-policy",
+   "method": "POST",
+   "example_body": {
+    "policy": {
+     "expiresAt": "2027-01-01T00:00:00Z",
+     "trustedRpcOrigins": [
+      "https://rpc.incentiv.io"
+     ],
+     "maxUsdcPerTxAtomic": "10000",
+     "dailyUsdcCapAtomic": "500000"
+    }
+   },
+   "payTo": "0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "1000",
+   "description": "Validates an incentiv-mcp v0.4.0 local wallet policy JSON for safe trustedRpcOrigins, integer limits, expiration, and zero embedded secrets.",
+   "onchain": {
+    "amount_atomic": "1000",
+    "amount_usdc": 0.001,
+    "settled_type": "mixed",
+    "settlement_count": 16,
+    "example_tx": "0x0ce403cbb112c3fac353039ca7dfa44d3328539732893651ad435f808a561395",
+    "example_block": 7296265,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "incentiv",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 18,
+   "resource": "https://incentiv.genesis402.com/incentiv/paymaster/config",
+   "host": "incentiv.genesis402.com",
+   "path": "/incentiv/paymaster/config",
+   "method": "POST",
+   "example_body": {},
+   "payTo": "0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "1000",
+   "description": "Reads live on-chain configuration of Incentiv UnifiedTokenPaymaster: quoter, WCENT, USDC token, pool fee, minPaymentUsdc, overheadGas, maxVerificationGas, and EntryPoint deposit.",
+   "onchain": {
+    "amount_atomic": "1000",
+    "amount_usdc": 0.001,
+    "settled_type": "mixed",
+    "settlement_count": 16,
+    "example_tx": "0x0ce403cbb112c3fac353039ca7dfa44d3328539732893651ad435f808a561395",
+    "example_block": 7296265,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "base",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 19,
+   "resource": "https://incentiv.genesis402.com/incentiv/paymaster/deposit",
+   "host": "incentiv.genesis402.com",
+   "path": "/incentiv/paymaster/deposit",
+   "method": "POST",
+   "example_body": {
+    "gasPerUserOp": "250000"
+   },
+   "payTo": "0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "1000",
+   "description": "Reads UnifiedTokenPaymaster EntryPoint deposit and live gasPrice to compute how many average UserOperations the paymaster deposit can sponsor.",
+   "onchain": {
+    "amount_atomic": "1000",
+    "amount_usdc": 0.001,
+    "settled_type": "mixed",
+    "settlement_count": 16,
+    "example_tx": "0x0ce403cbb112c3fac353039ca7dfa44d3328539732893651ad435f808a561395",
+    "example_block": 7296265,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "polygon",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 20,
+   "resource": "https://incentiv.genesis402.com/incentiv/paymaster/health",
+   "host": "incentiv.genesis402.com",
+   "path": "/incentiv/paymaster/health",
+   "method": "POST",
+   "example_body": {},
+   "payTo": "0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "1000",
+   "description": "Verifies UnifiedTokenPaymaster bytecode hash, EntryPoint deposit > 0, USDC allowed, and Bundler eth_supportedEntryPoints.",
+   "onchain": {
+    "amount_atomic": "1000",
+    "amount_usdc": 0.001,
+    "settled_type": "mixed",
+    "settlement_count": 16,
+    "example_tx": "0x0ce403cbb112c3fac353039ca7dfa44d3328539732893651ad435f808a561395",
+    "example_block": 7296265,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "stellar",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 21,
+   "resource": "https://incentiv.genesis402.com/incentiv/paymaster/token-check",
+   "host": "incentiv.genesis402.com",
+   "path": "/incentiv/paymaster/token-check",
+   "method": "POST",
+   "example_body": {
+    "token": "USDC"
+   },
+   "payTo": "0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "1000",
+   "description": "Checks allowedPaymentToken(address) on Incentiv UnifiedTokenPaymaster for one token or all canonical bridged tokens.",
+   "onchain": {
+    "amount_atomic": "1000",
+    "amount_usdc": 0.001,
+    "settled_type": "mixed",
+    "settlement_count": 16,
+    "example_tx": "0x0ce403cbb112c3fac353039ca7dfa44d3328539732893651ad435f808a561395",
+    "example_block": 7296265,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "solana",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 22,
+   "resource": "https://incentiv.digitalgiant.xyz/incentiv/bridge/check-allowance",
+   "host": "incentiv.digitalgiant.xyz",
+   "path": "/incentiv/bridge/check-allowance",
+   "method": "POST",
+   "example_body": {
+    "symbol": "USDC",
+    "remoteChain": "base",
+    "owner": "0x7d9a65d06dcc435a52D5880C6310Bd6E96c156DB"
+   },
+   "payTo": "0x96c3153f5fAeAD667059d1cDf162a7fE1dcAA226",
+   "offered_schemes": [
+    "incentiv-userop",
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "1500",
+   "description": "Reads remote chain ERC-20 balance, allowance to the Hyperlane router, and native gas balance before bridging into Incentiv.",
+   "onchain": {
+    "amount_atomic": "1500",
+    "amount_usdc": 0.0015,
+    "settled_type": "mixed",
+    "settlement_count": 15,
+    "example_tx": "0x32f245d9d5e85b8ca2d934ccc7058fb52f5a37f516c7a4e4017ea5aebea3637c",
+    "example_block": 7296874,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "incentiv",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 23,
+   "resource": "https://incentiv.digitalgiant.xyz/incentiv/chain/bulk-balances",
+   "host": "incentiv.digitalgiant.xyz",
+   "path": "/incentiv/chain/bulk-balances",
+   "method": "POST",
+   "example_body": {
+    "owner": "0x7d9a65d06dcc435a52D5880C6310Bd6E96c156DB"
+   },
+   "payTo": "0x96c3153f5fAeAD667059d1cDf162a7fE1dcAA226",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "1500",
+   "description": "Calls on-chain BulkBalanceReader.readBalances plus native CENT balance in a single RPC pass.",
+   "onchain": {
+    "amount_atomic": "1500",
+    "amount_usdc": 0.0015,
+    "settled_type": "eoa",
+    "settlement_count": 14,
+    "example_tx": "0x54fd9d38a7865cdf4a4795264ca9ed6dbf3dc41b46bbc08287144c75dc837168",
+    "example_block": 7296247,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "base",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 24,
+   "resource": "https://incentiv.digitalgiant.xyz/incentiv/chain/contract-registry",
+   "host": "incentiv.digitalgiant.xyz",
+   "path": "/incentiv/chain/contract-registry",
+   "method": "POST",
+   "example_body": {
+    "maxIndex": 12
+   },
+   "payTo": "0x96c3153f5fAeAD667059d1cDf162a7fE1dcAA226",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "1500",
+   "description": "Queries Incentiv ContractRegistry.getContract(0..15) live on-chain and verifies code presence and manifest hashes.",
+   "onchain": {
+    "amount_atomic": "1500",
+    "amount_usdc": 0.0015,
+    "settled_type": "eoa",
+    "settlement_count": 14,
+    "example_tx": "0x54fd9d38a7865cdf4a4795264ca9ed6dbf3dc41b46bbc08287144c75dc837168",
+    "example_block": 7296247,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "polygon",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 25,
+   "resource": "https://incentiv.digitalgiant.xyz/incentiv/chain/redstone-oracles",
+   "host": "incentiv.digitalgiant.xyz",
+   "path": "/incentiv/chain/redstone-oracles",
+   "method": "POST",
+   "example_body": {},
+   "payTo": "0x96c3153f5fAeAD667059d1cDf162a7fE1dcAA226",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "1500",
+   "description": "Reads decimals() and latestRoundData() on Incentiv RedStone ETH and BTC feeds, decoding both active rounds and StaleValue(feedId, dataTs, blockTs, value) reverts.",
+   "onchain": {
+    "amount_atomic": "1500",
+    "amount_usdc": 0.0015,
+    "settled_type": "eoa",
+    "settlement_count": 14,
+    "example_tx": "0x54fd9d38a7865cdf4a4795264ca9ed6dbf3dc41b46bbc08287144c75dc837168",
+    "example_block": 7296247,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "stellar",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 26,
+   "resource": "https://incentiv.digitalgiant.xyz/incentiv/chain/token-directory",
+   "host": "incentiv.digitalgiant.xyz",
+   "path": "/incentiv/chain/token-directory",
+   "method": "POST",
+   "example_body": {
+    "type": "ERC-20",
+    "limit": 15
+   },
+   "payTo": "0x96c3153f5fAeAD667059d1cDf162a7fE1dcAA226",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "1500",
+   "description": "Queries Blockscout v2 /tokens (filterable by symbol/name query or ERC-20/ERC-721 type) with live holder counts.",
+   "onchain": {
+    "amount_atomic": "1500",
+    "amount_usdc": 0.0015,
+    "settled_type": "eoa",
+    "settlement_count": 14,
+    "example_tx": "0x54fd9d38a7865cdf4a4795264ca9ed6dbf3dc41b46bbc08287144c75dc837168",
+    "example_block": 7296247,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "solana",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 27,
+   "resource": "https://incentiv.digitalgiant.xyz/incentiv/staking/build-claim-calldata",
+   "host": "incentiv.digitalgiant.xyz",
+   "path": "/incentiv/staking/build-claim-calldata",
+   "method": "POST",
+   "example_body": {
+    "positionId": 0,
+    "action": "claimBonusNative"
+   },
+   "payTo": "0x96c3153f5fAeAD667059d1cDf162a7fE1dcAA226",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "1500",
+   "description": "Builds unsigned calldata for claimBonus, claimBonusNative, or requestFlexibleExit for a positionId.",
+   "onchain": {
+    "amount_atomic": "1500",
+    "amount_usdc": 0.0015,
+    "settled_type": "eoa",
+    "settlement_count": 14,
+    "example_tx": "0x54fd9d38a7865cdf4a4795264ca9ed6dbf3dc41b46bbc08287144c75dc837168",
+    "example_block": 7296247,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "incentiv",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 28,
+   "resource": "https://incentiv.digitalgiant.xyz/incentiv/staking/fee-distributor",
+   "host": "incentiv.digitalgiant.xyz",
+   "path": "/incentiv/staking/fee-distributor",
+   "method": "POST",
+   "example_body": {
+    "account": "0x7d9a65d06dcc435a52D5880C6310Bd6E96c156DB"
+   },
+   "payTo": "0x96c3153f5fAeAD667059d1cDf162a7fE1dcAA226",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "1500",
+   "description": "Reads live FeeDistributor Proxy state: currentRoot, lastBlockNumber, paused, owner, native CENT / WCENT balances, and claimed(account).",
+   "onchain": {
+    "amount_atomic": "1500",
+    "amount_usdc": 0.0015,
+    "settled_type": "eoa",
+    "settlement_count": 14,
+    "example_tx": "0x54fd9d38a7865cdf4a4795264ca9ed6dbf3dc41b46bbc08287144c75dc837168",
+    "example_block": 7296247,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "base",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 29,
+   "resource": "https://incentiv.digitalgiant.xyz/incentiv/staking/overview",
+   "host": "incentiv.digitalgiant.xyz",
+   "path": "/incentiv/staking/overview",
+   "method": "POST",
+   "example_body": {},
+   "payTo": "0x96c3153f5fAeAD667059d1cDf162a7fE1dcAA226",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "1500",
+   "description": "Reads StakingRewards Proxy live state: paused(), router(), bonusReserveAvailable(), WCENT staked TVL, and EIP-1967 implementation.",
+   "onchain": {
+    "amount_atomic": "1500",
+    "amount_usdc": 0.0015,
+    "settled_type": "eoa",
+    "settlement_count": 14,
+    "example_tx": "0x54fd9d38a7865cdf4a4795264ca9ed6dbf3dc41b46bbc08287144c75dc837168",
+    "example_block": 7296247,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "polygon",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 30,
+   "resource": "https://incentiv.digitalgiant.xyz/incentiv/staking/plans",
+   "host": "incentiv.digitalgiant.xyz",
+   "path": "/incentiv/staking/plans",
+   "method": "POST",
+   "example_body": {
+    "sampleAmountWei": "1000000000000000000000"
+   },
+   "payTo": "0x96c3153f5fAeAD667059d1cDf162a7fE1dcAA226",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "1500",
+   "description": "Reads live StakingRewards constants for Flexible, 6-Month, and 12-Month staking plans and computes bonusFor(sampleAmountWei, plan).",
+   "onchain": {
+    "amount_atomic": "1500",
+    "amount_usdc": 0.0015,
+    "settled_type": "eoa",
+    "settlement_count": 14,
+    "example_tx": "0x54fd9d38a7865cdf4a4795264ca9ed6dbf3dc41b46bbc08287144c75dc837168",
+    "example_block": 7296247,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "stellar",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 31,
+   "resource": "https://incentiv.digitalgiant.xyz/incentiv/staking/position",
+   "host": "incentiv.digitalgiant.xyz",
+   "path": "/incentiv/staking/position",
+   "method": "POST",
+   "example_body": {
+    "account": "0x7d9a65d06dcc435a52D5880C6310Bd6E96c156DB",
+    "positionId": 0
+   },
+   "payTo": "0x96c3153f5fAeAD667059d1cDf162a7fE1dcAA226",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "1500",
+   "description": "Reads positionCount, positionStatus, isPrincipalClaimable, claimableBonus, and previewFlexibleExit for a given staker and positionId.",
+   "onchain": {
+    "amount_atomic": "1500",
+    "amount_usdc": 0.0015,
+    "settled_type": "eoa",
+    "settlement_count": 14,
+    "example_tx": "0x54fd9d38a7865cdf4a4795264ca9ed6dbf3dc41b46bbc08287144c75dc837168",
+    "example_block": 7296247,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "solana",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 32,
+   "resource": "https://incentiv.digitalgiant.xyz/incentiv/x402/bazaar-search",
+   "host": "incentiv.digitalgiant.xyz",
+   "path": "/incentiv/x402/bazaar-search",
+   "method": "POST",
+   "example_body": {
+    "tag": "inference",
+    "limit": 10
+   },
+   "payTo": "0x96c3153f5fAeAD667059d1cDf162a7fE1dcAA226",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "1500",
+   "description": "Queries https://x402.incentiv.io/discovery/resources and filters listings by query, tag, host, scheme, or integer maxAmountAtomic.",
+   "onchain": {
+    "amount_atomic": "1500",
+    "amount_usdc": 0.0015,
+    "settled_type": "eoa",
+    "settlement_count": 14,
+    "example_tx": "0x54fd9d38a7865cdf4a4795264ca9ed6dbf3dc41b46bbc08287144c75dc837168",
+    "example_block": 7296247,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "incentiv",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 33,
+   "resource": "https://incentiv.digitalgiant.xyz/incentiv/x402/fee-and-ratelimit-calc",
+   "host": "incentiv.digitalgiant.xyz",
+   "path": "/incentiv/x402/fee-and-ratelimit-calc",
+   "method": "POST",
+   "example_body": {
+    "callsPerMinute": 30,
+    "pricePerCallUsdc": "0.002"
+   },
+   "payTo": "0x96c3153f5fAeAD667059d1cDf162a7fE1dcAA226",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "1500",
+   "description": "Computes hourly call throughput under Incentiv facilitator defaults (120 verify/min, 60 settle/min) and live EOA vs Paymaster gas costs.",
+   "onchain": {
+    "amount_atomic": "1500",
+    "amount_usdc": 0.0015,
+    "settled_type": "eoa",
+    "settlement_count": 14,
+    "example_tx": "0x54fd9d38a7865cdf4a4795264ca9ed6dbf3dc41b46bbc08287144c75dc837168",
+    "example_block": 7296247,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "base",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 34,
+   "resource": "https://incentiv.digitalgiant.xyz/incentiv/x402/validate-well-known",
+   "host": "incentiv.digitalgiant.xyz",
+   "path": "/incentiv/x402/validate-well-known",
+   "method": "POST",
+   "example_body": {
+    "origin": "https://twin.unykorn.org"
+   },
+   "payTo": "0x96c3153f5fAeAD667059d1cDf162a7fE1dcAA226",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "1500",
+   "description": "Fetches an SSRF-guarded HTTPS merchant /.well-known/x402-incentiv document (no redirects) and checks Incentiv Bazaar verification rules.",
+   "onchain": {
+    "amount_atomic": "1500",
+    "amount_usdc": 0.0015,
+    "settled_type": "eoa",
+    "settlement_count": 14,
+    "example_tx": "0x54fd9d38a7865cdf4a4795264ca9ed6dbf3dc41b46bbc08287144c75dc837168",
+    "example_block": 7296247,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "polygon",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 35,
+   "resource": "https://incentiv.digitalgiant.xyz/incentiv/x402/verify-userop-offline",
+   "host": "incentiv.digitalgiant.xyz",
+   "path": "/incentiv/x402/verify-userop-offline",
+   "method": "POST",
+   "example_body": {
+    "paymentPayload": {
+     "x402Version": 2,
+     "accepted": {
+      "scheme": "incentiv-userop",
+      "network": "eip155:24101",
+      "asset": "0x16e43840d8D79896A389a3De85aB0B0210C05685",
+      "amount": "2000",
+      "payTo": "0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3"
+     },
+     "payload": {}
+    },
+    "paymentRequirements": {
+     "scheme": "incentiv-userop",
+     "asset": "0x16e43840d8D79896A389a3De85aB0B0210C05685",
+     "amount": "2000",
+     "payTo": "0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3"
+    }
+   },
+   "payTo": "0x96c3153f5fAeAD667059d1cDf162a7fE1dcAA226",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "1500",
+   "description": "Runs full Incentiv SPEC.md section 4.3 verification offline: EntryPoint v0.7 userOpHash, paymentNonceKey binding, and canonical executeBatch decoding.",
+   "onchain": {
+    "amount_atomic": "1500",
+    "amount_usdc": 0.0015,
+    "settled_type": "eoa",
+    "settlement_count": 14,
+    "example_tx": "0x54fd9d38a7865cdf4a4795264ca9ed6dbf3dc41b46bbc08287144c75dc837168",
+    "example_block": 7296247,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "stellar",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 36,
+   "resource": "https://incentiv.genesis402.com/incentiv/aa/beacon-version-check",
+   "host": "incentiv.genesis402.com",
+   "path": "/incentiv/aa/beacon-version-check",
+   "method": "POST",
+   "example_body": {},
+   "payTo": "0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9",
+   "offered_schemes": [
+    "incentiv-userop",
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "1500",
+   "description": "Reads live bytecode from EntryPoint, AccountFactory, AccountBeacon, and AccountImplementation on Incentiv and compares keccak256 hashes against pinned mainnet manifest values.",
+   "onchain": {
+    "amount_atomic": "1500",
+    "amount_usdc": 0.0015,
+    "settled_type": "mixed",
+    "settlement_count": 17,
+    "example_tx": "0x671580460fc049bf497e7f9901807571fd871cd4b17a03a735da09afd2e13bb8",
+    "example_block": 7296875,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "solana",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 37,
+   "resource": "https://incentiv.genesis402.com/incentiv/agents/erc8004-map",
+   "host": "incentiv.genesis402.com",
+   "path": "/incentiv/agents/erc8004-map",
+   "method": "POST",
+   "example_body": {
+    "name": "Incentiv Research Agent",
+    "owner": "0x7d9a65d06dcc435a52D5880C6310Bd6E96c156DB",
+    "endpointUrl": "https://twin.unykorn.org/v1/chat/completions",
+    "payTo": "0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3"
+   },
+   "payTo": "0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "1500",
+   "description": "Builds an A2A / ERC-8004 compatible service registration block binding an Incentiv smart account, x402 endpoint, and eip155:24101 payTo.",
+   "onchain": {
+    "amount_atomic": "1500",
+    "amount_usdc": 0.0015,
+    "settled_type": "eoa",
+    "settlement_count": 16,
+    "example_tx": "0x4948d5997440269fcece530d059541a15d7402160bc2d2bde4317000eb24b239",
+    "example_block": 7296175,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "incentiv",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 38,
+   "resource": "https://incentiv.genesis402.com/incentiv/agents/generate-mcp-policy",
+   "host": "incentiv.genesis402.com",
+   "path": "/incentiv/agents/generate-mcp-policy",
+   "method": "POST",
+   "example_body": {
+    "maxUsdcPerCall": "0.05",
+    "dailyUsdcCap": "2.00",
+    "validDays": 30
+   },
+   "payTo": "0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "1500",
+   "description": "Generates a least-privilege incentiv-mcp v0.4.0 policy JSON with integer USDC/CENT caps, trusted RPC origin, and finite expiration.",
+   "onchain": {
+    "amount_atomic": "1500",
+    "amount_usdc": 0.0015,
+    "settled_type": "eoa",
+    "settlement_count": 16,
+    "example_tx": "0x4948d5997440269fcece530d059541a15d7402160bc2d2bde4317000eb24b239",
+    "example_block": 7296175,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "base",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 39,
+   "resource": "https://incentiv.genesis402.com/incentiv/agents/link-digests",
+   "host": "incentiv.genesis402.com",
+   "path": "/incentiv/agents/link-digests",
+   "method": "POST",
+   "example_body": {
+    "parent": "0xa25adE464ad001faddfBF38EA3ba668177Beda9b",
+    "agent": "0xa25adE464ad001faddfBF38EA3ba668177Beda9b",
+    "deadlineSeconds": 3600
+   },
+   "payTo": "0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "1500",
+   "description": "Reads parentLinkDigest and agentLinkDigest live from AgentRegistry for non-custodial offline EIP-712 consent signing.",
+   "onchain": {
+    "amount_atomic": "1500",
+    "amount_usdc": 0.0015,
+    "settled_type": "eoa",
+    "settlement_count": 16,
+    "example_tx": "0x4948d5997440269fcece530d059541a15d7402160bc2d2bde4317000eb24b239",
+    "example_block": 7296175,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "polygon",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 40,
+   "resource": "https://incentiv.genesis402.com/incentiv/agents/parent-lookup",
+   "host": "incentiv.genesis402.com",
+   "path": "/incentiv/agents/parent-lookup",
+   "method": "POST",
+   "example_body": {
+    "account": "0xa25adE464ad001faddfBF38EA3ba668177Beda9b"
+   },
+   "payTo": "0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "1500",
+   "description": "Queries AgentRegistry.parentOf, agentsOf, agentCount, and isIncentivAccount for a smart account address.",
+   "onchain": {
+    "amount_atomic": "1500",
+    "amount_usdc": 0.0015,
+    "settled_type": "eoa",
+    "settlement_count": 16,
+    "example_tx": "0x4948d5997440269fcece530d059541a15d7402160bc2d2bde4317000eb24b239",
+    "example_block": 7296175,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "stellar",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 41,
+   "resource": "https://incentiv.genesis402.com/incentiv/agents/verify-link-event",
+   "host": "incentiv.genesis402.com",
+   "path": "/incentiv/agents/verify-link-event",
+   "method": "POST",
+   "example_body": {
+    "txHash": "0xd57eb21a4012bb7a23a74bb87cdb64931f90bfa6b79c5d616b27442b0009c17b"
+   },
+   "payTo": "0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "1500",
+   "description": "Fetches a transaction receipt on Incentiv and decodes AgentLinked, AgentUnlinked, and NonceInvalidated events from AgentRegistry.",
+   "onchain": {
+    "amount_atomic": "1500",
+    "amount_usdc": 0.0015,
+    "settled_type": "eoa",
+    "settlement_count": 16,
+    "example_tx": "0x4948d5997440269fcece530d059541a15d7402160bc2d2bde4317000eb24b239",
+    "example_block": 7296175,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "solana",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 42,
+   "resource": "https://incentiv.genesis402.com/incentiv/dex/cent-spot-price",
+   "host": "incentiv.genesis402.com",
+   "path": "/incentiv/dex/cent-spot-price",
+   "method": "POST",
+   "example_body": {},
+   "payTo": "0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "1500",
+   "description": "Quotes 1 USDC and 1 USDT into WCENT via QuoterV3 to compute implied live CENT/USD price in integer micro-USD.",
+   "onchain": {
+    "amount_atomic": "1500",
+    "amount_usdc": 0.0015,
+    "settled_type": "eoa",
+    "settlement_count": 16,
+    "example_tx": "0x4948d5997440269fcece530d059541a15d7402160bc2d2bde4317000eb24b239",
+    "example_block": 7296175,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "incentiv",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 43,
+   "resource": "https://incentiv.genesis402.com/incentiv/dex/lp-position",
+   "host": "incentiv.genesis402.com",
+   "path": "/incentiv/dex/lp-position",
+   "method": "POST",
+   "example_body": {
+    "tokenId": "1"
+   },
+   "payTo": "0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "1500",
+   "description": "Reads ownerOf(tokenId) and positions(tokenId) from Incentiv DEX NonfungiblePositionManager.",
+   "onchain": {
+    "amount_atomic": "1500",
+    "amount_usdc": 0.0015,
+    "settled_type": "eoa",
+    "settlement_count": 16,
+    "example_tx": "0x4948d5997440269fcece530d059541a15d7402160bc2d2bde4317000eb24b239",
+    "example_block": 7296175,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "base",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 44,
+   "resource": "https://incentiv.genesis402.com/incentiv/dex/pool-state",
+   "host": "incentiv.genesis402.com",
+   "path": "/incentiv/dex/pool-state",
+   "method": "POST",
+   "example_body": {
+    "tokenA": "USDC",
+    "tokenB": "WCENT",
+    "fee": 3000
+   },
+   "payTo": "0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "1500",
+   "description": "Looks up any Uniswap V3 pool on Incentiv via DEX Factory and reads live slot0 and liquidity.",
+   "onchain": {
+    "amount_atomic": "1500",
+    "amount_usdc": 0.0015,
+    "settled_type": "eoa",
+    "settlement_count": 16,
+    "example_tx": "0x4948d5997440269fcece530d059541a15d7402160bc2d2bde4317000eb24b239",
+    "example_block": 7296175,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "polygon",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 45,
+   "resource": "https://incentiv.genesis402.com/incentiv/dex/quote-exact-in",
+   "host": "incentiv.genesis402.com",
+   "path": "/incentiv/dex/quote-exact-in",
+   "method": "POST",
+   "example_body": {
+    "tokenIn": "USDC",
+    "tokenOut": "WCENT",
+    "amountInAtomic": "100000",
+    "fee": 3000
+   },
+   "payTo": "0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "1500",
+   "description": "Calls QuoterV3.quoteExactInputSingle live on Incentiv Mainnet.",
+   "onchain": {
+    "amount_atomic": "1500",
+    "amount_usdc": 0.0015,
+    "settled_type": "eoa",
+    "settlement_count": 16,
+    "example_tx": "0x4948d5997440269fcece530d059541a15d7402160bc2d2bde4317000eb24b239",
+    "example_block": 7296175,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "stellar",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 46,
+   "resource": "https://incentiv.genesis402.com/incentiv/dex/quote-exact-out",
+   "host": "incentiv.genesis402.com",
+   "path": "/incentiv/dex/quote-exact-out",
+   "method": "POST",
+   "example_body": {
+    "tokenIn": "USDC",
+    "tokenOut": "WCENT",
+    "amountOutAtomic": "10000000000000000000",
+    "fee": 3000
+   },
+   "payTo": "0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "1500",
+   "description": "Calls QuoterV3.quoteExactOutputSingle live on Incentiv Mainnet.",
+   "onchain": {
+    "amount_atomic": "1500",
+    "amount_usdc": 0.0015,
+    "settled_type": "eoa",
+    "settlement_count": 16,
+    "example_tx": "0x4948d5997440269fcece530d059541a15d7402160bc2d2bde4317000eb24b239",
+    "example_block": 7296175,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "solana",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 47,
+   "resource": "https://incentiv.genesis402.com/incentiv/gate/policy-report",
+   "host": "incentiv.genesis402.com",
+   "path": "/incentiv/gate/policy-report",
+   "method": "POST",
+   "example_body": {},
+   "payTo": "0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "1500",
+   "description": "Verifies TransferGate bytecode hash against Incentiv Mainnet manifest, lists all 7 ApprovalResult enums, and executes a live USDC probe.",
+   "onchain": {
+    "amount_atomic": "1500",
+    "amount_usdc": 0.0015,
+    "settled_type": "eoa",
+    "settlement_count": 16,
+    "example_tx": "0x4948d5997440269fcece530d059541a15d7402160bc2d2bde4317000eb24b239",
+    "example_block": 7296175,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "incentiv",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 48,
+   "resource": "https://incentiv.genesis402.com/incentiv/paymaster/basefee-telemetry",
+   "host": "incentiv.genesis402.com",
+   "path": "/incentiv/paymaster/basefee-telemetry",
+   "method": "POST",
+   "example_body": {
+    "blocks": 5
+   },
+   "payTo": "0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "1500",
+   "description": "Reads the latest 5 Incentiv Mainnet blocks to report dynamic baseFeePerGas, eth_gasPrice, gas utilization bps, and block timestamps.",
+   "onchain": {
+    "amount_atomic": "1500",
+    "amount_usdc": 0.0015,
+    "settled_type": "eoa",
+    "settlement_count": 16,
+    "example_tx": "0x4948d5997440269fcece530d059541a15d7402160bc2d2bde4317000eb24b239",
+    "example_block": 7296175,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "base",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 49,
+   "resource": "https://incentiv.genesis402.com/incentiv/paymaster/cent-budget-planner",
+   "host": "incentiv.genesis402.com",
+   "path": "/incentiv/paymaster/cent-budget-planner",
+   "method": "POST",
+   "example_body": {
+    "txCount": 100,
+    "gasPerTx": "65000"
+   },
+   "payTo": "0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "1500",
+   "description": "Computes exact expected and 2x-headroom native CENT required for N transactions and quotes the equivalent USDC swap input via QuoterV3.",
+   "onchain": {
+    "amount_atomic": "1500",
+    "amount_usdc": 0.0015,
+    "settled_type": "eoa",
+    "settlement_count": 16,
+    "example_tx": "0x4948d5997440269fcece530d059541a15d7402160bc2d2bde4317000eb24b239",
+    "example_block": 7296175,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "polygon",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 50,
+   "resource": "https://incentiv.genesis402.com/incentiv/paymaster/gas-payment-options",
+   "host": "incentiv.genesis402.com",
+   "path": "/incentiv/paymaster/gas-payment-options",
+   "method": "POST",
+   "example_body": {},
+   "payTo": "0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "1500",
+   "description": "Returns live Incentiv gas price, priority fee, EOA USDC transfer CENT estimate, and UnifiedTokenPaymaster USDC fee options.",
+   "onchain": {
+    "amount_atomic": "1500",
+    "amount_usdc": 0.0015,
+    "settled_type": "eoa",
+    "settlement_count": 16,
+    "example_tx": "0x4948d5997440269fcece530d059541a15d7402160bc2d2bde4317000eb24b239",
+    "example_block": 7296175,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "stellar",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 51,
+   "resource": "https://incentiv.genesis402.com/incentiv/paymaster/quote-usdc-gas",
+   "host": "incentiv.genesis402.com",
+   "path": "/incentiv/paymaster/quote-usdc-gas",
+   "method": "POST",
+   "example_body": {
+    "billableGas": "260000"
+   },
+   "payTo": "0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "1500",
+   "description": "Calls paymaster.requiredPaymentUsdc(billableGas) live on-chain and compares against minPaymentUsdc.",
+   "onchain": {
+    "amount_atomic": "1500",
+    "amount_usdc": 0.0015,
+    "settled_type": "eoa",
+    "settlement_count": 16,
+    "example_tx": "0x4948d5997440269fcece530d059541a15d7402160bc2d2bde4317000eb24b239",
+    "example_block": 7296175,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "solana",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 52,
+   "resource": "https://incentiv.digitalgiant.xyz/incentiv/bridge/quote-in",
+   "host": "incentiv.digitalgiant.xyz",
+   "path": "/incentiv/bridge/quote-in",
+   "method": "POST",
+   "example_body": {
+    "symbol": "USDC",
+    "remoteChain": "base",
+    "recipient": "0x7d9a65d06dcc435a52D5880C6310Bd6E96c156DB",
+    "amountAtomic": "1000000"
+   },
+   "payTo": "0x96c3153f5fAeAD667059d1cDf162a7fE1dcAA226",
+   "offered_schemes": [
+    "incentiv-userop",
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "2000",
+   "description": "Calls quoteTransferRemote(24101, recipient, amountAtomic) live on the remote chain router (e.g., Base -> Incentiv).",
+   "onchain": {
+    "amount_atomic": "2000",
+    "amount_usdc": 0.002,
+    "settled_type": "mixed",
+    "settlement_count": 15,
+    "example_tx": "0x48f023cfe24db223f3a5f5dd6ae896bccf31b5cd92e194bc36f1be9ccc0d5281",
+    "example_block": 7296871,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "incentiv",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 53,
+   "resource": "https://incentiv.digitalgiant.xyz/incentiv/bridge/quote-out",
+   "host": "incentiv.digitalgiant.xyz",
+   "path": "/incentiv/bridge/quote-out",
+   "method": "POST",
+   "example_body": {
+    "symbol": "USDC",
+    "remoteChain": "base",
+    "recipient": "0x7d9a65d06dcc435a52D5880C6310Bd6E96c156DB",
+    "amountAtomic": "1000000"
+   },
+   "payTo": "0x96c3153f5fAeAD667059d1cDf162a7fE1dcAA226",
+   "offered_schemes": [
+    "incentiv-userop",
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "2000",
+   "description": "Calls quoteTransferRemote(remoteDomain, recipient, amountAtomic) live on the Incentiv synthetic bridged token.",
+   "onchain": {
+    "amount_atomic": "2000",
+    "amount_usdc": 0.002,
+    "settled_type": "mixed",
+    "settlement_count": 15,
+    "example_tx": "0x48f023cfe24db223f3a5f5dd6ae896bccf31b5cd92e194bc36f1be9ccc0d5281",
+    "example_block": 7296871,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "base",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 54,
+   "resource": "https://incentiv.digitalgiant.xyz/incentiv/bridge/route-detail",
+   "host": "incentiv.digitalgiant.xyz",
+   "path": "/incentiv/bridge/route-detail",
+   "method": "POST",
+   "example_body": {
+    "symbol": "USDC",
+    "remoteChain": "base"
+   },
+   "payTo": "0x96c3153f5fAeAD667059d1cDf162a7fE1dcAA226",
+   "offered_schemes": [
+    "incentiv-userop",
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "2000",
+   "description": "Verifies bidirectional Hyperlane router registration between the remote chain collateral router and Incentiv synthetic token.",
+   "onchain": {
+    "amount_atomic": "2000",
+    "amount_usdc": 0.002,
+    "settled_type": "mixed",
+    "settlement_count": 15,
+    "example_tx": "0x48f023cfe24db223f3a5f5dd6ae896bccf31b5cd92e194bc36f1be9ccc0d5281",
+    "example_block": 7296871,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "polygon",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 55,
+   "resource": "https://incentiv.digitalgiant.xyz/incentiv/bridge/token-parity",
+   "host": "incentiv.digitalgiant.xyz",
+   "path": "/incentiv/bridge/token-parity",
+   "method": "POST",
+   "example_body": {},
+   "payTo": "0x96c3153f5fAeAD667059d1cDf162a7fE1dcAA226",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "2000",
+   "description": "Reads live totalSupply(), decimals(), symbol(), and bytecode hash across all 5 Hyperlane-bridged tokens on Incentiv.",
+   "onchain": {
+    "amount_atomic": "2000",
+    "amount_usdc": 0.002,
+    "settled_type": "eoa",
+    "settlement_count": 12,
+    "example_tx": "0x41651f921f98cc302e4e3c1b9ce47128b50146cfa2025b8ea77582c9e58b0642",
+    "example_block": 7296241,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "stellar",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 56,
+   "resource": "https://incentiv.digitalgiant.xyz/incentiv/chain/account-activity",
+   "host": "incentiv.digitalgiant.xyz",
+   "path": "/incentiv/chain/account-activity",
+   "method": "POST",
+   "example_body": {
+    "address": "0x7d9a65d06dcc435a52D5880C6310Bd6E96c156DB",
+    "limit": 10
+   },
+   "payTo": "0x96c3153f5fAeAD667059d1cDf162a7fE1dcAA226",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "2000",
+   "description": "Queries Blockscout v2 /addresses/{addr}/transactions and /token-transfers for recent on-chain activity.",
+   "onchain": {
+    "amount_atomic": "2000",
+    "amount_usdc": 0.002,
+    "settled_type": "eoa",
+    "settlement_count": 12,
+    "example_tx": "0x41651f921f98cc302e4e3c1b9ce47128b50146cfa2025b8ea77582c9e58b0642",
+    "example_block": 7296241,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "solana",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 57,
+   "resource": "https://incentiv.digitalgiant.xyz/incentiv/chain/finant-reserves",
+   "host": "incentiv.digitalgiant.xyz",
+   "path": "/incentiv/chain/finant-reserves",
+   "method": "POST",
+   "example_body": {},
+   "payTo": "0x96c3153f5fAeAD667059d1cDf162a7fE1dcAA226",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "2000",
+   "description": "Reads live totalSupply() across Finant fTokens and variableDebt tokens on Incentiv to compute integer utilization in basis points.",
+   "onchain": {
+    "amount_atomic": "2000",
+    "amount_usdc": 0.002,
+    "settled_type": "eoa",
+    "settlement_count": 12,
+    "example_tx": "0x41651f921f98cc302e4e3c1b9ce47128b50146cfa2025b8ea77582c9e58b0642",
+    "example_block": 7296241,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "incentiv",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 58,
+   "resource": "https://incentiv.digitalgiant.xyz/incentiv/chain/tx-forensics",
+   "host": "incentiv.digitalgiant.xyz",
+   "path": "/incentiv/chain/tx-forensics",
+   "method": "POST",
+   "example_body": {
+    "txHash": "0xd57eb21a4012bb7a23a74bb87cdb64931f90bfa6b79c5d616b27442b0009c17b"
+   },
+   "payTo": "0x96c3153f5fAeAD667059d1cDf162a7fE1dcAA226",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "2000",
+   "description": "Fetches eth_getTransactionByHash + eth_getTransactionReceipt and decodes ERC-20 Transfer and UserOperationEvent logs.",
+   "onchain": {
+    "amount_atomic": "2000",
+    "amount_usdc": 0.002,
+    "settled_type": "eoa",
+    "settlement_count": 12,
+    "example_tx": "0x41651f921f98cc302e4e3c1b9ce47128b50146cfa2025b8ea77582c9e58b0642",
+    "example_block": 7296241,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "base",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 59,
+   "resource": "https://incentiv.digitalgiant.xyz/incentiv/chain/userop-forensics",
+   "host": "incentiv.digitalgiant.xyz",
+   "path": "/incentiv/chain/userop-forensics",
+   "method": "POST",
+   "example_body": {
+    "userOpHash": "0x0000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "payTo": "0x96c3153f5fAeAD667059d1cDf162a7fE1dcAA226",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "2000",
+   "description": "Queries bundler.incentiv.io eth_getUserOperationReceipt and eth_getUserOperationByHash to inspect execution outcome and inner bundle logs.",
+   "onchain": {
+    "amount_atomic": "2000",
+    "amount_usdc": 0.002,
+    "settled_type": "eoa",
+    "settlement_count": 12,
+    "example_tx": "0x41651f921f98cc302e4e3c1b9ce47128b50146cfa2025b8ea77582c9e58b0642",
+    "example_block": 7296241,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "polygon",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 60,
+   "resource": "https://incentiv.digitalgiant.xyz/incentiv/staking/build-stake-calldata",
+   "host": "incentiv.digitalgiant.xyz",
+   "path": "/incentiv/staking/build-stake-calldata",
+   "method": "POST",
+   "example_body": {
+    "amountWei": "10000000000000000000",
+    "plan": 1
+   },
+   "payTo": "0x96c3153f5fAeAD667059d1cDf162a7fE1dcAA226",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "2000",
+   "description": "Queries live bonusFor and scheduleFor on StakingRewards and builds unsigned WCENT.approve + StakingRewards.stake(amount, plan) calldata.",
+   "onchain": {
+    "amount_atomic": "2000",
+    "amount_usdc": 0.002,
+    "settled_type": "eoa",
+    "settlement_count": 12,
+    "example_tx": "0x41651f921f98cc302e4e3c1b9ce47128b50146cfa2025b8ea77582c9e58b0642",
+    "example_block": 7296241,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "stellar",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 61,
+   "resource": "https://incentiv.digitalgiant.xyz/incentiv/staking/pending-rewards",
+   "host": "incentiv.digitalgiant.xyz",
+   "path": "/incentiv/staking/pending-rewards",
+   "method": "POST",
+   "example_body": {
+    "account": "0x7d9a65d06dcc435a52D5880C6310Bd6E96c156DB"
+   },
+   "payTo": "0x96c3153f5fAeAD667059d1cDf162a7fE1dcAA226",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "2000",
+   "description": "Iterates an account staking positions (up to 50) and sums exact integer claimableBonus in CENT.",
+   "onchain": {
+    "amount_atomic": "2000",
+    "amount_usdc": 0.002,
+    "settled_type": "eoa",
+    "settlement_count": 12,
+    "example_tx": "0x41651f921f98cc302e4e3c1b9ce47128b50146cfa2025b8ea77582c9e58b0642",
+    "example_block": 7296241,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "solana",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 62,
+   "resource": "https://incentiv.digitalgiant.xyz/incentiv/x402/bazaar-analytics",
+   "host": "incentiv.digitalgiant.xyz",
+   "path": "/incentiv/x402/bazaar-analytics",
+   "method": "POST",
+   "example_body": {},
+   "payTo": "0x96c3153f5fAeAD667059d1cDf162a7fE1dcAA226",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "2000",
+   "description": "Analyzes live Incentiv Bazaar listings across hosts, schemes, tags, and integer min/max USDC prices.",
+   "onchain": {
+    "amount_atomic": "2000",
+    "amount_usdc": 0.002,
+    "settled_type": "eoa",
+    "settlement_count": 12,
+    "example_tx": "0x41651f921f98cc302e4e3c1b9ce47128b50146cfa2025b8ea77582c9e58b0642",
+    "example_block": 7296241,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "incentiv",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 63,
+   "resource": "https://incentiv.digitalgiant.xyz/incentiv/x402/lint-challenge",
+   "host": "incentiv.digitalgiant.xyz",
+   "path": "/incentiv/x402/lint-challenge",
+   "method": "POST",
+   "example_body": {
+    "url": "https://twin.unykorn.org/v1/chat/completions",
+    "method": "POST"
+   },
+   "payTo": "0x96c3153f5fAeAD667059d1cDf162a7fE1dcAA226",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "2000",
+   "description": "Sends an unpaid probe to an SSRF-guarded HTTPS endpoint and validates its x402 v2 Incentiv challenge fields.",
+   "onchain": {
+    "amount_atomic": "2000",
+    "amount_usdc": 0.002,
+    "settled_type": "eoa",
+    "settlement_count": 12,
+    "example_tx": "0x41651f921f98cc302e4e3c1b9ce47128b50146cfa2025b8ea77582c9e58b0642",
+    "example_block": 7296241,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "base",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 64,
+   "resource": "https://incentiv.genesis402.com/incentiv/aa/account-status",
+   "host": "incentiv.genesis402.com",
+   "path": "/incentiv/aa/account-status",
+   "method": "POST",
+   "example_body": {
+    "smartAccount": "0xa25adE464ad001faddfBF38EA3ba668177Beda9b",
+    "nonceKey": "0"
+   },
+   "payTo": "0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9",
+   "offered_schemes": [
+    "incentiv-userop",
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "2000",
+   "description": "Returns deployment status, factory verification, on-chain owner, EntryPoint nonce and deposit, native CENT, and USDC balance for a smart account.",
+   "onchain": {
+    "amount_atomic": "2000",
+    "amount_usdc": 0.002,
+    "settled_type": "mixed",
+    "settlement_count": 13,
+    "example_tx": "0x8e8149845a12696ba24186f7ae133cf77cbff247699dcdce7244445fe3e24e63",
+    "example_block": 7296880,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "polygon",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 65,
+   "resource": "https://incentiv.genesis402.com/incentiv/aa/build-transfer-userop",
+   "host": "incentiv.genesis402.com",
+   "path": "/incentiv/aa/build-transfer-userop",
+   "method": "POST",
+   "example_body": {
+    "owner": "0x7d9a65d06dcc435a52D5880C6310Bd6E96c156DB",
+    "to": "0x3eC61c5633BBD7Afa9144C6610930489736a72d4",
+    "amountAtomic": "1000",
+    "token": "USDC"
+   },
+   "payTo": "0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9",
+   "offered_schemes": [
+    "incentiv-userop",
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "2000",
+   "description": "Builds an unsigned ERC-4337 v0.7 executeBatch UserOperation for an ERC-20 transfer (or native CENT transfer) and computes its EntryPoint v0.7 sign_hash.",
+   "onchain": {
+    "amount_atomic": "2000",
+    "amount_usdc": 0.002,
+    "settled_type": "mixed",
+    "settlement_count": 13,
+    "example_tx": "0x8e8149845a12696ba24186f7ae133cf77cbff247699dcdce7244445fe3e24e63",
+    "example_block": 7296880,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "stellar",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 66,
+   "resource": "https://incentiv.genesis402.com/incentiv/agents/spend-envelope",
+   "host": "incentiv.genesis402.com",
+   "path": "/incentiv/agents/spend-envelope",
+   "method": "POST",
+   "example_body": {
+    "address": "0x7d9a65d06dcc435a52D5880C6310Bd6E96c156DB",
+    "pricePerCallUsdc": "0.002"
+   },
+   "payTo": "0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "2000",
+   "description": "Calculates exact integer maximum calls an EOA or Smart Account can execute at a given USDC call price under live gas conditions.",
+   "onchain": {
+    "amount_atomic": "2000",
+    "amount_usdc": 0.002,
+    "settled_type": "eoa",
+    "settlement_count": 11,
+    "example_tx": "0x6d9e790b7f99ebe663c70ea7a6706cfd3c2e257ea1a17292cc1afd7ed0452ef7",
+    "example_block": 7296176,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "solana",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 67,
+   "resource": "https://incentiv.genesis402.com/incentiv/dex/build-swap-calldata",
+   "host": "incentiv.genesis402.com",
+   "path": "/incentiv/dex/build-swap-calldata",
+   "method": "POST",
+   "example_body": {
+    "tokenIn": "USDC",
+    "tokenOut": "WCENT",
+    "amountInAtomic": "100000",
+    "recipient": "0x7d9a65d06dcc435a52D5880C6310Bd6E96c156DB",
+    "slippageBps": 300
+   },
+   "payTo": "0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "2000",
+   "description": "Quotes exactInputSingle on QuoterV3, applies integer slippageBps floor rounding, and builds unsigned approve + SwapRouter.exactInputSingle calldata.",
+   "onchain": {
+    "amount_atomic": "2000",
+    "amount_usdc": 0.002,
+    "settled_type": "eoa",
+    "settlement_count": 11,
+    "example_tx": "0x6d9e790b7f99ebe663c70ea7a6706cfd3c2e257ea1a17292cc1afd7ed0452ef7",
+    "example_block": 7296176,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "incentiv",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 68,
+   "resource": "https://incentiv.genesis402.com/incentiv/dex/pools-overview",
+   "host": "incentiv.genesis402.com",
+   "path": "/incentiv/dex/pools-overview",
+   "method": "POST",
+   "example_body": {},
+   "payTo": "0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "2000",
+   "description": "Reads live slot0, liquidity, token0, token1, and fee across all 5 canonical Incentiv Uniswap V3 pools.",
+   "onchain": {
+    "amount_atomic": "2000",
+    "amount_usdc": 0.002,
+    "settled_type": "eoa",
+    "settlement_count": 11,
+    "example_tx": "0x6d9e790b7f99ebe663c70ea7a6706cfd3c2e257ea1a17292cc1afd7ed0452ef7",
+    "example_block": 7296176,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "base",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 69,
+   "resource": "https://incentiv.genesis402.com/incentiv/dex/quote-multihop",
+   "host": "incentiv.genesis402.com",
+   "path": "/incentiv/dex/quote-multihop",
+   "method": "POST",
+   "example_body": {
+    "tokenIn": "USDC",
+    "tokenOut": "WETH",
+    "amountInAtomic": "1000000"
+   },
+   "payTo": "0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "2000",
+   "description": "Encodes a 2-hop Uniswap V3 path (tokenIn -> WCENT -> tokenOut at 0.3% fee) and quotes live via QuoterV3.quoteExactInput.",
+   "onchain": {
+    "amount_atomic": "2000",
+    "amount_usdc": 0.002,
+    "settled_type": "eoa",
+    "settlement_count": 11,
+    "example_tx": "0x6d9e790b7f99ebe663c70ea7a6706cfd3c2e257ea1a17292cc1afd7ed0452ef7",
+    "example_block": 7296176,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "polygon",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 70,
+   "resource": "https://incentiv.genesis402.com/incentiv/dex/slippage-audit",
+   "host": "incentiv.genesis402.com",
+   "path": "/incentiv/dex/slippage-audit",
+   "method": "POST",
+   "example_body": {
+    "tokenIn": "USDC",
+    "tokenOut": "WCENT",
+    "amountInAtomic": "100000000"
+   },
+   "payTo": "0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "2000",
+   "description": "Compares a small baseline quote against the full trade size on QuoterV3 to compute exact integer price impact in basis points.",
+   "onchain": {
+    "amount_atomic": "2000",
+    "amount_usdc": 0.002,
+    "settled_type": "eoa",
+    "settlement_count": 11,
+    "example_tx": "0x6d9e790b7f99ebe663c70ea7a6706cfd3c2e257ea1a17292cc1afd7ed0452ef7",
+    "example_block": 7296176,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "stellar",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 71,
+   "resource": "https://incentiv.genesis402.com/incentiv/gate/check-transfer",
+   "host": "incentiv.genesis402.com",
+   "path": "/incentiv/gate/check-transfer",
+   "method": "POST",
+   "example_body": {
+    "token": "USDC",
+    "to": "0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3",
+    "amountAtomic": "2000"
+   },
+   "payTo": "0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "2000",
+   "description": "Simulates TransferGate.checkApproval for an ERC-20 transfer(to, amountAtomic) and returns the exact ApprovalResult and reason enum.",
+   "onchain": {
+    "amount_atomic": "2000",
+    "amount_usdc": 0.002,
+    "settled_type": "eoa",
+    "settlement_count": 11,
+    "example_tx": "0x6d9e790b7f99ebe663c70ea7a6706cfd3c2e257ea1a17292cc1afd7ed0452ef7",
+    "example_block": 7296176,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "solana",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 72,
+   "resource": "https://incentiv.genesis402.com/incentiv/gate/check-x402-payment",
+   "host": "incentiv.genesis402.com",
+   "path": "/incentiv/gate/check-x402-payment",
+   "method": "POST",
+   "example_body": {
+    "payTo": "0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3",
+    "amountAtomic": "2000",
+    "payer": "0x7d9a65d06dcc435a52D5880C6310Bd6E96c156DB"
+   },
+   "payTo": "0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "2000",
+   "description": "Checks globalBlacklist on payer/payTo and TransferGate.checkApproval for the USDC payment call before broadcasting an x402 settlement.",
+   "onchain": {
+    "amount_atomic": "2000",
+    "amount_usdc": 0.002,
+    "settled_type": "eoa",
+    "settlement_count": 11,
+    "example_tx": "0x6d9e790b7f99ebe663c70ea7a6706cfd3c2e257ea1a17292cc1afd7ed0452ef7",
+    "example_block": 7296176,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "incentiv",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 73,
+   "resource": "https://incentiv.genesis402.com/incentiv/gate/screen-address",
+   "host": "incentiv.genesis402.com",
+   "path": "/incentiv/gate/screen-address",
+   "method": "POST",
+   "example_body": {
+    "address": "0x7d9a65d06dcc435a52D5880C6310Bd6E96c156DB",
+    "token": "USDC"
+   },
+   "payTo": "0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "2000",
+   "description": "Screens an address against TransferGate.globalBlacklist and runs a synthetic USDC transfer approval probe.",
+   "onchain": {
+    "amount_atomic": "2000",
+    "amount_usdc": 0.002,
+    "settled_type": "eoa",
+    "settlement_count": 11,
+    "example_tx": "0x6d9e790b7f99ebe663c70ea7a6706cfd3c2e257ea1a17292cc1afd7ed0452ef7",
+    "example_block": 7296176,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "base",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 74,
+   "resource": "https://incentiv.genesis402.com/incentiv/paymaster/compare-eoa-vs-userop",
+   "host": "incentiv.genesis402.com",
+   "path": "/incentiv/paymaster/compare-eoa-vs-userop",
+   "method": "POST",
+   "example_body": {
+    "amountUsdc": "0.002",
+    "billableGas": "260000"
+   },
+   "payTo": "0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "2000",
+   "description": "Integer-only comparison of paying an x402 call via incentiv-eoa-tx (USDC + CENT gas) vs incentiv-userop (USDC + paymaster USDC gas), converted via live DEX quote.",
+   "onchain": {
+    "amount_atomic": "2000",
+    "amount_usdc": 0.002,
+    "settled_type": "eoa",
+    "settlement_count": 11,
+    "example_tx": "0x6d9e790b7f99ebe663c70ea7a6706cfd3c2e257ea1a17292cc1afd7ed0452ef7",
+    "example_block": 7296176,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "polygon",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 75,
+   "resource": "https://twin.unykorn.org/v1/chat/completions",
+   "host": "twin.unykorn.org",
+   "path": "/v1/chat/completions",
+   "method": "POST",
+   "example_body": {
+    "model": "qwen2.5:7b",
+    "messages": [
+     {
+      "role": "user",
+      "content": "Explain x402 in one sentence."
+     }
+    ],
+    "max_tokens": 120
+   },
+   "payTo": "0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "2000",
+   "description": "One chat completion using the standard OpenAI request body (model, messages, max_tokens, temperature) sent at the top level, returned in the standard chat.completion shape. The loc",
+   "onchain": {
+    "amount_atomic": "2000",
+    "amount_usdc": 0.002,
+    "settled_type": "eoa",
+    "settlement_count": 3,
+    "example_tx": "0x74b0dd7b36ddc1994350e0ebc6471bf657bfec836ed29c31ea6c3b58bf954159",
+    "example_block": 7296614,
+    "attribution": "twin signed receipt log tx_hash = on-chain transfer (exact)"
+   },
+   "lane": "stellar",
+   "path_kind": "eoa",
+   "blocked": true,
+   "blocked_reason": "payTo 0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3 is on the compromised-address deny-list (FTHTrading/unykorn-8004-quantum-identity src/birth.js DENIED_OWNERS (+ docs/WALLETS.md)); never fired, nothing sent, testnet included"
+  },
+  {
+   "rung": 76,
+   "resource": "https://incentiv.digitalgiant.xyz/incentiv/bridge/build-in-tx",
+   "host": "incentiv.digitalgiant.xyz",
+   "path": "/incentiv/bridge/build-in-tx",
+   "method": "POST",
+   "example_body": {
+    "symbol": "USDC",
+    "remoteChain": "base",
+    "recipient": "0x7d9a65d06dcc435a52D5880C6310Bd6E96c156DB",
+    "amountAtomic": "1000000"
+   },
+   "payTo": "0x96c3153f5fAeAD667059d1cDf162a7fE1dcAA226",
+   "offered_schemes": [
+    "incentiv-userop",
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "2500",
+   "description": "Quotes live Hyperlane gas on the remote chain and returns unsigned approve + transferRemote transaction payloads to bridge into Incentiv.",
+   "onchain": {
+    "amount_atomic": "2500",
+    "amount_usdc": 0.0025,
+    "settled_type": "mixed",
+    "settlement_count": 5,
+    "example_tx": "0x9dc815a22335287d368a0f32057a3c6518d49516b677d48aec5c3e91fdbf55fc",
+    "example_block": 7296881,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "solana",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 77,
+   "resource": "https://incentiv.digitalgiant.xyz/incentiv/bridge/build-out-userop",
+   "host": "incentiv.digitalgiant.xyz",
+   "path": "/incentiv/bridge/build-out-userop",
+   "method": "POST",
+   "example_body": {
+    "symbol": "USDC",
+    "remoteChain": "base",
+    "recipient": "0x7d9a65d06dcc435a52D5880C6310Bd6E96c156DB",
+    "amountAtomic": "1000000"
+   },
+   "payTo": "0x96c3153f5fAeAD667059d1cDf162a7fE1dcAA226",
+   "offered_schemes": [
+    "incentiv-userop",
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "2500",
+   "description": "Quotes Hyperlane bridge-out gas on Incentiv and returns unsigned executeBatch calldata for a smart account.",
+   "onchain": {
+    "amount_atomic": "2500",
+    "amount_usdc": 0.0025,
+    "settled_type": "mixed",
+    "settlement_count": 5,
+    "example_tx": "0x9dc815a22335287d368a0f32057a3c6518d49516b677d48aec5c3e91fdbf55fc",
+    "example_block": 7296881,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "incentiv",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 78,
+   "resource": "https://incentiv.digitalgiant.xyz/incentiv/chain/account-portfolio",
+   "host": "incentiv.digitalgiant.xyz",
+   "path": "/incentiv/chain/account-portfolio",
+   "method": "POST",
+   "example_body": {
+    "address": "0x7d9a65d06dcc435a52D5880C6310Bd6E96c156DB"
+   },
+   "payTo": "0x96c3153f5fAeAD667059d1cDf162a7fE1dcAA226",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "2500",
+   "description": "Aggregates native CENT, canonical BulkBalanceReader holdings, derived Smart Account address, and Blockscout discovered tokens.",
+   "onchain": {
+    "amount_atomic": "2500",
+    "amount_usdc": 0.0025,
+    "settled_type": "eoa",
+    "settlement_count": 3,
+    "example_tx": "0x5a71a1466b009af7ecac5cac0366ba309e041a295dbb95247951a7b999defbed",
+    "example_block": 7296212,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "base",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 79,
+   "resource": "https://incentiv.genesis402.com/incentiv/aa/build-batch-userop",
+   "host": "incentiv.genesis402.com",
+   "path": "/incentiv/aa/build-batch-userop",
+   "method": "POST",
+   "example_body": {
+    "owner": "0x7d9a65d06dcc435a52D5880C6310Bd6E96c156DB",
+    "calls": [
+     {
+      "to": "0x16e43840d8D79896A389a3De85aB0B0210C05685",
+      "valueWei": "0",
+      "data": "0xa9059cbb000000000000000000000000fcc1d28ad797d65cddb2a7219c5be6b062653cb300000000000000000000000000000000000000000000000000000000000003e8"
+     }
+    ]
+   },
+   "payTo": "0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9",
+   "offered_schemes": [
+    "incentiv-userop",
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "2500",
+   "description": "Builds an unsigned ERC-4337 v0.7 executeBatch UserOperation from up to 8 {to, valueWei, data} calls and computes EntryPoint v0.7 sign_hash.",
+   "onchain": {
+    "amount_atomic": "2500",
+    "amount_usdc": 0.0025,
+    "settled_type": "mixed",
+    "settlement_count": 9,
+    "example_tx": "0xe72afcb13f665c23d1c5dadfea482c5989887c725fa73a44a0081283df9023fd",
+    "example_block": 7296882,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "polygon",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 80,
+   "resource": "https://incentiv.genesis402.com/incentiv/aa/estimate-userop-gas",
+   "host": "incentiv.genesis402.com",
+   "path": "/incentiv/aa/estimate-userop-gas",
+   "method": "POST",
+   "example_body": {
+    "sender": "0xa25adE464ad001faddfBF38EA3ba668177Beda9b"
+   },
+   "payTo": "0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "2500",
+   "description": "Queries Incentiv Bundler eth_supportedEntryPoints and estimates gas via eth_estimateUserOperationGas for a supplied or sample UserOperation.",
+   "onchain": {
+    "amount_atomic": "2500",
+    "amount_usdc": 0.0025,
+    "settled_type": "eoa",
+    "settlement_count": 8,
+    "example_tx": "0x83c143daa0f3e8ec12f9601fcdc27fb4b8c5f649a614642b4718df7434a4a770",
+    "example_block": 7296173,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "stellar",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 81,
+   "resource": "https://incentiv.genesis402.com/incentiv/dex/build-usdc-to-cent-userop",
+   "host": "incentiv.genesis402.com",
+   "path": "/incentiv/dex/build-usdc-to-cent-userop",
+   "method": "POST",
+   "example_body": {
+    "amountUsdcAtomic": "100000",
+    "recipient": "0x7d9a65d06dcc435a52D5880C6310Bd6E96c156DB",
+    "slippageBps": 300
+   },
+   "payTo": "0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "2500",
+   "description": "Quotes USDC->WCENT + live paymaster fee and returns unsigned executeBatch calldata (paymaster transfer + approve + exactInputSingle + unwrapWETH9 to recipient).",
+   "onchain": {
+    "amount_atomic": "2500",
+    "amount_usdc": 0.0025,
+    "settled_type": "eoa",
+    "settlement_count": 8,
+    "example_tx": "0x83c143daa0f3e8ec12f9601fcdc27fb4b8c5f649a614642b4718df7434a4a770",
+    "example_block": 7296173,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "solana",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 82,
+   "resource": "https://incentiv.genesis402.com/incentiv/gate/blacklist-batch",
+   "host": "incentiv.genesis402.com",
+   "path": "/incentiv/gate/blacklist-batch",
+   "method": "POST",
+   "example_body": {
+    "addresses": [
+     "0x7d9a65d06dcc435a52D5880C6310Bd6E96c156DB",
+     "0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3"
+    ]
+   },
+   "payTo": "0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "2500",
+   "description": "Queries TransferGate.globalBlacklist(address) for up to 25 addresses in parallel.",
+   "onchain": {
+    "amount_atomic": "2500",
+    "amount_usdc": 0.0025,
+    "settled_type": "eoa",
+    "settlement_count": 8,
+    "example_tx": "0x83c143daa0f3e8ec12f9601fcdc27fb4b8c5f649a614642b4718df7434a4a770",
+    "example_block": 7296173,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "incentiv",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 83,
+   "resource": "https://incentiv.genesis402.com/incentiv/gate/check-bridge",
+   "host": "incentiv.genesis402.com",
+   "path": "/incentiv/gate/check-bridge",
+   "method": "POST",
+   "example_body": {
+    "symbol": "USDC",
+    "remoteChain": "base",
+    "recipient": "0x7d9a65d06dcc435a52D5880C6310Bd6E96c156DB",
+    "amountAtomic": "1000000"
+   },
+   "payTo": "0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "2500",
+   "description": "Checks TransferGate.checkApproval for a Hyperlane transferRemote call leaving Incentiv.",
+   "onchain": {
+    "amount_atomic": "2500",
+    "amount_usdc": 0.0025,
+    "settled_type": "eoa",
+    "settlement_count": 8,
+    "example_tx": "0x83c143daa0f3e8ec12f9601fcdc27fb4b8c5f649a614642b4718df7434a4a770",
+    "example_block": 7296173,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "base",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 84,
+   "resource": "https://incentiv.genesis402.com/incentiv/gate/check-swap",
+   "host": "incentiv.genesis402.com",
+   "path": "/incentiv/gate/check-swap",
+   "method": "POST",
+   "example_body": {
+    "tokenIn": "USDC",
+    "tokenOut": "WCENT",
+    "amountInAtomic": "100000",
+    "recipient": "0x7d9a65d06dcc435a52D5880C6310Bd6E96c156DB"
+   },
+   "payTo": "0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "2500",
+   "description": "Runs TransferGate.checkApproval for both approve(SwapRouter, amount) and SwapRouter.exactInputSingle.",
+   "onchain": {
+    "amount_atomic": "2500",
+    "amount_usdc": 0.0025,
+    "settled_type": "eoa",
+    "settlement_count": 8,
+    "example_tx": "0x83c143daa0f3e8ec12f9601fcdc27fb4b8c5f649a614642b4718df7434a4a770",
+    "example_block": 7296173,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "polygon",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 85,
+   "resource": "https://incentiv.genesis402.com/incentiv/gate/counterparty-pair",
+   "host": "incentiv.genesis402.com",
+   "path": "/incentiv/gate/counterparty-pair",
+   "method": "POST",
+   "example_body": {
+    "addressA": "0x7d9a65d06dcc435a52D5880C6310Bd6E96c156DB",
+    "addressB": "0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3",
+    "token": "USDC",
+    "amountAtomic": "5000"
+   },
+   "payTo": "0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "2500",
+   "description": "Runs TransferGate.checkApproval and globalBlacklist checks in both directions (A->B and B->A) for a token and amount.",
+   "onchain": {
+    "amount_atomic": "2500",
+    "amount_usdc": 0.0025,
+    "settled_type": "eoa",
+    "settlement_count": 8,
+    "example_tx": "0x83c143daa0f3e8ec12f9601fcdc27fb4b8c5f649a614642b4718df7434a4a770",
+    "example_block": 7296173,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "stellar",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 86,
+   "resource": "https://incentiv.genesis402.com/incentiv/gate/escrow-risk",
+   "host": "incentiv.genesis402.com",
+   "path": "/incentiv/gate/escrow-risk",
+   "method": "POST",
+   "example_body": {
+    "from": "0x7d9a65d06dcc435a52D5880C6310Bd6E96c156DB",
+    "to": "0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3",
+    "token": "USDC",
+    "amountAtomic": "10000"
+   },
+   "payTo": "0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "2500",
+   "description": "Evaluates sender + recipient against TransferGate and classifies execution risk (CLEAR, ESCROW_PENDING, BLOCKED_BLACKLIST, BLOCKED_WHITELIST).",
+   "onchain": {
+    "amount_atomic": "2500",
+    "amount_usdc": 0.0025,
+    "settled_type": "eoa",
+    "settlement_count": 8,
+    "example_tx": "0x83c143daa0f3e8ec12f9601fcdc27fb4b8c5f649a614642b4718df7434a4a770",
+    "example_block": 7296173,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "solana",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 87,
+   "resource": "https://incentiv.digitalgiant.xyz/incentiv/ai/mcp-policy-reviewer",
+   "host": "incentiv.digitalgiant.xyz",
+   "path": "/incentiv/ai/mcp-policy-reviewer",
+   "method": "POST",
+   "example_body": {
+    "policy": {
+     "trustedRpcOrigins": [
+      "https://rpc.incentiv.io"
+     ],
+     "limits": {
+      "perCallUsdcAtomic": "10000"
+     }
+    }
+   },
+   "payTo": "0x96c3153f5fAeAD667059d1cDf162a7fE1dcAA226",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "3000",
+   "description": "Audits an incentiv-mcp policy JSON for overly permissive spend caps, missing expiration, untrusted RPC origins, or key leaks.",
+   "onchain": {
+    "amount_atomic": "3000",
+    "amount_usdc": 0.003,
+    "settled_type": "eoa",
+    "settlement_count": 4,
+    "example_tx": "0xc7542a15e5682c497363b537e11d28ac5cd9865e3d8bdc6bd25b5fc234edcf7d",
+    "example_block": 7296260,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "incentiv",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 88,
+   "resource": "https://incentiv.digitalgiant.xyz/incentiv/ai/x402-integration-gen",
+   "host": "incentiv.digitalgiant.xyz",
+   "path": "/incentiv/ai/x402-integration-gen",
+   "method": "POST",
+   "example_body": {
+    "payTo": "0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3",
+    "routePath": "/api/infer",
+    "priceUsd": "0.005",
+    "includeUserOp": true
+   },
+   "payTo": "0x96c3153f5fAeAD667059d1cDf162a7fE1dcAA226",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "3000",
+   "description": "Generates turnkey Express/Node x402 server configuration and /.well-known/x402-incentiv JSON for an Incentiv merchant.",
+   "onchain": {
+    "amount_atomic": "3000",
+    "amount_usdc": 0.003,
+    "settled_type": "eoa",
+    "settlement_count": 4,
+    "example_tx": "0xc7542a15e5682c497363b537e11d28ac5cd9865e3d8bdc6bd25b5fc234edcf7d",
+    "example_block": 7296260,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "base",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 89,
+   "resource": "https://incentiv.digitalgiant.xyz/incentiv/bridge/cost-compare",
+   "host": "incentiv.digitalgiant.xyz",
+   "path": "/incentiv/bridge/cost-compare",
+   "method": "POST",
+   "example_body": {
+    "amountAtomic": "1000000",
+    "recipient": "0x7d9a65d06dcc435a52D5880C6310Bd6E96c156DB"
+   },
+   "payTo": "0x96c3153f5fAeAD667059d1cDf162a7fE1dcAA226",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "3000",
+   "description": "Queries live quoteTransferRemote across Base, Arbitrum, Optimism, Polygon, and Ethereum for bridging a given USDC amount into Incentiv.",
+   "onchain": {
+    "amount_atomic": "3000",
+    "amount_usdc": 0.003,
+    "settled_type": "eoa",
+    "settlement_count": 4,
+    "example_tx": "0xc7542a15e5682c497363b537e11d28ac5cd9865e3d8bdc6bd25b5fc234edcf7d",
+    "example_block": 7296260,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "polygon",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 90,
+   "resource": "https://incentiv.digitalgiant.xyz/incentiv/x402/merchant-audit",
+   "host": "incentiv.digitalgiant.xyz",
+   "path": "/incentiv/x402/merchant-audit",
+   "method": "POST",
+   "example_body": {
+    "origin": "https://twin.unykorn.org",
+    "payTo": "0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3",
+    "samplePath": "/v1/chat/completions"
+   },
+   "payTo": "0x96c3153f5fAeAD667059d1cDf162a7fE1dcAA226",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "3000",
+   "description": "Audits a merchant origin: checks /.well-known/x402-incentiv, TransferGate blacklist on payTo, facilitator health, and optional sample route 402.",
+   "onchain": {
+    "amount_atomic": "3000",
+    "amount_usdc": 0.003,
+    "settled_type": "eoa",
+    "settlement_count": 4,
+    "example_tx": "0xc7542a15e5682c497363b537e11d28ac5cd9865e3d8bdc6bd25b5fc234edcf7d",
+    "example_block": 7296260,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "stellar",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 91,
+   "resource": "https://incentiv.genesis402.com/incentiv/agents/readiness-audit",
+   "host": "incentiv.genesis402.com",
+   "path": "/incentiv/agents/readiness-audit",
+   "method": "POST",
+   "example_body": {
+    "owner": "0x7d9a65d06dcc435a52D5880C6310Bd6E96c156DB"
+   },
+   "payTo": "0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "3000",
+   "description": "Runs an end-to-end readiness check for an owner EOA: derives smart account, checks deployment, AgentRegistry link, TransferGate blacklist, and USDC/CENT balances.",
+   "onchain": {
+    "amount_atomic": "3000",
+    "amount_usdc": 0.003,
+    "settled_type": "eoa",
+    "settlement_count": 3,
+    "example_tx": "0x71a015dd88fa2442bfbd772d338e7c28198d34e918e4b9dd3ccfd173875835be",
+    "example_block": 7296159,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "solana",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 92,
+   "resource": "https://incentiv.genesis402.com/incentiv/gate/check-batch",
+   "host": "incentiv.genesis402.com",
+   "path": "/incentiv/gate/check-batch",
+   "method": "POST",
+   "example_body": {
+    "calls": [
+     {
+      "target": "0x16e43840d8D79896A389a3De85aB0B0210C05685",
+      "valueWei": "0",
+      "data": "0xa9059cbb000000000000000000000000fcc1d28ad797d65cddb2a7219c5be6b062653cb300000000000000000000000000000000000000000000000000000000000007d0"
+     }
+    ]
+   },
+   "payTo": "0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "3000",
+   "description": "Runs TransferGate.checkApproval across up to 10 { target, valueWei, data } calls in parallel.",
+   "onchain": {
+    "amount_atomic": "3000",
+    "amount_usdc": 0.003,
+    "settled_type": "eoa",
+    "settlement_count": 3,
+    "example_tx": "0x71a015dd88fa2442bfbd772d338e7c28198d34e918e4b9dd3ccfd173875835be",
+    "example_block": 7296159,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "incentiv",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 93,
+   "resource": "https://incentiv.genesis402.com/incentiv/paymaster/simulate-paymaster-op",
+   "host": "incentiv.genesis402.com",
+   "path": "/incentiv/paymaster/simulate-paymaster-op",
+   "method": "POST",
+   "example_body": {
+    "sender": "0xa25adE464ad001faddfBF38EA3ba668177Beda9b",
+    "payTo": "0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3",
+    "amountAtomic": "2000"
+   },
+   "payTo": "0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "3000",
+   "description": "Constructs a paymaster-sponsored USDC executeBatch UserOperation for a smart account and simulates gas via live Bundler eth_estimateUserOperationGas.",
+   "onchain": {
+    "amount_atomic": "3000",
+    "amount_usdc": 0.003,
+    "settled_type": "eoa",
+    "settlement_count": 3,
+    "example_tx": "0x71a015dd88fa2442bfbd772d338e7c28198d34e918e4b9dd3ccfd173875835be",
+    "example_block": 7296159,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "base",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 94,
+   "resource": "https://twin.unykorn.org/hash-sha256",
+   "host": "twin.unykorn.org",
+   "path": "/hash-sha256",
+   "method": "POST",
+   "example_body": {
+    "params": {
+     "text": "hello world"
+    }
+   },
+   "payTo": "0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "3000",
+   "description": "The SHA-256 digest of what you send — UTF-8 text or 0x-prefixed bytes — returned as hex and base64, with the exact byte length that was hashed so you can confirm we hashed what you",
+   "onchain": {
+    "amount_atomic": "3000",
+    "amount_usdc": 0.003,
+    "settled_type": "eoa",
+    "settlement_count": 3,
+    "example_tx": "0x22e0729e43365ba0261b929b3c7afef42d8a8ac811f7908900a750acbb259256",
+    "example_block": 7296535,
+    "attribution": "twin signed receipt log tx_hash = on-chain transfer (exact)"
+   },
+   "lane": "polygon",
+   "path_kind": "eoa",
+   "blocked": true,
+   "blocked_reason": "payTo 0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3 is on the compromised-address deny-list (FTHTrading/unykorn-8004-quantum-identity src/birth.js DENIED_OWNERS (+ docs/WALLETS.md)); never fired, nothing sent, testnet included"
+  },
+  {
+   "rung": 95,
+   "resource": "https://incentiv.digitalgiant.xyz/incentiv/ai/staking-advisor",
+   "host": "incentiv.digitalgiant.xyz",
+   "path": "/incentiv/ai/staking-advisor",
+   "method": "POST",
+   "example_body": {
+    "amountCent": "1000"
+   },
+   "payTo": "0x96c3153f5fAeAD667059d1cDf162a7fE1dcAA226",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "4000",
+   "description": "Queries live StakingRewards bonusFor() across Flexible, 6-Month, and 12-Month plans for a CENT stake amount and checks bonusReserveAvailable.",
+   "onchain": {
+    "amount_atomic": "4000",
+    "amount_usdc": 0.004,
+    "settled_type": "eoa",
+    "settlement_count": 4,
+    "example_tx": "0xc257f7f1b8ef236fa0af34ff13bf3d05c615ccc7dc2dc3b94000d59566958544",
+    "example_block": 7296257,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "stellar",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 96,
+   "resource": "https://incentiv.digitalgiant.xyz/incentiv/ai/swap-advisor",
+   "host": "incentiv.digitalgiant.xyz",
+   "path": "/incentiv/ai/swap-advisor",
+   "method": "POST",
+   "example_body": {
+    "tokenIn": "USDC",
+    "tokenOut": "WCENT",
+    "amountInAtomic": "1000000"
+   },
+   "payTo": "0x96c3153f5fAeAD667059d1cDf162a7fE1dcAA226",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "4000",
+   "description": "Queries live QuoterV3 on Incentiv, calculates price impact in basis points, and recommends slippage tolerance.",
+   "onchain": {
+    "amount_atomic": "4000",
+    "amount_usdc": 0.004,
+    "settled_type": "eoa",
+    "settlement_count": 4,
+    "example_tx": "0xc257f7f1b8ef236fa0af34ff13bf3d05c615ccc7dc2dc3b94000d59566958544",
+    "example_block": 7296257,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "solana",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 97,
+   "resource": "https://incentiv.digitalgiant.xyz/incentiv/ai/transfergate-explainer",
+   "host": "incentiv.digitalgiant.xyz",
+   "path": "/incentiv/ai/transfergate-explainer",
+   "method": "POST",
+   "example_body": {
+    "to": "0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3",
+    "amountAtomic": "2000",
+    "token": "USDC"
+   },
+   "payTo": "0x96c3153f5fAeAD667059d1cDf162a7fE1dcAA226",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "4000",
+   "description": "Runs live TransferGate.checkApproval + globalBlacklist and generates remediation guidance for any non-approved status.",
+   "onchain": {
+    "amount_atomic": "4000",
+    "amount_usdc": 0.004,
+    "settled_type": "eoa",
+    "settlement_count": 4,
+    "example_tx": "0xc257f7f1b8ef236fa0af34ff13bf3d05c615ccc7dc2dc3b94000d59566958544",
+    "example_block": 7296257,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "incentiv",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 98,
+   "resource": "https://incentiv.digitalgiant.xyz/incentiv/ai/tx-explainer",
+   "host": "incentiv.digitalgiant.xyz",
+   "path": "/incentiv/ai/tx-explainer",
+   "method": "POST",
+   "example_body": {
+    "txHash": "0xd57eb21a4012bb7a23a74bb87cdb64931f90bfa6b79c5d616b27442b0009c17b"
+   },
+   "payTo": "0x96c3153f5fAeAD667059d1cDf162a7fE1dcAA226",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "4000",
+   "description": "Fetches a live Incentiv transaction + receipt and explains its status, gas spent in CENT, and value movement.",
+   "onchain": {
+    "amount_atomic": "4000",
+    "amount_usdc": 0.004,
+    "settled_type": "eoa",
+    "settlement_count": 4,
+    "example_tx": "0xc257f7f1b8ef236fa0af34ff13bf3d05c615ccc7dc2dc3b94000d59566958544",
+    "example_block": 7296257,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "base",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 99,
+   "resource": "https://incentiv.digitalgiant.xyz/incentiv/ai/bridge-planner",
+   "host": "incentiv.digitalgiant.xyz",
+   "path": "/incentiv/ai/bridge-planner",
+   "method": "POST",
+   "example_body": {
+    "owner": "0x7d9a65d06dcc435a52D5880C6310Bd6E96c156DB",
+    "amountUsdc": "3.00"
+   },
+   "payTo": "0x96c3153f5fAeAD667059d1cDf162a7fE1dcAA226",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "5000",
+   "description": "Checks live Base USDC balance, allowance, and Hyperlane ETH gas quote to output an actionable bridge-in plan to Incentiv.",
+   "onchain": {
+    "amount_atomic": "5000",
+    "amount_usdc": 0.005,
+    "settled_type": "eoa",
+    "settlement_count": 3,
+    "example_tx": "0x6f90a058cdb517c8711d41a029b21f40e215539ab0a23a6ae68d28f81f8b101b",
+    "example_block": 7296254,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "polygon",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 100,
+   "resource": "https://incentiv.digitalgiant.xyz/incentiv/ai/portfolio-brief",
+   "host": "incentiv.digitalgiant.xyz",
+   "path": "/incentiv/ai/portfolio-brief",
+   "method": "POST",
+   "example_body": {
+    "address": "0x7d9a65d06dcc435a52D5880C6310Bd6E96c156DB"
+   },
+   "payTo": "0x96c3153f5fAeAD667059d1cDf162a7fE1dcAA226",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "5000",
+   "description": "Synthesizes live CENT, USDC, smart-account derivation, staking positions, and TransferGate status for an address.",
+   "onchain": {
+    "amount_atomic": "5000",
+    "amount_usdc": 0.005,
+    "settled_type": "eoa",
+    "settlement_count": 3,
+    "example_tx": "0x6f90a058cdb517c8711d41a029b21f40e215539ab0a23a6ae68d28f81f8b101b",
+    "example_block": 7296254,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "stellar",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 101,
+   "resource": "https://incentiv.digitalgiant.xyz/incentiv/ai/userop-debugger",
+   "host": "incentiv.digitalgiant.xyz",
+   "path": "/incentiv/ai/userop-debugger",
+   "method": "POST",
+   "example_body": {
+    "userOperation": {
+     "sender": "0xa25adE464ad001faddfBF38EA3ba668177Beda9b",
+     "nonce": "0x0",
+     "callData": "0x"
+    }
+   },
+   "payTo": "0x96c3153f5fAeAD667059d1cDf162a7fE1dcAA226",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "5000",
+   "description": "Diagnoses an unsigned/failed UserOperation against live EntryPoint nonce, smart-account deployment, paymaster deposit, and canonical executeBatch rules.",
+   "onchain": {
+    "amount_atomic": "5000",
+    "amount_usdc": 0.005,
+    "settled_type": "eoa",
+    "settlement_count": 3,
+    "example_tx": "0x6f90a058cdb517c8711d41a029b21f40e215539ab0a23a6ae68d28f81f8b101b",
+    "example_block": 7296254,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "solana",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 102,
+   "resource": "https://incentiv.digitalgiant.xyz/incentiv/ai/ecosystem-snapshot",
+   "host": "incentiv.digitalgiant.xyz",
+   "path": "/incentiv/ai/ecosystem-snapshot",
+   "method": "POST",
+   "example_body": {},
+   "payTo": "0x96c3153f5fAeAD667059d1cDf162a7fE1dcAA226",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "10000",
+   "description": "Aggregates live Blockscout stats, live CENT/USD DEX price, live Paymaster deposit, live Staking TVL, live Finant reserves, and live x402 Bazaar count into one snapshot.",
+   "onchain": {
+    "amount_atomic": "10000",
+    "amount_usdc": 0.01,
+    "settled_type": "eoa",
+    "settlement_count": 1,
+    "example_tx": "0x5521f7fe541e03676baf294f4193b02e46c6a4c77c0d76ebf74ad551c57fcc21",
+    "example_block": 7296261,
+    "attribution": "on-chain transfer of exactly this amount into payTo in the same hour as this route's paid request; chain does not name the route, so the tx is one of the listed same-amount candidates"
+   },
+   "lane": "incentiv",
+   "path_kind": "eoa",
+   "blocked": false,
+   "blocked_reason": null
+  },
+  {
+   "rung": 103,
+   "resource": "https://twin.unykorn.org/check/address",
+   "host": "twin.unykorn.org",
+   "path": "/check/address",
+   "method": "POST",
+   "example_body": {
+    "params": {
+     "value": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+     "chain": "base"
+    }
+   },
+   "payTo": "0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3",
+   "offered_schemes": [
+    "incentiv-eoa-tx"
+   ],
+   "listed_amount_atomic": "10000",
+   "description": "Pre-flight address check: pass / review / block for ONE wallet or contract address before you pay it or accept funds from it. A public-data sanctions-list signal (exact match again",
+   "onchain": null,
+   "lane": "base",
+   "path_kind": "eoa",
+   "blocked": true,
+   "blocked_reason": "payTo 0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3 is on the compromised-address deny-list (FTHTrading/unykorn-8004-quantum-identity src/birth.js DENIED_OWNERS (+ docs/WALLETS.md)); never fired, nothing sent, testnet included"
+  },
+  {
+   "rung": 104,
+   "gold": true,
+   "lane": "gold",
+   "resource": "golden-identity",
+   "path": "golden post-quantum ERC-8004 identity (preview)",
+   "onchain": null
+  }
+ ]
+}

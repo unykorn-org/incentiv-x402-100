@@ -21,6 +21,7 @@ import {
 } from './lib/agent-ready.mjs';
 import { createReceiptSigner, createReplayGuard } from './lib/receipts.mjs';
 import { DEFAULT_STATUS_FILE, readGuardianStatus, renderStatusHtml } from './lib/status-page.mjs';
+import { handleLadder, ladderEnabled } from './lib/settlement-ladder.mjs';
 
 const DEFAULT_PAYTO = '0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3';
 
@@ -100,6 +101,7 @@ export function createServer(opts = {}) {
     freePreview: opts.freePreview ?? (process.env.X402_FREE_PREVIEW === 'true'),
     publicOrigin: (opts.publicOrigin || process.env.PUBLIC_ORIGIN || 'http://127.0.0.1:4021').replace(/\/+$/, '')
   };
+  cfg.settlementLadder = opts.settlementLadder ?? ladderEnabled(cfg.publicOrigin);
   const settleFn = opts.settleFn || settleViaFacilitator;
   const receiptSigner = opts.receiptSigner || createReceiptSigner();
   const replayGuard = opts.replayGuard || createReplayGuard();
@@ -231,6 +233,9 @@ export function createServer(opts = {}) {
     }
 
     const ep = BY_PATH.get(p);
+    if (!ep && cfg.settlementLadder && (await handleLadder(req, res, p, url))) {
+      return;
+    }
     if (!ep) {
       return sendJson(res, 404, { error: 'not_found', path: p, catalog: '/catalog' });
     }

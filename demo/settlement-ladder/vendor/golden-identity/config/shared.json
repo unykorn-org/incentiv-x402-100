@@ -1,0 +1,72 @@
+{
+  "_comment": "SHARED values: identical for every agent. Edit only through a reviewed commit.",
+  "base": {
+    "name": "Base",
+    "chainId": 8453,
+    "rpc": "https://base-rpc.publicnode.com"
+  },
+  "registry": {
+    "address": "0x8004A169FB4a3325136EB29fA0ceB6D2e539a432",
+    "note": "ERC-8004 IdentityRegistry proxy on Base, same registry as agent 95721"
+  },
+  "unyRecordChain": {
+    "name": "UnyKorn Record Chain",
+    "site": "https://chain.unykorn.ai",
+    "explorer": "https://chain.unykorn.ai/explorer",
+    "rpc": "https://proof.unykorn.org/api/evm",
+    "chainIdHex": "0x91d4",
+    "batchRegistry": "0xbd755333f1b6159bf48a930b61589ca5bc45318f",
+    "stream": "pq-births"
+  },
+  "signingKeys": {
+    "mode": "shared-rail-key",
+    "ed25519Hex": "ee773564f52cead2f80f26800b8ce3f33b97ab24aa698fc098be28b7a986e369",
+    "mldsa87Sha256": "6b75b01902f58b924c3a0a774bf6c2728856da4174f98362cd174c8035a5dfe2",
+    "mldsa87Bytes": 2592,
+    "publicKeysUrl": "https://twin.unykorn.org/receipts/pq-keys"
+  },
+  "suite": "sha512-mldsa87-ed25519",
+  "verifier": {
+    "kit": "https://github.com/FTHTrading/402-truth/tree/703f983e95b08398a5e29e421f422782ec2f9982/pq",
+    "commit": "703f983e95b08398a5e29e421f422782ec2f9982",
+    "license": "MIT",
+    "scope": "verify-only"
+  },
+  "services": [
+    {
+      "name": "web",
+      "endpoint": "https://genesis402.com"
+    },
+    {
+      "name": "x402",
+      "endpoint": "https://twin.unykorn.org/.well-known/x402"
+    },
+    {
+      "name": "MCP",
+      "endpoint": "https://twin.unykorn.org/mcp"
+    },
+    {
+      "name": "agent-card",
+      "endpoint": "https://twin.unykorn.org/.well-known/agent-card.json"
+    },
+    {
+      "name": "pq-keys",
+      "endpoint": "https://twin.unykorn.org/receipts/pq-keys",
+      "version": "1"
+    },
+    {
+      "name": "receipts",
+      "endpoint": "https://twin.unykorn.org/receipts",
+      "version": "1"
+    }
+  ],
+  "supportedTrust": [
+    "reputation",
+    "crypto-economic"
+  ],
+  "provider": {
+    "name": "UnyKorn LLC",
+    "url": "https://genesis402.com",
+    "email": "support@unykorn.org"
+  }
+}

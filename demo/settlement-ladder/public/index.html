@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Settlement Ladder · Genesis402 × Incentiv (preview)</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#05070b;--panel:#0d1117;--line:#1c2430;--text:#e8eef6;--dim:#8b98a9;--cyan:#22d3ee;--gold:#f5c542}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{display:flex;gap:12px;align-items:center;padding:14px 16px 8px}
+header h1{font-size:19px;margin:0;letter-spacing:.2px}header p{margin:2px 0 0;color:var(--dim);font-size:12px}
+.badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;border:1px solid var(--cyan);color:var(--cyan)}
+.counter{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:6px 16px}
+.cbox{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.cbox b{display:block;font-size:20px}.cbox span{color:var(--dim);font-size:11px}
+.cbox.real{grid-column:1/-1}.cbox.real b{font-size:15px}
+.legend{display:flex;flex-wrap:wrap;gap:6px;padding:6px 16px}.chip{font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);display:flex;gap:6px;align-items:center}
+.dot{width:10px;height:10px;border-radius:50%}
+#ladder{display:flex;flex-direction:column-reverse;gap:4px;padding:8px 16px 8px}
+.rung{display:grid;grid-template-columns:42px 1fr auto;gap:8px;align-items:center;min-height:46px;padding:6px 10px;border-radius:10px;background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--c);cursor:pointer;user-select:none}
+.rung .n{font-weight:800;color:var(--c)}.rung .ep{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rung .amt{font-size:12px;text-align:right;color:var(--dim)}.rung .amt b{color:var(--text)}
+.rung.hit{box-shadow:0 0 0 2px var(--c) inset;background:#111a24}.rung.done .n::after{content:" ✓";color:#4ade80}
+.rung.blocked{opacity:.45;border-left-color:#f87171;background:repeating-linear-gradient(135deg,#0d1117 0 10px,#1a0d0d 10px 20px);cursor:not-allowed}.rung.blocked .n{color:#f87171}
+.rung.gold{--c:var(--gold);background:linear-gradient(90deg,#2a2008,#0d1117);min-height:60px}.rung.gold.locked{opacity:.55}
+#stream{margin:8px 16px 140px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font:12px/1.45 ui-monospace,Menlo,Consolas,monospace;max-height:42vh;overflow:auto}
+.ev{border-left:4px solid var(--c);padding:3px 8px;margin:4px 0;word-break:break-all}.ev .k{color:var(--c);font-weight:700}
+.pass{color:#4ade80;font-weight:800}.fail{color:#f87171;font-weight:800}.sim{color:#fbbf24;font-weight:700}
+#run{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));height:72px;border:0;border-radius:18px;font-size:24px;font-weight:900;letter-spacing:.5px;color:#001018;background:linear-gradient(90deg,#22d3ee,#a5f3fc);box-shadow:0 8px 30px #22d3ee55}
+#run:disabled{opacity:.6}#run small{display:block;font-size:12px;font-weight:600}
+#goldModal{position:fixed;inset:0;background:#000c;display:none;align-items:center;justify-content:center;padding:14px;z-index:9}
+#goldModal.on{display:flex}.gcard{max-width:520px;width:100%;max-height:90vh;overflow:auto;background:radial-gradient(circle at 50% 0,#3a2b05,#0d1117 60%);border:2px solid var(--gold);border-radius:20px;padding:16px}
+.ball{width:84px;height:84px;margin:0 auto 8px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff7d1,#f5c542 45%,#a87b0c);box-shadow:0 0 50px #f5c542aa;animation:pop .8s ease-out}
+@keyframes pop{0%{transform:scale(.2)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.gcard h2{color:var(--gold);text-align:center;margin:4px 0}.gcard .chk{font-size:12px;margin:3px 0}.gcard button{margin-top:10px;width:100%;height:44px;border-radius:12px;border:1px solid var(--gold);background:transparent;color:var(--gold);font-weight:800}
+footer{color:var(--dim);font-size:11px;padding:0 16px 150px}
+</style></head><body>
+<header>
+  <svg width="46" height="46" viewBox="0 0 64 64" aria-label="UnyKorn">
+    <circle cx="32" cy="32" r="30" fill="#0d1117" stroke="#1c2430"/>
+    <path d="M10 36a22 22 0 0 1 40-14" fill="none" stroke="#22d3ee" stroke-width="4" stroke-linecap="round"/>
+    <path d="M24 50c0-6 2-9 2-12-4-2-6-6-6-11 0-8 6-14 13-14s12 5 12 12c0 3-1 5 0 7l3 4-3 1v4c0 2-2 3-4 3h-3v6z" fill="#fff"/>
+    <path d="M38 14l7-9-2 11z" fill="#fff"/>
+  </svg>
+  <div><h1>Settlement Ladder</h1><p><span class="badge">PREVIEW · DRY RUN</span> simulated lanes · live unpaid 402 probes · no real money</p></div>
+</header>
+<section class="counter">
+  <div class="cbox"><span>Testnet settlements</span><b id="cTn">0</b><span id="cTa">0 test-USDC-eq</span></div>
+  <div class="cbox"><span>Simulated (not real)</span><b id="cSn">0</b><span id="cSa">0 sim-USDC</span></div>
+  <div class="cbox real"><span>Real on-chain history (Incentiv mainnet, our operator test wallets, read off chain; deny-listed twin payTo excluded)</span><b id="cR">…</b></div>
+</section>
+<div class="legend" id="legend"></div>
+<div id="ladder"></div>
+<div id="stream"><div style="color:var(--dim)">Tap Run It to climb. Each rung: live 402 probe of the real endpoint → settlement on its lane → dual-signed receipt (ML-DSA-87 + Ed25519) → verified with the public 402-truth kit.</div></div>
+<footer>Rung order = real on-chain settled amount per endpoint (USDC on Incentiv mainnet, from the explorer). Endpoints with no attributable settlement show "no settlement on record". Stellar rungs settle on Stellar testnet (testnet XLM stand-in). Other lanes run on a local simulated facilitator and are labelled SIMULATED. The gold ball is a preview of the golden post-quantum ERC-8004 identity: nothing is minted.</footer>
+<button id="run">RUN IT<small id="runSub">rung 1</small></button>
+<div id="goldModal"><div class="gcard"><div class="ball"></div><h2>GOLD BALL</h2><div id="gbody"></div><button id="gclose">close</button></div></div>
+<script>
+const $=s=>document.querySelector(s);let L=null,next=1,busy=false;const played=new Set();window.__results=[];window.__gold=null;
+const PENTA=[0,2,4,7,9];let AC=null;
+function nextOpen(k){while(k<L.rungs.length&&L.rungs[k-1].blocked)k++;return Math.min(k,L.rungs.length)}
+function note(i){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const step=Math.floor((i-1)*25/Math.max(1,L.rungs.length-1));const semi=PENTA[step%5]+12*Math.floor(step/5);const f=110*Math.pow(2,semi/12);const o=AC.createOscillator(),g=AC.createGain();o.type=i===L.rungs.length?'triangle':'sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,AC.currentTime);g.gain.exponentialRampToValueAtTime(.25,AC.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+.9);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+1)}catch(e){}}
+const fmt=a=>(Number(a)/1e6).toFixed(6);
+function setCounter(c){$('#cTn').textContent=c.testnet.settlements;$('#cTa').textContent=fmt(c.testnet.amount_atomic)+' test-USDC-eq';$('#cSn').textContent=c.simulated.settlements;$('#cSa').textContent=fmt(c.simulated.amount_atomic)+' sim-USDC (not real)';if(c.real_history){$('#cR').textContent=c.real_history.settlements+' settlements · '+fmt(c.real_history.amount_atomic)+' USDC'}}
+function log(color,html){const d=document.createElement('div');d.className='ev';d.style.setProperty('--c',color);d.innerHTML=html;const s=$('#stream');s.appendChild(d);s.scrollTop=s.scrollHeight}
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+async function init(){L=await (await fetch('/api/ladder')).json();setCounter({...L.counter,real_history:L.real_history});
+ for(const [k,c] of Object.entries(L.chains)){const e=document.createElement('span');e.className='chip';e.innerHTML='<i class="dot" style="background:'+c.color+'"></i>'+c.label+' <small style="color:var(--dim)">'+c.testnet+'</small>';$('#legend').appendChild(e)}
+ const g=document.createElement('span');g.className='chip';g.innerHTML='<i class="dot" style="background:var(--gold)"></i>Gold ball (golden identity preview)';$('#legend').appendChild(g);
+ for(const r of L.rungs){const d=document.createElement('div');d.className='rung'+(r.gold?' gold locked':'')+(r.blocked?' blocked':'');d.id='r'+r.rung;d.dataset.rung=r.rung;d.dataset.lane=r.lane;
+  const c=r.gold?'var(--gold)':L.chains[r.lane].color;d.style.setProperty('--c',c);
+  const amt=r.blocked?'<b style="color:#f87171">BLOCKED</b><br>compromised payTo':r.gold?'<b>GOLD BALL</b><br>preview · not minted':r.onchain?'<b>'+r.onchain.amount_usdc.toFixed(4)+' USDC</b><br>on-chain ×'+r.onchain.count:'<b>no settlement on record</b>';
+  const tag=r.gold?'':' · '+L.chains[r.lane].label+(r.path_kind==='erc4337-gasless'?' · ERC-4337 gasless':'')+(r.lane==='stellar'?' · testnet':' · simulated');
+  d.innerHTML='<div class="n">'+(r.gold?'★':r.rung)+'</div><div class="ep">'+esc(r.endpoint)+'<br><small style="color:var(--dim)">'+(r.blocked?'deny-listed payTo · never fired':tag)+'</small></div><div class="amt">'+amt+'</div>';
+  d.addEventListener('click',()=>play(r.rung));$('#ladder').appendChild(d)}
+ $('#runSub').textContent='rung 1 of '+L.rungs.length}
+function stream(url,on){return new Promise(res=>{const es=new EventSource(url);const evs=['blocked','start','probe','settling','settled','receipt','verify','counter','done','error','gold-start','gold-check','gold'];for(const e of evs)es.addEventListener(e,m=>{const d=JSON.parse(m.data);on(e,d);if(e==='done'||e==='error'||e==='gold'||e==='blocked'){es.close();res(d)}});es.onerror=()=>{es.close();res({error:'stream'})}})}
+async function play(n){if(busy)return;const r=L.rungs.find(x=>x.rung===n);if(!r)return;
+ if(r.blocked){log('#f87171','<span class="k">rung '+n+' BLOCKED</span> '+esc(r.blocked_reason));if(n===next){next=nextOpen(n+1);$('#runSub').textContent='rung '+next+' of '+L.rungs.length}return}
+ if(r.gold){const paid=L.rungs.filter(x=>!x.gold&&!x.blocked).length;if(played.size<paid){log('var(--gold)','<span class="k">gold ball locked</span> play all '+paid+' rungs first ('+played.size+' played)');return}return goldBall()}
+ busy=true;$('#run').disabled=true;note(n);const el=$('#r'+n);el.classList.add('hit');const color=L.chains[r.lane].color;const t0=performance.now();const rec={rung:n,lane:r.lane,events:{}};
+ await stream('/api/run?rung='+n,(e,d)=>{rec.events[e]=d;
+  if(e==='start')log(color,'<span class="k">rung '+n+'</span> '+esc(d.endpoint)+' · '+d.chain+' · on-chain: '+(typeof d.onchain==='string'?d.onchain:d.onchain.amount_usdc+' USDC (tx '+d.onchain.tx.slice(0,12)+'…)'));
+  if(e==='probe')log(color,'live 402 probe: HTTP '+d.status+(d.offer?' · offer '+fmt(d.offer.amount)+' USDC '+d.offer.scheme:'')+' · '+d.ms+' ms');
+  if(e==='settled')log(color,(d.mode==='simulated'?'<span class="sim">SIMULATED</span> ':'<b>TESTNET</b> ')+d.chain+' · hash '+(d.explorer?'<a style="color:'+color+'" target="_blank" href="'+d.explorer+'">'+esc(d.hash)+'</a>':esc(d.hash))+' · block '+esc(d.block));
+  if(e==='verify')log(color,'dual-sign ML-DSA-87+Ed25519: <span class="'+(d.verdict==='PASS'?'pass':'fail')+'">'+d.verdict+'</span> · settlement '+(d.settlement_checked?'chain-checked':'unchecked (simulated)')+' · '+d.kit);
+  if(e==='counter')setCounter(d);
+  if(e==='error')log('#f87171','error: '+esc(d.message))});
+ rec.client_ms=Math.round(performance.now()-t0);window.__results.push(rec);el.classList.remove('hit');if(rec.events.verify&&rec.events.verify.verdict==='PASS'){el.classList.add('done');played.add(n)}
+ if(n===next)next=nextOpen(n+1);$('#runSub').textContent='rung '+next+' of '+L.rungs.length+(next===L.rungs.length?' · GOLD BALL':'');
+ const paid=L.rungs.filter(x=>!x.gold&&!x.blocked).length;if(played.size>=paid)$('#r'+L.rungs.length).classList.remove('locked');
+ busy=false;$('#run').disabled=false}
+async function goldBall(){busy=true;$('#run').disabled=true;note(L.rungs.length);setTimeout(()=>note(L.rungs.length-5),180);setTimeout(()=>note(L.rungs.length),360);
+ $('#goldModal').classList.add('on');const b=$('#gbody');b.innerHTML='<p style="text-align:center"><span class="badge" style="border-color:var(--gold);color:var(--gold)">PREVIEW · DRY RUN · NOT MINTED</span></p>';const t0=performance.now();
+ const res=await stream('/api/gold',(e,d)=>{if(e==='gold-start')b.innerHTML+='<p style="text-align:center;color:var(--gold)"><b>'+esc(d.display.headline)+'</b><br><small>'+d.display.badges.map(esc).join(' · ')+'</small></p><p><b>'+esc(d.name)+'</b><br><small>'+esc(d.label)+'<br>owner '+d.owner.slice(0,6)+'…'+d.owner.slice(-4)+' · form '+d.form+' · '+d.suite+'<br>birthRoot '+d.birthRoot.slice(0,18)+'…<br>entropy: '+esc(d.entropy.label)+' (quantum: '+d.entropy.quantum+')<br>'+esc(d.source)+'</small></p>';
+  if(e==='gold-check')b.innerHTML+='<div class="chk"><span class="'+(d.ok?'pass':'fail')+'">'+(d.ok?'PASS':'FAIL')+'</span> '+esc(d.name)+'<br><small style="color:var(--dim)">'+esc(d.detail)+'</small></div>';
+  if(e==='gold')b.innerHTML+='<h2 class="'+(d.verdict==='PASS'?'pass':'fail')+'">'+d.verdict+' · '+d.passed+'/'+d.checks+'</h2>';
+  if(e==='counter')setCounter(d)});
+ window.__gold={...res,client_ms:Math.round(performance.now()-t0)};$('#r'+L.rungs.length).classList.add('done');busy=false;$('#run').disabled=false}
+$('#run').addEventListener('click',()=>play(next));$('#gclose').addEventListener('click',()=>$('#goldModal').classList.remove('on'));
+init();
+</script></body></html>

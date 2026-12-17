@@ -1,0 +1,13 @@
+{
+  "name": "settlement-ladder",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Settlement Ladder demo served at incentiv.genesis402.com/watch by src/lib/settlement-ladder.mjs (preview: simulated lanes, demo receipt key, no real money)",
+  "dependencies": {
+    "@noble/curves": "2.0.1",
+    "@noble/hashes": "2.0.1",
+    "@noble/post-quantum": "0.8.0",
+    "viem": "2.58.10"
+  }
+}

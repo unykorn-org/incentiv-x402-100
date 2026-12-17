@@ -16,6 +16,7 @@ jobs:
           node-version: '22.18.0'
           cache: 'npm'
       - run: npm ci
+      - run: npm ci --prefix demo/settlement-ladder
       - run: npm test
       - run: npm run gauntlet:offline
       - name: Verify manifest parity
