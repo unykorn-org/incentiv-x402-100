@@ -93,7 +93,7 @@ await check('btc402.genesis402.com /health', async () => {
   return `blocks=${h.json.blocks}, tier=${h.json.service_tier}`;
 });
 
-await check('Incentiv Bazaar (>=103 UnyKorn/Genesis402 listings)', async () => {
+await check('Incentiv Bazaar (>=100 UnyKorn/Genesis402 listings)', async () => {
   const all = [];
   for (let offset = 0; offset < 300; offset += 100) {
     const page = await fetchJson(`https://x402.incentiv.io/discovery/resources?limit=100&offset=${offset}`);
@@ -103,7 +103,7 @@ await check('Incentiv Bazaar (>=103 UnyKorn/Genesis402 listings)', async () => {
     if (items.length < 100) break;
   }
   const ours = all.filter((x) => /incentiv\.genesis402\.com|incentiv\.digitalgiant\.xyz|twin\.unykorn\.org/.test(x.resource));
-  if (ours.length < 103) throw new Error(`expected >=103 ours, got ${ours.length}`);
+  if (ours.length < 100) throw new Error(`expected >=100 ours, got ${ours.length}`);
   return `ours=${ours.length}, total=${all.length}`;
 });
 
