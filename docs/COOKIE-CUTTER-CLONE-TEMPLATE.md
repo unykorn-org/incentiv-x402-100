@@ -39,7 +39,7 @@ Then install dependencies and start the cloned service:
 
 ```bash
 cd /srv/agents/partner-x402-suite
-npm install --omit=dev
+npm ci --omit=dev
 RECEIPT_PQ=on \
 RECEIPT_PQ_SEED_FILE=/etc/partner-x402-suite/pq/receipt-pq-seed.json \
 RECEIPT_PQ_PUBLIC_KEYS_FILE=/etc/partner-x402-suite/pq/pq-keys.json \

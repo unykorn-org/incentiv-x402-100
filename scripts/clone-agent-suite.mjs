@@ -19,7 +19,9 @@
  *     [--gen-pq-keys /path/to/pq-secrets]
  */
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { ADDR_RE } from '../src/lib/math.mjs';
 import { DENIED_PAYTO_ADDRESSES } from '../src/server.mjs';
@@ -130,6 +132,17 @@ export function cloneAgentSuite(rawOpts) {
   };
   fs.writeFileSync(path.join(targetDir, 'package.json'), JSON.stringify(clonedPkg, null, 2) + '\n', 'utf8');
 
+  const srcLockPath = path.join(ROOT, 'package-lock.json');
+  if (fs.existsSync(srcLockPath)) {
+    const lock = JSON.parse(fs.readFileSync(srcLockPath, 'utf8'));
+    lock.name = clonedPkg.name;
+    if (lock.packages && lock.packages['']) {
+      lock.packages[''].name = clonedPkg.name;
+      lock.packages[''].version = clonedPkg.version;
+    }
+    fs.writeFileSync(path.join(targetDir, 'package-lock.json'), JSON.stringify(lock, null, 2) + '\n', 'utf8');
+  }
+
   let pqGenerated = null;
   if (opts.genPqKeysDir) {
     const secretsDir = path.resolve(opts.genPqKeysDir);
@@ -148,7 +161,19 @@ export function cloneAgentSuite(rawOpts) {
       JSON.stringify({ seed_hex: generated.seed_hex, created_at: new Date().toISOString() }, null, 2) + '\n',
       { encoding: 'utf8', mode: 0o600 }
     );
-    try { fs.chmodSync(seedFile, 0o600); } catch { /* Windows ACL handled separately if needed */ }
+    try { fs.chmodSync(seedFile, 0o600); } catch { /* POSIX mode best-effort */ }
+    if (process.platform === 'win32') {
+      const user = os.userInfo().username;
+      const acct = process.env.USERDOMAIN ? `${process.env.USERDOMAIN}\\${user}` : user;
+      execFileSync('icacls', [
+        seedFile,
+        '/inheritance:r',
+        '/grant:r',
+        `${acct}:F`,
+        'NT AUTHORITY\\SYSTEM:F',
+        'BUILTIN\\Administrators:F'
+      ], { windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'], timeout: 10000 });
+    }
     fs.writeFileSync(pubFile, JSON.stringify(generated.public_keys, null, 2) + '\n', { encoding: 'utf8', mode: 0o644 });
     pqGenerated = {
       seed_file: seedFile,
