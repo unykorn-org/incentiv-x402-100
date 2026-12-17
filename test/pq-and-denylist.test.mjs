@@ -10,9 +10,9 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DENIED_ADDR = '0xfcc1d28ad797d65cddb2a7219c5be6b062653cb3';
 const CLEAN_TWIN_PAYTO = '0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9';
 
-test('systemd service template never uses deny-listed compromised payTo', () => {
+test('systemd service template never uses Vault/ERC-8004 non-payTo address', () => {
   const unit = readFileSync(path.join(ROOT, 'deploy/systemd/incentiv-x402-100.service'), 'utf8');
-  assert.ok(!unit.toLowerCase().includes(DENIED_ADDR), 'systemd template must not assign compromised payTo');
+  assert.ok(!unit.toLowerCase().includes(DENIED_ADDR), 'systemd template must not assign Vault non-payTo address');
   assert.ok(unit.includes(`INCENTIV_PAYTO=${CLEAN_TWIN_PAYTO}`));
 });
 

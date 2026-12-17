@@ -11,7 +11,7 @@ Every service cloned from this blueprint inherits five production invariants:
    - Requests carrying `PAYMENT-SIGNATURE` (or `X-PAYMENT`) first pass local cryptographic verification (`verifyPaymentPayloadLocally`) and replay checks (`409` if already claimed).
    - The endpoint handler executes **before** `settleViaFacilitator` broadcasts the payment.
    - Any `ValidationError` (`400`), `UpstreamError` (`502`), or runtime fault (`500`) returns `charged: false` without broadcasting the buyer's transaction or charging USDC.
-3. **Fail-Closed `payTo` Deny-List Guard:** Server startup and the clone CLI both reject compromised deny-listed addresses (`DENIED_PAYTO_ADDRESSES`) before binding any socket.
+3. **Fail-Closed `payTo` Deny-List Guard:** Server startup and the clone CLI both reject Vault/ERC-8004 owner addresses isolated from merchant `payTo` settlement (`VAULT_NON_PAYTO_DENYLIST`) before binding any socket.
 4. **Unified ADR-0014 Post-Quantum Dual-Signed Receipts (`sha512-mldsa87-ed25519`):**
    - Every settled HTTP `200` response carries both `signed_receipt` (Ed25519) and `receipt_pq` (RFC 8785 JCS canonical attestation dual-signed with **FIPS 204 ML-DSA-87** + **Ed25519** under domain context `UNYKORN-V2`).
    - Public key discovery at `GET /receipts/pq-keys` (`32 B` Ed25519 + `2592 B` ML-DSA-87 + `SHA-512` `UNYKORN-V2/KEYFP` fingerprint), persistent lookup at `GET /receipts/:id/pq`, and verification at `POST /receipts/pq-verify`.

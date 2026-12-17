@@ -4,7 +4,7 @@ import { createServer } from '../src/server.mjs';
 import { ENDPOINTS } from '../src/catalog.mjs';
 import { LADDER_PATHS, ladderEnabled } from '../src/lib/settlement-ladder.mjs';
 
-const DENIED_TWIN = '0xfcc1d28ad797d65cddb2a7219c5be6b062653cb3';
+const VAULT_NON_PAYTO_ADDR = '0xfcc1d28ad797d65cddb2a7219c5be6b062653cb3';
 
 function start(opts = {}) {
   const srv = createServer({ freePreview: false, ...opts });
@@ -58,7 +58,7 @@ for (const host of ['incentiv.genesis402.com', 'incentiv.digitalgiant.xyz']) tes
       assert.equal(r.blocked_reason, null);
     }
     const { isDenied } = await import('../demo/settlement-ladder/src/denylist.mjs');
-    assert.equal(isDenied(DENIED_TWIN), true);
+    assert.equal(isDenied(VAULT_NON_PAYTO_ADDR), true);
 
     for (const p of ['/', '/health', '/status.json', '/.well-known/x402-incentiv', '/catalog']) {
       assert.equal((await fetch(base + p)).status, 200, p);

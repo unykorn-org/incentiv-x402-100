@@ -4,7 +4,7 @@ import { keccak256 } from 'viem';
 import { BY_PATH, ENDPOINTS, buildManifest, buildOpenApi, buildWellKnownX402 } from './catalog.mjs';
 import { INCENTIV_CHAIN } from './registry/mainnet.mjs';
 import { ADDR_RE, UpstreamError, ValidationError } from './lib/math.mjs';
-import { buildAcceptsForEndpoint, settleViaFacilitator, verifyPaymentPayloadLocally } from './lib/x402-gate.mjs';
+import { buildAcceptsForEndpoint, settleViaFacilitator, verifyPaymentPayloadLocally, verifyViaFacilitator } from './lib/x402-gate.mjs';
 import { buildA2AAgentCard, buildRegistrationCard, buildSellerBlock } from './lib/erc8004.mjs';
 import { buildBazaarExtension, sanitizeBazaarDescription, sanitizeBazaarTags } from './lib/bazaar.mjs';
 import {
@@ -26,7 +26,8 @@ import { DEFAULT_STATUS_FILE, readGuardianStatus, renderStatusHtml } from './lib
 import { handleLadder, ladderEnabled } from './lib/settlement-ladder.mjs';
 
 export const DEFAULT_PAYTO = '0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9';
-export const DENIED_PAYTO_ADDRESSES = new Set([
+// Vault/ERC-8004 owner wallet isolated from merchant payTo settlement
+export const VAULT_NON_PAYTO_DENYLIST = new Set([
   '0xfcc1d28ad797d65cddb2a7219c5be6b062653cb3'
 ]);
 
@@ -108,11 +109,54 @@ function parseBuyerAgentId(headerVal) {
   return null;
 }
 
+function extractClientIp(req) {
+  const cfIp = req.headers['cf-connecting-ip'];
+  if (typeof cfIp === 'string' && cfIp.trim()) return cfIp.trim().toLowerCase();
+  const xff = req.headers['x-forwarded-for'];
+  if (typeof xff === 'string' && xff.trim()) return xff.split(',')[0].trim().toLowerCase();
+  return String(req.socket?.remoteAddress || 'unknown').toLowerCase();
+}
+
+function createPaymentRateLimiter({ maxPerMinute = 60, maxIps = 10_000 } = {}) {
+  const windowMs = 60_000;
+  const hits = new Map();
+  const rpm = Number.isFinite(maxPerMinute) && maxPerMinute > 0 ? Math.floor(maxPerMinute) : 0;
+  const ipCap = Number.isInteger(maxIps) && maxIps > 0 ? maxIps : 10_000;
+
+  return function check(ip, nowMs = Date.now()) {
+    if (rpm <= 0) return { ok: true };
+    const key = String(ip || 'unknown').toLowerCase();
+    const cutoff = nowMs - windowMs;
+    const prev = hits.get(key) || [];
+    const recent = prev.filter((t) => t > cutoff);
+    if (recent.length >= rpm) {
+      hits.delete(key);
+      hits.set(key, recent);
+      const retryAfterSec = Math.max(1, Math.ceil((recent[0] + windowMs - nowMs) / 1000));
+      return { ok: false, retryAfterSec };
+    }
+    recent.push(nowMs);
+    if (!hits.has(key) && hits.size >= ipCap) {
+      for (const [k, arr] of hits) {
+        if (!arr.length || arr[arr.length - 1] <= cutoff) hits.delete(k);
+      }
+      while (hits.size >= ipCap) {
+        const oldest = hits.keys().next().value;
+        if (oldest === undefined) break;
+        hits.delete(oldest);
+      }
+    }
+    hits.delete(key);
+    hits.set(key, recent);
+    return { ok: true };
+  };
+}
+
 export function createServer(opts = {}) {
   const payTo = String(opts.payTo || process.env.INCENTIV_PAYTO || DEFAULT_PAYTO).trim();
   if (!ADDR_RE.test(payTo)) throw new Error(`Invalid INCENTIV_PAYTO address: ${payTo}`);
-  if (DENIED_PAYTO_ADDRESSES.has(payTo.toLowerCase())) {
-    throw new Error(`Refusing deny-listed compromised INCENTIV_PAYTO address: ${payTo}`);
+  if (VAULT_NON_PAYTO_DENYLIST.has(payTo.toLowerCase())) {
+    throw new Error(`Refusing Vault/ERC-8004 owner address isolated from merchant payTo settlement: ${payTo}`);
   }
   const cfg = {
     payTo,
@@ -121,7 +165,15 @@ export function createServer(opts = {}) {
     publicOrigin: (opts.publicOrigin || process.env.PUBLIC_ORIGIN || 'http://127.0.0.1:4021').replace(/\/+$/, '')
   };
   cfg.settlementLadder = opts.settlementLadder ?? ladderEnabled(cfg.publicOrigin);
+  const envRpmRaw = process.env.X402_RATE_LIMIT_RPM;
+  const envRpm = envRpmRaw !== undefined && envRpmRaw !== '' ? Number(envRpmRaw) : 60;
+  const rateLimitPerMinute = opts.rateLimitPerMinute ?? (Number.isFinite(envRpm) ? envRpm : 60);
+  const checkPaymentRateLimit = createPaymentRateLimiter({
+    maxPerMinute: rateLimitPerMinute,
+    maxIps: opts.maxRateLimitIps ?? 10_000
+  });
   const settleFn = opts.settleFn || settleViaFacilitator;
+  const verifyFn = opts.verifyFn || (opts.settleFn ? async () => ({ ok: true }) : verifyViaFacilitator);
   const receiptSigner = opts.receiptSigner || createReceiptSigner();
   const replayGuard = opts.replayGuard || createReplayGuard();
   const pqReceipts = opts.pqReceipts || createPqReceiptEngine(opts.pqOptions || { env: opts.env || process.env });
@@ -338,6 +390,15 @@ export function createServer(opts = {}) {
         const b64 = Buffer.from(JSON.stringify(challenge)).toString('base64');
         return sendJson(res, 402, challenge, { 'payment-required': b64 });
       }
+      const rl = checkPaymentRateLimit(extractClientIp(req));
+      if (!rl.ok) {
+        return sendJson(
+          res,
+          429,
+          { error: 'rate_limited', retry_after_seconds: rl.retryAfterSec, charged: false },
+          { 'retry-after': String(rl.retryAfterSec) }
+        );
+      }
       let payment;
       try {
         payment = JSON.parse(Buffer.from(String(sigHeader), 'base64').toString('utf8'));
@@ -354,21 +415,62 @@ export function createServer(opts = {}) {
         return sendJson(res, 402, { error: 'payment_not_verified', reason: localCheck.reason, charged: false });
       }
       const proofKey = paymentProofKey(payment, localCheck);
-      if (proofKey && replayGuard.has(proofKey)) {
+      if (!proofKey) {
+        return sendJson(res, 402, { error: 'payment_not_verified', reason: 'invalid_payload', charged: false });
+      }
+      const begin = replayGuard.tryBegin(proofKey);
+      if (!begin.ok) {
+        if (begin.status === 'settled') {
+          return sendJson(res, 409, {
+            error: 'payment_already_settled',
+            charged: false,
+            prior_receipt: begin.prior
+          });
+        }
+        if (begin.status === 'uncertain') {
+          return sendJson(res, 409, {
+            error: 'settlement_uncertain',
+            charged: false,
+            prior_attempt: begin.prior
+          });
+        }
         return sendJson(res, 409, {
-          error: 'payment_already_settled',
-          charged: false,
-          prior_receipt: replayGuard.get(proofKey)
+          error: 'payment_in_flight',
+          charged: false
         });
       }
+
+      let ver;
+      try {
+        ver = await verifyFn(payment, matchedReq);
+      } catch (e) {
+        replayGuard.release(proofKey);
+        return sendJson(res, 402, {
+          error: 'payment_not_verified',
+          reason: 'facilitator_verify_error',
+          detail: { message: String(e?.message || e) },
+          charged: false
+        });
+      }
+      if (!ver || !ver.ok) {
+        replayGuard.release(proofKey);
+        return sendJson(res, 402, {
+          error: 'payment_not_verified',
+          reason: ver?.reason || ver?.detail?.invalidReason || 'facilitator_rejected',
+          detail: ver?.detail || null,
+          charged: false
+        });
+      }
+
       // Run-Before-Settle: execute the non-custodial read handler AFTER cryptographic local payment
-      // verification and replay checks, and BEFORE broadcasting settlement to the facilitator.
-      // Any ValidationError (400), UpstreamError (502), or runtime error (500) returns charged:false
-      // so a buyer is NEVER charged for a failed or malformed call.
+      // verification, atomic replay reservation, and free facilitator /verify, and BEFORE broadcasting
+      // settlement to the facilitator. Any ValidationError (400), UpstreamError (502), or runtime error (500)
+      // releases the in-flight reservation and returns charged:false so a buyer is NEVER charged for a failed call.
       let result;
       try {
         result = await ep.handler(params, { cfg, preSettlement: true });
       } catch (e) {
+        replayGuard.release(proofKey);
         if (e instanceof ValidationError) {
           return sendJson(res, 400, { error: e.code, message: e.message, detail: e.detail, charged: false });
         }
@@ -377,10 +479,30 @@ export function createServer(opts = {}) {
         }
         return sendJson(res, 500, { error: 'internal_error', message: String(e?.message || e), charged: false });
       }
-      const settled = await settleFn(payment, matchedReq);
-      if (!settled.ok) {
-        return sendJson(res, settled.status, { error: 'settlement_failed', charged: settled.charged, detail: settled.detail });
+
+      let settled;
+      try {
+        settled = await settleFn(payment, matchedReq);
+      } catch (e) {
+        settled = { ok: false, status: 503, charged: 'unknown', detail: { message: String(e?.message || e) } };
       }
+      if (!settled || !settled.ok) {
+        if (settled && settled.charged === false) {
+          replayGuard.release(proofKey);
+        } else {
+          replayGuard.markUncertain(proofKey, {
+            endpoint: ep.path,
+            charged: settled?.charged ?? 'unknown',
+            detail: settled?.detail || null
+          });
+        }
+        return sendJson(res, settled?.status || 503, {
+          error: 'settlement_failed',
+          charged: settled?.charged ?? 'unknown',
+          detail: settled?.detail || null
+        });
+      }
+
       const payerAddr = settled.receipt.payer || localCheck.payer;
       const settledNetwork = settled.receipt.network || INCENTIV_CHAIN.network;
       const signed = receiptSigner.issueReceipt({
@@ -394,9 +516,7 @@ export function createServer(opts = {}) {
         evidenceHash: result.evidence_hash,
         buyerAgentId
       });
-      if (proofKey) {
-        replayGuard.claim(proofKey, { receipt_id: signed.receipt.receipt_id, tx_hash: settled.receipt.transaction, endpoint: ep.path });
-      }
+      replayGuard.claim(proofKey, { receipt_id: signed.receipt.receipt_id, tx_hash: settled.receipt.transaction, endpoint: ep.path });
       const feedbackHint = seller
         ? {
             erc8004_feedback_hint: {

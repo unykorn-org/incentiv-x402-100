@@ -77,25 +77,92 @@ export function createReceiptSigner(privateKeyPem = process.env.RECEIPT_ED25519_
 }
 
 /**
- * In-memory replay protection for settled payment proofs / transaction hashes.
+ * In-memory replay protection for settled, in-flight, and uncertain payment proofs.
  */
-export function createReplayGuard() {
+export function createReplayGuard({ maxEntries = 50_000, uncertainTtlMs = 3_600_000 } = {}) {
   const claimed = new Map();
+  const inFlight = new Map();
+  const uncertain = new Map();
+  const limit = Number.isInteger(maxEntries) && maxEntries > 0 ? maxEntries : 50_000;
+  const ttlMs = Number.isFinite(uncertainTtlMs) && uncertainTtlMs > 0 ? uncertainTtlMs : 3_600_000;
+
+  function normKey(key) {
+    if (key === null || key === undefined) return null;
+    const s = String(key).trim().toLowerCase();
+    return s || null;
+  }
+
+  function pruneUncertain(now = Date.now()) {
+    for (const [k, v] of uncertain) {
+      if (v.expires_at_ms <= now) uncertain.delete(k);
+    }
+  }
+
+  function boundMap(map) {
+    while (map.size >= limit) {
+      const oldest = map.keys().next().value;
+      if (oldest === undefined) break;
+      map.delete(oldest);
+    }
+  }
+
   return {
     has(key) {
-      return claimed.has(String(key).toLowerCase());
+      const k = normKey(key);
+      if (!k) return false;
+      return claimed.has(k);
     },
     get(key) {
-      return claimed.get(String(key).toLowerCase()) || null;
+      const k = normKey(key);
+      if (!k) return null;
+      return claimed.get(k) || null;
+    },
+    tryBegin(key) {
+      const k = normKey(key);
+      if (!k) return { ok: false, status: 'invalid_key' };
+      pruneUncertain();
+      if (claimed.has(k)) return { ok: false, status: 'settled', prior: claimed.get(k) };
+      if (uncertain.has(k)) return { ok: false, status: 'uncertain', prior: uncertain.get(k) };
+      if (inFlight.has(k)) return { ok: false, status: 'in_flight' };
+      inFlight.set(k, { started_at: new Date().toISOString() });
+      return { ok: true };
+    },
+    release(key) {
+      const k = normKey(key);
+      if (!k) return false;
+      return inFlight.delete(k);
+    },
+    markUncertain(key, meta = {}) {
+      const k = normKey(key);
+      if (!k) return false;
+      inFlight.delete(k);
+      const now = Date.now();
+      pruneUncertain(now);
+      boundMap(uncertain);
+      uncertain.set(k, {
+        ...meta,
+        marked_at: new Date(now).toISOString(),
+        expires_at_ms: now + ttlMs
+      });
+      return true;
     },
     claim(key, meta = {}) {
-      const k = String(key).toLowerCase();
+      const k = normKey(key);
+      if (!k) return false;
+      inFlight.delete(k);
+      uncertain.delete(k);
       if (claimed.has(k)) return false;
+      boundMap(claimed);
       claimed.set(k, { ...meta, claimed_at: new Date().toISOString() });
       return true;
     },
     stats() {
-      return { total_settled_receipts: claimed.size };
+      pruneUncertain();
+      return {
+        total_settled_receipts: claimed.size,
+        in_flight_payments: inFlight.size,
+        uncertain_settlements: uncertain.size
+      };
     }
   };
 }

@@ -3,7 +3,7 @@
 // minted:false, nothing on any live chain, entropy labelled public-beacon-not-quantum. This module only VERIFIES.
 // Checks: template offline verifier over the register() calldata incl. BOTH halves of the native A+attest birth
 // attestation; every Merkle leaf proof vs birthRoot; pinned keys vs card; the dual-signed x402 receipt with the public
-// 402-truth kit (request_id = keccak256(card)); entropy label; owner not on the template deny-list; no-mint status.
+// 402-truth kit (request_id = keccak256(card)); entropy label; settlement payee not on VAULT_NON_PAYTO_DENYLIST; no-mint status.
 import { readFileSync, readdirSync } from 'node:fs';
 import { verifyCalldata } from '../vendor/golden-identity/src/verify.js';
 import { verifyProof } from '../vendor/golden-identity/src/merkle.js';
@@ -45,7 +45,7 @@ export async function runGold(emit) {
   add('tampered receipt is refused', !tv.ok, tv.reason || '');
   add('entropy leaf: honest label, swappable module', P.entropy.label === 'public-beacon-not-quantum' && P.entropy.quantum === false && card.birth.entropy.label === 'public-beacon-not-quantum',
     'module ' + P.entropy.module + ' · swappable: ' + P.entropy.swappableModules.map((m) => (typeof m === 'string' ? m : m.variant || m.id || m.name || JSON.stringify(m))).join(', ') + ' · public beacon, NOT quantum');
-  add('owner not on the template deny-list (compromised setup)', !DENIED.has(P.identity.owner.toLowerCase()) && !DENIED.has(card.birth.owner.toLowerCase()), 'owner ' + P.identity.owner.slice(0, 6) + '…' + P.identity.owner.slice(-4));
+  add('settlement payee not on VAULT_NON_PAYTO_DENYLIST (Vault isolated from merchant payTo)', !DENIED.has(String(facts.payee || '').toLowerCase()), 'payee ' + String(facts.payee || '').slice(0, 6) + '…' + String(facts.payee || '').slice(-4));
   add('registration only on a local anvil fork + Base Sepolia eth_call simulation; nothing broadcast', /local anvil fork/.test(P.registration.kind) && P.registration.baseSepoliaSimulation.callOk === true,
     P.registration.kind + ' · Base Sepolia simulation gas ' + P.registration.baseSepoliaSimulation.gas + ' (not sent)');
   const ok = checks.every((c) => c.ok);

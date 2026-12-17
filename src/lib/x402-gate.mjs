@@ -98,25 +98,29 @@ export async function verifyPaymentPayloadLocally(payment, req, nowS = Math.floo
     if (typeof p.signedTransaction !== 'string' || !/^0x02[0-9a-fA-F]+$/.test(p.signedTransaction)) {
       return { ok: false, reason: 'invalid_payload' };
     }
-    const tx = parseTransaction(p.signedTransaction);
-    if (tx.type !== 'eip1559' || tx.chainId !== INCENTIV_CHAIN.id) return { ok: false, reason: 'invalid_network' };
-    if (!sameAddr(tx.to, req.asset)) return { ok: false, reason: 'asset_mismatch' };
-    if (tx.value !== undefined && tx.value !== 0n) return { ok: false, reason: 'invalid_payload' };
-    if (typeof tx.gas === 'bigint' && tx.gas > 120000n) return { ok: false, reason: 'invalid_payload' };
-    const data = String(tx.data || '').toLowerCase();
-    if (!data.startsWith(TRANSFER_SELECTOR) || data.length !== 138) return { ok: false, reason: 'invalid_payload' };
-    const toWord = '0x' + data.slice(34, 74);
-    const amtWord = BigInt('0x' + data.slice(74));
-    if (!sameAddr(toWord, req.payTo)) return { ok: false, reason: 'payto_mismatch' };
-    if (amtWord !== BigInt(req.amount)) return { ok: false, reason: 'amount_mismatch' };
-    const al = tx.accessList;
-    if (!Array.isArray(al) || al.length !== 1 || (al[0].storageKeys || []).length !== 0) return { ok: false, reason: 'invalid_payload' };
-    const vu = markerDeadline(al[0].address);
-    if (vu === null) return { ok: false, reason: 'invalid_payload' };
-    if (vu <= nowS) return { ok: false, reason: 'payment_expired' };
-    if (vu > nowS + 305) return { ok: false, reason: 'invalid_payment_requirements' };
-    const payer = (await recoverTransactionAddress({ serializedTransaction: p.signedTransaction })).toLowerCase();
-    return { ok: true, payer, validUntil: vu };
+    try {
+      const tx = parseTransaction(p.signedTransaction);
+      if (tx.type !== 'eip1559' || tx.chainId !== INCENTIV_CHAIN.id) return { ok: false, reason: 'invalid_network' };
+      if (!sameAddr(tx.to, req.asset)) return { ok: false, reason: 'asset_mismatch' };
+      if (tx.value !== undefined && tx.value !== 0n) return { ok: false, reason: 'invalid_payload' };
+      if (typeof tx.gas === 'bigint' && tx.gas > 120000n) return { ok: false, reason: 'invalid_payload' };
+      const data = String(tx.data || '').toLowerCase();
+      if (!data.startsWith(TRANSFER_SELECTOR) || data.length !== 138) return { ok: false, reason: 'invalid_payload' };
+      const toWord = '0x' + data.slice(34, 74);
+      const amtWord = BigInt('0x' + data.slice(74));
+      if (!sameAddr(toWord, req.payTo)) return { ok: false, reason: 'payto_mismatch' };
+      if (amtWord !== BigInt(req.amount)) return { ok: false, reason: 'amount_mismatch' };
+      const al = tx.accessList;
+      if (!Array.isArray(al) || al.length !== 1 || (al[0].storageKeys || []).length !== 0) return { ok: false, reason: 'invalid_payload' };
+      const vu = markerDeadline(al[0].address);
+      if (vu === null) return { ok: false, reason: 'invalid_payload' };
+      if (vu <= nowS) return { ok: false, reason: 'payment_expired' };
+      if (vu > nowS + 305) return { ok: false, reason: 'invalid_payment_requirements' };
+      const payer = (await recoverTransactionAddress({ serializedTransaction: p.signedTransaction })).toLowerCase();
+      return { ok: true, payer, validUntil: vu };
+    } catch {
+      return { ok: false, reason: 'invalid_payload' };
+    }
   }
 
   if (req.scheme === 'incentiv-userop') {
@@ -125,73 +129,109 @@ export async function verifyPaymentPayloadLocally(payment, req, nowS = Math.floo
     if (!HASH32_RE.test(String(p.paymentId || '')) || !HASH32_RE.test(String(p.userOpHash || ''))) return { ok: false, reason: 'invalid_payload' };
     const w = p.userOperation;
     if (!w || !ADDR_RE.test(String(w.sender || ''))) return { ok: false, reason: 'invalid_payload' };
-    const op = {
-      sender: w.sender,
-      nonce: BigInt(w.nonce),
-      callData: w.callData,
-      callGasLimit: BigInt(w.callGasLimit),
-      verificationGasLimit: BigInt(w.verificationGasLimit),
-      preVerificationGas: BigInt(w.preVerificationGas),
-      maxFeePerGas: BigInt(w.maxFeePerGas),
-      maxPriorityFeePerGas: BigInt(w.maxPriorityFeePerGas),
-      signature: w.signature || '0x',
-      ...(w.factory ? { factory: w.factory, factoryData: w.factoryData || '0x' } : {}),
-      ...(w.paymaster ? {
-        paymaster: w.paymaster,
-        paymasterVerificationGasLimit: BigInt(w.paymasterVerificationGasLimit),
-        paymasterPostOpGasLimit: BigInt(w.paymasterPostOpGasLimit),
-        paymasterData: w.paymasterData || '0x'
-      } : {})
-    };
-    const recomputed = computeUserOpHash(op);
-    if (recomputed !== String(p.userOpHash).toLowerCase()) return { ok: false, reason: 'userop_hash_mismatch' };
-    if ((op.nonce >> 64n) !== paymentNonceKey(p.paymentId, vu)) return { ok: false, reason: 'userop_nonce_mismatch' };
-    const calls = decodeUserOpCalldata(op.callData);
-    const payCall = op.paymaster ? calls[1] : calls[0];
-    if (op.paymaster && (!sameAddr(op.paymaster, CONTRACTS.unifiedTokenPaymaster.address) || calls.length !== 2)) {
-      return { ok: false, reason: 'userop_paymaster_mismatch' };
+    if (typeof w.signature !== 'string' || !/^0x[0-9a-fA-F]{4,}$/.test(w.signature)) {
+      return { ok: false, reason: 'missing_userop_signature' };
     }
-    if (!op.paymaster && calls.length !== 1) return { ok: false, reason: 'invalid_payload' };
-    if (!payCall || !payCall.decoded || !sameAddr(payCall.to, req.asset)) return { ok: false, reason: 'asset_mismatch' };
-    if (!sameAddr(payCall.decoded.to, req.payTo)) return { ok: false, reason: 'payto_mismatch' };
-    if (BigInt(payCall.decoded.amount) !== BigInt(req.amount)) return { ok: false, reason: 'amount_mismatch' };
-    return { ok: true, payer: op.sender.toLowerCase(), validUntil: vu, userOpHash: recomputed };
+    try {
+      const op = {
+        sender: w.sender,
+        nonce: BigInt(w.nonce),
+        callData: w.callData,
+        callGasLimit: BigInt(w.callGasLimit),
+        verificationGasLimit: BigInt(w.verificationGasLimit),
+        preVerificationGas: BigInt(w.preVerificationGas),
+        maxFeePerGas: BigInt(w.maxFeePerGas),
+        maxPriorityFeePerGas: BigInt(w.maxPriorityFeePerGas),
+        signature: w.signature,
+        ...(w.factory ? { factory: w.factory, factoryData: w.factoryData || '0x' } : {}),
+        ...(w.paymaster ? {
+          paymaster: w.paymaster,
+          paymasterVerificationGasLimit: BigInt(w.paymasterVerificationGasLimit),
+          paymasterPostOpGasLimit: BigInt(w.paymasterPostOpGasLimit),
+          paymasterData: w.paymasterData || '0x'
+        } : {})
+      };
+      const recomputed = computeUserOpHash(op);
+      if (recomputed !== String(p.userOpHash).toLowerCase()) return { ok: false, reason: 'userop_hash_mismatch' };
+      if ((op.nonce >> 64n) !== paymentNonceKey(p.paymentId, vu)) return { ok: false, reason: 'userop_nonce_mismatch' };
+      const calls = decodeUserOpCalldata(op.callData);
+      const payCall = op.paymaster ? calls[1] : calls[0];
+      if (op.paymaster && (!sameAddr(op.paymaster, CONTRACTS.unifiedTokenPaymaster.address) || calls.length !== 2)) {
+        return { ok: false, reason: 'userop_paymaster_mismatch' };
+      }
+      if (!op.paymaster && calls.length !== 1) return { ok: false, reason: 'invalid_payload' };
+      if (!payCall || !payCall.decoded || !sameAddr(payCall.to, req.asset)) return { ok: false, reason: 'asset_mismatch' };
+      if (!sameAddr(payCall.decoded.to, req.payTo)) return { ok: false, reason: 'payto_mismatch' };
+      if (BigInt(payCall.decoded.amount) !== BigInt(req.amount)) return { ok: false, reason: 'amount_mismatch' };
+      return { ok: true, payer: op.sender.toLowerCase(), validUntil: vu, userOpHash: recomputed };
+    } catch {
+      return { ok: false, reason: 'invalid_payload' };
+    }
   }
 
   return { ok: false, reason: 'unsupported_scheme' };
 }
 
-export async function settleViaFacilitator(payment, requirements) {
+async function postFacilitator(ep, payment, requirements) {
   const body = JSON.stringify({ x402Version: 2, paymentPayload: payment, paymentRequirements: requirements });
-  const post = async (ep) => {
-    const r = await fetch(`${INCENTIV_CHAIN.facilitatorUrl}${ep}`, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body,
-      signal: AbortSignal.timeout(62000)
-    });
-    const j = await r.json().catch(() => null);
-    let extensionResponses = null;
-    const extHdr = r.headers.get('extension-responses');
-    if (extHdr) {
-      try {
-        extensionResponses = JSON.parse(Buffer.from(extHdr, 'base64').toString('utf8'));
-      } catch { /* ignore malformed facilitator extension header */ }
+  const r = await fetch(`${INCENTIV_CHAIN.facilitatorUrl}${ep}`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body,
+    signal: AbortSignal.timeout(62000)
+  });
+  const j = await r.json().catch(() => null);
+  let extensionResponses = null;
+  const extHdr = r.headers.get('extension-responses');
+  if (extHdr) {
+    try {
+      extensionResponses = JSON.parse(Buffer.from(extHdr, 'base64').toString('utf8'));
+    } catch { /* ignore malformed facilitator extension header */ }
+  }
+  return { status: r.status, json: j, extensionResponses, extensionResponsesRaw: extHdr || null };
+}
+
+export async function verifyViaFacilitator(payment, requirements) {
+  try {
+    const v = await postFacilitator('/verify', payment, requirements);
+    if (v.status !== 200 || !v.json || v.json.isValid !== true) {
+      return { ok: false, status: 402, charged: false, detail: v.json || { status: v.status } };
     }
-    return { status: r.status, json: j, extensionResponses, extensionResponsesRaw: extHdr || null };
-  };
-  const v = await post('/verify');
-  if (v.status !== 200 || !v.json || v.json.isValid !== true) {
-    return { ok: false, status: 402, charged: false, detail: v.json || { status: v.status } };
+    return {
+      ok: true,
+      payer: v.json.payer || null,
+      detail: v.json,
+      extensionResponses: v.extensionResponses,
+      extensionResponsesRaw: v.extensionResponsesRaw
+    };
+  } catch (e) {
+    return {
+      ok: false,
+      status: 402,
+      charged: false,
+      detail: { error: 'facilitator_verify_error', message: String(e?.message || e) }
+    };
   }
-  const s = await post('/settle');
-  if (s.status !== 200 || !s.json || s.json.success !== true || !s.json.transaction) {
-    return { ok: false, status: 503, charged: 'unknown', detail: s.json || { status: s.status } };
+}
+
+export async function settleViaFacilitator(payment, requirements) {
+  try {
+    const s = await postFacilitator('/settle', payment, requirements);
+    if (s.status !== 200 || !s.json || s.json.success !== true || !s.json.transaction) {
+      return { ok: false, status: 503, charged: 'unknown', detail: s.json || { status: s.status } };
+    }
+    return {
+      ok: true,
+      receipt: s.json,
+      extensionResponses: s.extensionResponses,
+      extensionResponsesRaw: s.extensionResponsesRaw
+    };
+  } catch (e) {
+    return {
+      ok: false,
+      status: 503,
+      charged: 'unknown',
+      detail: { error: 'facilitator_settle_error', message: String(e?.message || e) }
+    };
   }
-  return {
-    ok: true,
-    receipt: s.json,
-    extensionResponses: s.extensionResponses,
-    extensionResponsesRaw: s.extensionResponsesRaw
-  };
 }

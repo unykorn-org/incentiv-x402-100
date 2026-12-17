@@ -1,10 +1,6 @@
-// Deny-list of compromised addresses, read from the golden template's own generator (DENIED_OWNERS in
-// vendor/golden-identity/src/birth.js, FTHTrading/unykorn-8004-quantum-identity). Nothing may be sent to these,
-// testnet included; ladder rungs paying to them are BLOCKED and never fired.
-import { readFileSync } from 'node:fs';
-const src = readFileSync(new URL('../vendor/golden-identity/src/birth.js', import.meta.url), 'utf8');
-const m = src.match(/DENIED_OWNERS\s*=\s*\[([^\]]*)\]/);
-if (!m) throw new Error('deny-list not found in template birth.js');
-export const DENIED = new Set([...m[1].matchAll(/0x[0-9a-fA-F]{40}/g)].map((x) => x[0].toLowerCase()));
-export const DENY_SOURCE = 'FTHTrading/unykorn-8004-quantum-identity src/birth.js DENIED_OWNERS (+ docs/WALLETS.md)';
+// Deny-list of Vault/ERC-8004 owner addresses isolated from merchant payTo settlement.
+// Nothing may be sent to these as merchant payTo; ladder rungs paying to them are BLOCKED and never fired.
+export const VAULT_NON_PAYTO_DENYLIST = new Set(['0xfcc1d28ad797d65cddb2a7219c5be6b062653cb3']);
+export const DENIED = VAULT_NON_PAYTO_DENYLIST;
+export const DENY_SOURCE = 'VAULT_NON_PAYTO_DENYLIST (Vault/ERC-8004 owner wallet isolated from merchant payTo settlement)';
 export const isDenied = (a) => typeof a === 'string' && DENIED.has(a.toLowerCase());

@@ -69,7 +69,7 @@ async function init(){L=await (await fetch('/api/ladder')).json();setCounter({..
  const g=document.createElement('span');g.className='chip';g.innerHTML='<i class="dot" style="background:var(--gold)"></i>Gold ball (golden identity preview)';$('#legend').appendChild(g);
  for(const r of L.rungs){const d=document.createElement('div');d.className='rung'+(r.gold?' gold locked':'')+(r.blocked?' blocked':'');d.id='r'+r.rung;d.dataset.rung=r.rung;d.dataset.lane=r.lane;
   const c=r.gold?'var(--gold)':L.chains[r.lane].color;d.style.setProperty('--c',c);
-  const amt=r.blocked?'<b style="color:#f87171">BLOCKED</b><br>compromised payTo':r.gold?'<b>GOLD BALL</b><br>preview · not minted':r.onchain?'<b>'+r.onchain.amount_usdc.toFixed(4)+' USDC</b><br>on-chain ×'+r.onchain.count:'<b>no settlement on record</b>';
+  const amt=r.blocked?'<b style="color:#f87171">BLOCKED</b><br>non-payTo vault address':r.gold?'<b>GOLD BALL</b><br>preview · not minted':r.onchain?'<b>'+r.onchain.amount_usdc.toFixed(4)+' USDC</b><br>on-chain ×'+r.onchain.count:'<b>no settlement on record</b>';
   const tag=r.gold?'':' · '+L.chains[r.lane].label+(r.path_kind==='erc4337-gasless'?' · ERC-4337 gasless':'')+(r.lane==='stellar'?' · testnet':' · simulated');
   d.innerHTML='<div class="n">'+(r.gold?'★':r.rung)+'</div><div class="ep">'+esc(r.endpoint)+'<br><small style="color:var(--dim)">'+(r.blocked?'deny-listed payTo · never fired':tag)+'</small></div><div class="amt">'+amt+'</div>';
   d.addEventListener('click',()=>play(r.rung));$('#ladder').appendChild(d)}
