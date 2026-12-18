@@ -203,7 +203,7 @@ export const endpoints = [
     'Queries bundler.incentiv.io eth_getUserOperationReceipt and eth_getUserOperationByHash to inspect execution outcome and inner bundle logs.',
     '2000',
     { type: 'object', properties: { userOpHash: { type: 'string' } }, required: ['userOpHash'] },
-    { userOpHash: '0x' + '0'.repeat(64) },
+    { userOpHash: '0xd6793caa1cdb789bd851d54e66fd901633e80fe1f6d893f6f24e627e63a69045' }, // a settled Genesis402 payment on Incentiv, 2026-12-18
     async (p) => {
       const hash = reqHash32(p, 'userOpHash');
       const [rc, op] = await Promise.all([

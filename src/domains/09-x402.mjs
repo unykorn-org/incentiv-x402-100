@@ -3,6 +3,7 @@ import { ABIS, CANONICAL_TOKENS, CONTRACTS, INCENTIV_CHAIN } from '../registry/m
 import { facilitatorGet, incentivClient, readContractSafe, wrapResult } from '../lib/clients.mjs';
 import { formatAtomic, mulDiv, optInt, parseUint, reqAddress, reqSafeHttpsUrl, reqString, sameAddr, ValidationError } from '../lib/math.mjs';
 import { verifyPaymentPayloadLocally } from '../lib/x402-gate.mjs';
+import { SAMPLE_USEROP_CHECK } from '../lib/sample-userop.mjs';
 
 const ep = (slug, title, description, priceAtomic, inputSchema, exampleInput, handler) => ({
   id: `x402-${slug}`,
@@ -246,14 +247,16 @@ export const endpoints = [
   ep(
     'verify-userop-offline',
     'Verify incentiv-userop Payload Against SPEC.md s4.3',
-    'Runs full Incentiv SPEC.md section 4.3 verification offline: EntryPoint v0.7 userOpHash, paymentNonceKey binding, and canonical executeBatch decoding.',
+    'Runs full Incentiv SPEC.md section 4.3 verification offline: EntryPoint v0.7 userOpHash, paymentNonceKey binding, and canonical executeBatch decoding. The signature is checked for format only. asOf (unix seconds) checks the deadline against a past time; without it, against now.',
     '1500',
-    { type: 'object', properties: { paymentPayload: { type: 'object' }, paymentRequirements: { type: 'object' } }, required: ['paymentPayload', 'paymentRequirements'] },
-    { paymentPayload: { x402Version: 2, accepted: { scheme: 'incentiv-userop', network: 'eip155:24101', asset: CANONICAL_TOKENS.USDC.address, amount: '2000', payTo: '0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9' }, payload: {} }, paymentRequirements: { scheme: 'incentiv-userop', asset: CANONICAL_TOKENS.USDC.address, amount: '2000', payTo: '0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9' } },
+    { type: 'object', properties: { paymentPayload: { type: 'object' }, paymentRequirements: { type: 'object' }, asOf: { type: 'integer' } }, required: ['paymentPayload', 'paymentRequirements'] },
+    SAMPLE_USEROP_CHECK,
     async (p) => {
       if (!p.paymentPayload || !p.paymentRequirements) throw new ValidationError('paymentPayload and paymentRequirements are required');
-      const res = await verifyPaymentPayloadLocally(p.paymentPayload, { ...p.paymentRequirements, scheme: 'incentiv-userop' });
-      return wrapResult('x402-verify-userop-offline', {}, res, [{ kind: 'spec', ref: 'Incentiv SPEC.md s4.3' }]);
+      if (p.asOf !== undefined && typeof p.asOf !== 'number') throw new ValidationError('params.asOf must be a whole number of unix seconds');
+      const asOf = optInt(p, 'asOf', 1, 9_999_999_999, Math.floor(Date.now() / 1000));
+      const res = await verifyPaymentPayloadLocally(p.paymentPayload, { ...p.paymentRequirements, scheme: 'incentiv-userop' }, asOf);
+      return wrapResult('x402-verify-userop-offline', {}, { ...res, checked_as_of: asOf, signature_check: 'format only; the account checks the signature on chain' }, [{ kind: 'spec', ref: 'Incentiv SPEC.md s4.3' }]);
     }
   ),
 

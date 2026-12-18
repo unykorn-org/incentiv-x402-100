@@ -2524,7 +2524,7 @@
         ]
       },
       "exampleInput": {
-        "userOpHash": "0x0000000000000000000000000000000000000000000000000000000000000000"
+        "userOpHash": "0xd6793caa1cdb789bd851d54e66fd901633e80fe1f6d893f6f24e627e63a69045"
       }
     },
     {
@@ -2853,7 +2853,7 @@
       "method": "POST",
       "path": "/incentiv/x402/verify-userop-offline",
       "title": "Verify incentiv-userop Payload Against SPEC.md s4.3",
-      "description": "Runs full Incentiv SPEC.md section 4.3 verification offline: EntryPoint v0.7 userOpHash, paymentNonceKey binding, and canonical executeBatch decoding.",
+      "description": "Runs full Incentiv SPEC.md section 4.3 verification offline: EntryPoint v0.7 userOpHash, paymentNonceKey binding, and canonical executeBatch decoding. The signature is checked for format only. asOf (unix seconds) checks the deadline against a past time; without it, against now.",
       "price_atomic": "1500",
       "price_usdc": "0.001500",
       "tags": [
@@ -2871,6 +2871,9 @@
           },
           "paymentRequirements": {
             "type": "object"
+          },
+          "asOf": {
+            "type": "integer"
           }
         },
         "required": [
@@ -2888,14 +2891,31 @@
             "amount": "2000",
             "payTo": "0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9"
           },
-          "payload": {}
+          "payload": {
+            "paymentId": "0x0404040404040404040404040404040404040404040404040404040404040404",
+            "validUntil": 1797552120,
+            "userOpHash": "0xeddbc85c86e8753c9207be5b9543f92b598f1065ea1eea30f395abb7bf86dba0",
+            "userOperation": {
+              "sender": "0x0000000000000000000000000000000000000402",
+              "nonce": "0xce652f401533752edcbd7fb51733e095a0bdd3312ba997370000000000000000",
+              "callData": "0x47e1da2a000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000a000000000000000000000000000000000000000000000000000000000000000e0000000000000000000000000000000000000000000000000000000000000000100000000000000000000000016e43840d8d79896a389a3de85ab0b0210c0568500000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000044a9059cbb0000000000000000000000008f6db4e660c37a60dbeded5d7bf1716b9468f4b900000000000000000000000000000000000000000000000000000000000007d000000000000000000000000000000000000000000000000000000000",
+              "callGasLimit": "0x30d40",
+              "verificationGasLimit": "0x186a0",
+              "preVerificationGas": "0xea60",
+              "maxFeePerGas": "0x3b9aca00",
+              "maxPriorityFeePerGas": "0x3b9aca00",
+              "signature": "0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            }
+          }
         },
         "paymentRequirements": {
           "scheme": "incentiv-userop",
+          "network": "eip155:24101",
           "asset": "0x16e43840d8D79896A389a3De85aB0B0210C05685",
           "amount": "2000",
           "payTo": "0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9"
-        }
+        },
+        "asOf": 1797552000
       }
     },
     {
