@@ -61,14 +61,14 @@ function readJsonBody(req, limitBytes = 65536) {
   });
 }
 
-function sendJson(res, status, obj, extraHeaders = {}) {
+function sendJson(res, status, obj, extraHeaders = {}, headOnly = false) {
   const body = JSON.stringify(obj);
   res.writeHead(status, {
     'content-type': 'application/json; charset=utf-8',
     'content-length': Buffer.byteLength(body),
     ...extraHeaders
   });
-  res.end(body);
+  res.end(headOnly ? undefined : body);
 }
 
 function sendText(res, status, text, contentType = 'text/plain; charset=utf-8', extraHeaders = {}) {
@@ -199,6 +199,7 @@ export function createServer(opts = {}) {
           x402_incentiv: `${origin}/.well-known/x402-incentiv`,
           erc8004: `${origin}/.well-known/agent-registration.json`,
           a2a: `${origin}/.well-known/agent-card.json`,
+          a2a_alias: `${origin}/.well-known/agent.json`,
           api_catalog: `${origin}/.well-known/api-catalog`,
           mcp_server_card: `${origin}/.well-known/mcp/server-card.json`,
           agent_skills: `${origin}/.well-known/agent-skills/index.json`,
@@ -261,17 +262,19 @@ export function createServer(opts = {}) {
       });
     }
 
-    if (req.method === 'GET' && p === '/.well-known/x402-incentiv') {
-      return sendJson(res, 200, { network: INCENTIV_CHAIN.network, payTo: [cfg.payTo] });
+    const isGetOrHead = req.method === 'GET' || req.method === 'HEAD';
+    const isHead = req.method === 'HEAD';
+    if (isGetOrHead && p === '/.well-known/x402-incentiv') {
+      return sendJson(res, 200, { network: INCENTIV_CHAIN.network, payTo: [cfg.payTo] }, {}, isHead);
     }
-    if (req.method === 'GET' && p === '/.well-known/x402') {
-      return sendJson(res, 200, buildWellKnownX402(origin, cfg));
+    if (isGetOrHead && p === '/.well-known/x402') {
+      return sendJson(res, 200, buildWellKnownX402(origin, cfg), {}, isHead);
     }
-    if (req.method === 'GET' && p === '/.well-known/agent-registration.json') {
-      return sendJson(res, 200, buildRegistrationCard(origin, cfg));
+    if (isGetOrHead && p === '/.well-known/agent-registration.json') {
+      return sendJson(res, 200, buildRegistrationCard(origin, cfg), {}, isHead);
     }
-    if (req.method === 'GET' && p === '/.well-known/agent-card.json') {
-      return sendJson(res, 200, buildA2AAgentCard(origin, cfg, ENDPOINTS));
+    if (isGetOrHead && (p === '/.well-known/agent-card.json' || p === '/.well-known/agent.json')) {
+      return sendJson(res, 200, buildA2AAgentCard(origin, cfg, ENDPOINTS, process.env, pqReceipts), {}, isHead);
     }
     if (req.method === 'GET' && p === '/.well-known/api-catalog') {
       return sendJson(res, 200, apiCatalog(origin), { 'content-type': API_CATALOG_CONTENT_TYPE });
