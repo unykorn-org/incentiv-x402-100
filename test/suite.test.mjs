@@ -159,6 +159,15 @@ test('ERC-8004, A2A, MCP discovery, Ed25519 signed receipts, X-AGENT-ID, and 409
     const a2a = await (await fetch(`${base}/.well-known/agent-card.json`)).json();
     assert.equal(a2a.skills.length, 100);
     assert.equal(a2a.erc8004.agent_id, 95721);
+    assert.equal(a2a.payTo, payTo);
+    assert.deepEqual(a2a.schemes, ['incentiv-eoa-tx', 'incentiv-userop']);
+    assert.ok(a2a.description.includes('sha512-mldsa87-ed25519'));
+
+    const a2aAlias = await (await fetch(`${base}/.well-known/agent.json`)).json();
+    assert.deepEqual(a2aAlias, a2a);
+    const a2aHead = await fetch(`${base}/.well-known/agent.json`, { method: 'HEAD' });
+    assert.equal(a2aHead.status, 200);
+    assert.equal(await a2aHead.text(), '');
 
     const apiCat = await fetch(`${base}/.well-known/api-catalog`);
     assert.ok(apiCat.headers.get('content-type').includes('application/linkset+json'));

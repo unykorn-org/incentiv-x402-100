@@ -82,18 +82,46 @@ export function buildSellerBlock(origin, cfg = {}, env = process.env) {
 }
 
 /**
- * Canonical A2A v1.0 Agent Card served at `/.well-known/agent-card.json` advertising all 100 Incentiv skills.
+ * Canonical A2A v1.0 Agent Card served at `/.well-known/agent-card.json` (and alias `/.well-known/agent.json`)
+ * advertising all 100 Incentiv skills.
  */
-export function buildA2AAgentCard(origin, cfg = {}, endpoints = [], env = process.env) {
+export function buildA2AAgentCard(origin, cfg = {}, endpoints = [], env = process.env, pqReceipts = null) {
   const o = String(origin || cfg.publicOrigin || 'http://127.0.0.1:4021').replace(/\/+$/, '');
   const seller = buildSellerBlock(o, cfg, env);
+  const schemes = cfg.useropEnabled ? ['incentiv-eoa-tx', 'incentiv-userop'] : ['incentiv-eoa-tx'];
+  let pqReceiptKeys = null;
+  if (pqReceipts && typeof pqReceipts.keysRoute === 'function') {
+    try {
+      const k = pqReceipts.keysRoute();
+      if (k && k.status === 200 && k.body && k.body.suite && /^[0-9a-f]{128}$/i.test(String(k.body.key_fingerprint || ''))) {
+        pqReceiptKeys = {
+          suite: String(k.body.suite),
+          keysUrl: `${o}/receipts/pq-keys`,
+          keyFingerprint: String(k.body.key_fingerprint)
+        };
+      }
+    } catch {}
+  }
   return {
     protocolVersion: '1.0',
     name: 'Genesis402 x Incentiv (100-Endpoint x402 Suite)',
-    description: '100 non-custodial pay-per-call Incentiv Mainnet (eip155:24101) services over x402 v2.',
+    description:
+      '100 non-custodial pay-per-call Incentiv Mainnet (eip155:24101) services over x402 v2 ' +
+      '(incentiv-eoa-tx + incentiv-userop ERC-4337 paymaster) with hybrid Ed25519 + ML-DSA-87 (sha512-mldsa87-ed25519) receipts.',
     url: o,
     documentationUrl: `${o}/llms.txt`,
-    provider: { organization: 'UnyKorn LLC', url: 'https://twin.unykorn.org' },
+    provider: { organization: 'UnyKorn LLC', url: 'https://genesis402.com', email: 'support@unykorn.org' },
+    payTo: cfg.payTo || null,
+    schemes,
+    discovery: {
+      x402: `${o}/.well-known/x402`,
+      x402_incentiv: `${o}/.well-known/x402-incentiv`,
+      erc8004: `${o}/.well-known/agent-registration.json`,
+      openapi: `${o}/openapi.json`,
+      audit: 'https://audit.genesis402.com',
+      receipt_keys: `${o}/receipts/keys`,
+      receipt_pq_keys: `${o}/receipts/pq-keys`
+    },
     capabilities: { streaming: false, pushNotifications: false, stateTransitionHistory: false },
     defaultInputModes: ['application/json'],
     defaultOutputModes: ['application/json'],
@@ -105,6 +133,7 @@ export function buildA2AAgentCard(origin, cfg = {}, endpoints = [], env = proces
       }
     },
     ...(seller ? { erc8004: seller } : {}),
+    ...(pqReceiptKeys ? { pqReceiptKeys } : {}),
     skills: endpoints.map((ep) => ({
       id: ep.id,
       name: ep.title,
