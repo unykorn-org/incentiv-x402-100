@@ -268,7 +268,7 @@ export function createServer(opts = {}) {
       return sendJson(res, 200, buildWellKnownX402(origin, cfg));
     }
     if (req.method === 'GET' && p === '/.well-known/agent-registration.json') {
-      return sendJson(res, 200, buildRegistrationCard(origin, cfg));
+      return sendJson(res, 200, buildRegistrationCard(origin, cfg, process.env, pqReceipts));
     }
     if (req.method === 'GET' && p === '/.well-known/agent-card.json') {
       return sendJson(res, 200, buildA2AAgentCard(origin, cfg, ENDPOINTS));

@@ -9,7 +9,7 @@
   },
   "scripts": {
     "start": "node src/server.mjs",
-    "test": "node --test test/suite.test.mjs test/bazaar.test.mjs test/status.test.mjs deploy/cloudflare/failover-worker/worker.test.mjs test/settlement-ladder.test.mjs test/pq-and-denylist.test.mjs test/pq-hardening-and-clone.test.mjs test/sample-inputs.test.mjs",
+    "test": "node --test test/suite.test.mjs test/bazaar.test.mjs test/status.test.mjs deploy/cloudflare/failover-worker/worker.test.mjs test/settlement-ladder.test.mjs test/pq-and-denylist.test.mjs test/pq-hardening-and-clone.test.mjs test/sample-inputs.test.mjs test/registration-pq-pointer.test.mjs",
     "manifest": "node scripts/generate-manifest.mjs",
     "verify:live": "node scripts/verify-live.mjs",
     "preflight": "node scripts/preflight-incentiv-8004.mjs",

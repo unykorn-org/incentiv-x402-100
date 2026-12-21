@@ -23,12 +23,31 @@ export function resolveErc8004Config(env = process.env) {
 }
 
 /**
+ * Pointer to the rail's post-quantum receipt keys: suite, where the keys are published, and the public fingerprint.
+ * Read at call time from the same `keysRoute()` that serves GET /receipts/pq-keys, so it cannot disagree with that route
+ * and nothing is hardcoded. Only the fingerprint is copied; the public keys stay at keysUrl. Returns null (the card then
+ * omits the block) when the engine is missing, the route is not 200, the suite is missing, the fingerprint is not 128 hex
+ * characters, or anything throws: an absent block is honest, a wrong one is not.
+ */
+export function pqReceiptKeys(origin, pq) {
+  try {
+    const r = pq && typeof pq.keysRoute === 'function' ? pq.keysRoute() : null;
+    const b = r && r.status === 200 && r.body && typeof r.body === 'object' ? r.body : null;
+    if (!b || typeof b.suite !== 'string' || !b.suite) return null;
+    if (typeof b.key_fingerprint !== 'string' || !/^[0-9a-fA-F]{128}$/.test(b.key_fingerprint)) return null;
+    return { suite: b.suite, keysUrl: `${origin}/receipts/pq-keys`, keyFingerprint: b.key_fingerprint };
+  } catch {
+    return null;
+  }
+}
+
+/**
  * Canonical EIP-8004 `registration-v1` card served at `/.well-known/agent-registration.json`.
  */
-export function buildRegistrationCard(origin, cfg = {}, env = process.env) {
+export function buildRegistrationCard(origin, cfg = {}, env = process.env, pq = undefined) {
   const o = String(origin || cfg.publicOrigin || 'http://127.0.0.1:4021').replace(/\/+$/, '');
   const id = resolveErc8004Config(env);
-  return {
+  const card = {
     type: 'https://eips.ethereum.org/EIPS/eip-8004#registration-v1',
     name: 'Genesis402 x Incentiv (100-Endpoint x402 Suite)',
     description:
@@ -58,6 +77,10 @@ export function buildRegistrationCard(origin, cfg = {}, env = process.env) {
     registrations: id ? [{ agentId: id.agentId, agentRegistry: id.registry }] : [],
     supportedTrust: ['reputation', 'crypto-economic']
   };
+  // Appended last so every existing key keeps its place and value; omitted when there are no keys.
+  const pqk = pqReceiptKeys(o, pq);
+  if (pqk) card.pqReceiptKeys = pqk;
+  return card;
 }
 
 /**
